@@ -45,7 +45,7 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
   {
     self.client = client
     self.session = session
-    self.roomRatingsEndpoint = baseURL.appending(component: "ratings")
+    self.buildingRatingEndpoint = baseURL.appending(component: "buildingRating")
     self.roomStatusLoader = roomStatusLoader
     self.buildingsCache = buildingsCache
   }
@@ -94,7 +94,7 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
 
   let client: ApolloClient
   let session: any HTTPSession
-  let roomRatingsEndpoint: URL
+  let buildingRatingEndpoint: URL
   let roomStatusLoader: any RoomStatusLoader
   let buildingsCache: (any BuildingsCache)?
 
@@ -194,7 +194,7 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
           do {
             
             // Fetch building ratings
-            let (data, _) = try await self.session.data(from: self.roomRatingsEndpoint.appending(component: building.id))
+            let (data, _) = try await self.session.data(from: self.buildingRatingEndpoint.appending(component: building.id))
             let rating = try DevSoc.jsonDecoder.decode(RemoteBuildingRatingResponse.self, from: data)
 
             return rating

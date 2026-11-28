@@ -23,61 +23,23 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   }
   
   @ViewBuilder
-  public func readyContent(viewModel: BuildingsViewModel) -> some View {
+  public func readyContent(viewModel: BuildingsViewModel, state: BuildingsViewModel.State, bindings: ViewModelBindings<BuildingsViewModel>) -> some View {
     RouterStack(
       parentRouter: viewModel.router,
       root: .buildings,
       pushContent: contentBuilder.pushContent)
     {
-      Text("BuildingsTabView")
-    }
-  }
-  
-}
-
-/*
-
-// MARK: - BuildingsTabView
-
-public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>: View {
-
-  // MARK: Lifecycle
-
-  public init(
-    path: Binding<NavigationPath>,
-    selectedView: Binding<ViewOrientation>,
-    _ roomsDestinationBuilderView: @escaping (Building) -> BuildingDestination,
-    _ roomDestinationBuilderView: @escaping (Room) -> RoomDestination)
-  {
-    _path = path
-    _selectedView = selectedView
-    self.roomsDestinationBuilderView = roomsDestinationBuilderView
-    self.roomDestinationBuilderView = roomDestinationBuilderView
-  }
-
-  // MARK: Public
-
-  public var body: some View {
-    NavigationStack(path: $path) {
-      mainContent
-    }
-    .alert(item: loadBuildingErrorBinding) { error in
-      Alert(
-        title: Text(error.title),
-        message: Text(error.message),
-        dismissButton: .default(Text("OK")))
+      mainContent(state: state, bindings: bindings)
+        .onAppear {
+          send(.updateBuildings)
+        }
     }
   }
 
   // MARK: Internal
-
-  @Binding var path: NavigationPath
   @State var rowHeight: CGFloat?
-  @Binding var selectedView: ViewOrientation
-  @State var cardWidth: CGFloat?
-
-  let roomsDestinationBuilderView: (Building) -> BuildingDestination
-  let roomDestinationBuilderView: (Room) -> RoomDestination
+  
+/*
 
   @ViewBuilder
   func buildingsCardSegment(for campus: String, from buildings: [Building]) -> some View {
@@ -110,36 +72,40 @@ public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>
       .padding(.top, BuildingsTabLayout.sectionHeaderTopPadding)
     }
   }
+ 
+*/
 
   @ViewBuilder
-  func buildingsListSegment(for campus: String, from buildings: [Building]) -> some View {
-    if buildings.isEmpty {
-      EmptyView()
-    } else {
+  func buildingsListSegment(for campus: String, state: BuildingsViewModel.State) -> some View {
+    if let buildings = state.buildings, !buildings.isEmpty {
       Section {
-        ForEach(buildings) { building in
+        // TODO: Make a custom RandomAccessCollection Adapter to provide indices
+        ForEach(buildings.enumerated().map(\.self), id: \.element) { (index, building) in
           GenericListRowView(
-            path: $path,
             rowHeight: $rowHeight,
-            building: building,
-            buildings: buildings,
-            isLoading: buildingViewModel.isLoading,
-            imageProvider: { buildingID in
-              BuildingImage[buildingID]
+            item: building,
+            index: index,
+            itemCount: buildings.count,
+            isLoading: state.isLoading,
+            imageProvider: {
+              BuildingImage[$0]
             })
-            .padding(.vertical, BuildingsTabLayout.listRowVerticalPadding)
+          { building in
+            GenericItemDataRow(rowHeight: $rowHeight, item: building)
+          }
+          .padding(.vertical, BuildingsTabLayout.listRowVerticalPadding)
         }
       } header: {
         Text(campus)
           .textCase(.uppercase)
           .foregroundStyle(theme.label.primary)
       }
+    } else {
+      EmptyView()
     }
   }
 
   // MARK: Private
-
-  @Environment(LiveBuildingViewModel.self) private var buildingViewModel
 
   @Environment(Theme.self) private var theme
   @Environment(\.colorScheme) private var colorScheme
@@ -149,49 +115,26 @@ public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>
     GridItem(.flexible()),
   ]
 
-  private var searchTextBinding: Binding<String> {
-    Binding(
-      get: { buildingViewModel.searchText },
-      set: { buildingViewModel.searchText = $0 })
-  }
-
-  private var loadBuildingErrorBinding: Binding<RoomModels.AlertError?> {
-    Binding(
-      get: { buildingViewModel.loadBuildingErrorMessage },
-      set: { buildingViewModel.loadBuildingErrorMessage = $0 })
-  }
-
   @ViewBuilder
-  private var mainContent: some View {
-    buildingsView
+  private func mainContent(state: BuildingsViewModel.State, bindings: ViewModelBindings<BuildingsViewModel>) -> some View {
+    buildingsView(state: state)
       .refreshable {
-        Task {
-          buildingViewModel.reloadBuildings()
-        }
+        send(.updateBuildings)
       }
-      .redacted(reason: buildingViewModel.isLoading ? .placeholder : [])
+      .redacted(reason: state.isLoading ? .placeholder : [])
       .toolbar {
-        toolbarButtons
-      }
-      .navigationDestination(for: Building.self) { building in
-        roomsDestinationBuilderView(building)
-          .navigationTitle(building.name)
-          .navigationBarTitleDisplayMode(.inline)
-      }
-      .navigationDestination(for: Room.self) { room in
-        roomDestinationBuilderView(room)
-      }
-      .task {
-        if !buildingViewModel.hasLoaded {
-          buildingViewModel.onAppear()
-        }
+        toolbarButtons(state: state)
       }
       .navigationTitle("Buildings")
-      .searchable(text: searchTextBinding, placement: .navigationBarDrawer(displayMode: .always), prompt: "K17")
+      .searchable(text: bindings.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "K17")
   }
 
   @ViewBuilder
-  private var buildingsView: some View {
+  private func buildingsView(state: BuildingsViewModel.State) -> some View {
+    List {
+      buildingsListSegment(for: "Buildings", state: state)
+    }
+/*
     if selectedView == ViewOrientation.List {
       List {
         buildingsListSegment(for: "Upper campus", from: buildingViewModel.displayedBuildings.upper)
@@ -213,10 +156,11 @@ public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>
         color: theme.label.primary.opacity(BuildingsTabLayout.cardShadowOpacity),
         radius: BuildingsTabLayout.cardShadowRadius)
     }
+*/
   }
-
+  
   @ViewBuilder
-  private var toolbarButtons: some View {
+  private func toolbarButtons(state: BuildingsViewModel.State) -> some View {
     Group {
       Button {
         theme.toggleColorScheme(from: colorScheme)
@@ -228,15 +172,13 @@ public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>
 
       Menu {
         Button("Reverse", systemImage: "arrow.up.arrow.down") {
-          buildingViewModel.getBuildingsInOrder()
+          send(.reverseSortOptions)
         }
         Button("Alphabetical", systemImage: "character") {
-          buildingViewModel.sortOptions = .alphabetical
-          buildingViewModel.reloadBuildings()
+          send(.updateSortOptions(.alphabetical))
         }
         Button("Availability", systemImage: "calendar") {
-          buildingViewModel.sortOptions = .mostAvailable
-          buildingViewModel.reloadBuildings()
+          send(.updateSortOptions(.mostAvailable))
         }
       } label: {
         Image(systemName: "arrow.up.arrow.down")
@@ -245,13 +187,9 @@ public struct BuildingsTabView<BuildingDestination: View, RoomDestination: View>
       }
 
       Button {
-        if selectedView == ViewOrientation.Card {
-          selectedView = ViewOrientation.List
-        } else {
-          selectedView = ViewOrientation.Card
-        }
+        send(.toggleDisplay)
       } label: {
-        Image(systemName: selectedView == ViewOrientation.List ? "square.grid.2x2" : "list.bullet")
+        Image(systemName: state.display == .list ? "square.grid.2x2" : "list.bullet")
           .resizable()
           .frame(width: BuildingsTabLayout.toolbarViewToggleIconWidth, height: BuildingsTabLayout.toolbarIconHeight)
       }
@@ -277,6 +215,8 @@ private enum BuildingsTabLayout {
   static let toolbarSortIconWidth: CGFloat = 25
   static let toolbarViewToggleIconWidth: CGFloat = 22
 }
+
+/*
 
 // MARK: - PreviewWrapper
 

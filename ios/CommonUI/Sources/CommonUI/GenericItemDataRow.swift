@@ -67,6 +67,7 @@ public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasNam
           .truncationMode(.tail)
 
         if let room = item as? Room {
+          /*
           let isFilterActive = roomViewModel.selectedDate != DateDefaults.selectedDate
           let bookings = roomViewModel.bookingsByRoomId[room.id]
           Text(room.statusTextWhenFiltering(
@@ -86,6 +87,7 @@ public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasNam
                   referenceInstant: roomViewModel.selectedDate,
                   isCustomFilterActive: isFilterActive,
                   bookings: bookings)))
+           */
         } else if let building = item as? Building {
           Text("^[\(building.numberOfAvailableRooms ?? 0) room](inflect: true) available")
         }
@@ -105,7 +107,7 @@ public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasNam
   // MARK: Private
 
   @Environment(Theme.self) private var theme
-  @Environment(LiveRoomViewModel.self) private var roomViewModel
+//  @Environment(LiveRoomViewModel.self) private var roomViewModel
 
   @Binding private var rowHeight: CGFloat?
 

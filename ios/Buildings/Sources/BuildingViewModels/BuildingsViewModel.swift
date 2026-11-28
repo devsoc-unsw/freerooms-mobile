@@ -21,27 +21,86 @@ public import FreeroomsNavigation
 public final class BuildingsViewModel {
   public final class State {
     public private(set) var isLoading: Bool = false
-    public private(set) var searchText: String = ""
     public private(set) var sortOptions: Building.SortOptions = .alphabetical
+    
+    // Display
+    public private(set) var display: ViewOrientation = .list
+    
+    // Searching
+    public private(set) var searchText: String = ""
+    
+    // Error Handling
+    public private(set) var loadBuildingErrorMessage: AlertError? = nil
     
     @Bound(source: \BuildingsViewModel.buildingService.source)
     public private(set) var buildings: [Building]?
   }
   
   public enum Action {
+    
+    /// Updates the current search text
+    @StateBinding(\State.searchText)
+    case updateSearchText(String)
+    
+    /// Updates current options for sorting
+    case updateSortOptions(Building.SortOptions)
+    
+    /// Changes from `ViewOrientation.list` to `ViewOrientation.card`
+    case toggleDisplay
+    
+    /// Reverses the current sort options
+    case reverseSortOptions
+    
+    /// Refresh the current list of buildings
     case updateBuildings
+
   }
   
   @discardableResult
   public func handle(_ action: Action) -> ActionCompletion {
     switch action {
-    case .updateBuildings:
+      
+    case .updateSearchText(let newSearch):
+      #warning("TODO: Not implemented")
       return .completed
+      
+    case .updateSortOptions(let newOptions):
+      #warning("TODO: Not implemented")
+      return .completed
+      
+    case .toggleDisplay:
+      updateState(\.display, to: state.display.toggled())
+      return .completed
+      
+    case .reverseSortOptions:
+      updateState(\.sortOptions, to: state.sortOptions.reversed())
+      return .completed
+      
+    case .updateBuildings:
+      updateState(\.isLoading, to: true)
+      return loadingEffect.run(for: self, operation: buildingService.fetchBuildings) { owner, result in
+        
+        // Remeover to set isLoading back to false
+        owner.updateState(\.isLoading, to: false)
+        
+        // The buildings will update in the UI due to the fact that State.buildings
+        // is bound to buildingService.source
+        
+        // Present the error if it occurs
+        if case .failure(let error) = result {
+          owner.updateState(
+            \.loadBuildingErrorMessage,
+             to: AlertError(message: error.localizedDescription))
+        }
+        
+      }.completion
     }
   }
   
   public let router: FreeroomsNavigationScene.Router
   public let buildingService: any BuildingServiceProtocol
+  
+  private let loadingEffect = LatestEffect()
 }
 
 /*

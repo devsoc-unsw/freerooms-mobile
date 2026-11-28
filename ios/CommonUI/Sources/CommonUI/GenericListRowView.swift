@@ -257,7 +257,7 @@ extension GenericListRowView where
   ImageContent == CachedImage,
   RowContent == GenericItemDataRow<Building>
 {
-  @available(*, deprecated, renamed: "init(rowHeight:item:itemCount:isLoading:onSelect:imageProvider:content:)", message: "Prefer using the new initializer, which runs in O(1) instead of O(n).")
+  @available(*, deprecated, renamed: "init(rowHeight:building:itemCount:isLoading:onSelect:imageProvider:)", message: "Prefer using the new initializer, which runs in O(1) instead of O(n).")
   public init(
     path: Binding<NavigationPath>,
     rowHeight: Binding<CGFloat?>,

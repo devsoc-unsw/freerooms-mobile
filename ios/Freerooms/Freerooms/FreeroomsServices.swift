@@ -12,6 +12,8 @@ import BuildingServices
 import RoomServices
 
 /// A group of dependencies and services for `ViewModel`s
+///
+/// This groups application services and loaders together for convenience
 final class FreeroomsServices: Sendable {
   
   // Endpoints
@@ -51,13 +53,14 @@ final class FreeroomsServices: Sendable {
   
   /// Create the default **live** service group
   ///
+  /// - Parameters:
+  ///   - endpoints: The endpoints to use
+  ///
   /// > Important:
   /// > Do not call this multiple times, keep the service group after creation.
-  static func makeDefault() -> FreeroomsServices {
-    
-    // Get the current production endpoints
-    // TODO: Avoid hardcoding these endpoints
-    let endpoints = FreeroomsEndpoints.production
+  static func makeDefault(
+    using endpoints: FreeroomsEndpoints = .production
+  ) -> FreeroomsServices {
     
     // Get the URLSession
     let httpSession = DevSoc.urlSession
