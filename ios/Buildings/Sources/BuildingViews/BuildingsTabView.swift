@@ -80,7 +80,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
     if let buildings = state.buildings, !buildings.isEmpty {
       Section {
         // TODO: Make a custom RandomAccessCollection Adapter to provide indices
-        ForEach(buildings.enumerated().map(\.self), id: \.element) { (index, building) in
+        ForEach(buildings.polyfillEnumerated(), id: \.element) { (index, building) in
           GenericListRowView(
             rowHeight: $rowHeight,
             item: building,
