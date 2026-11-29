@@ -44,5 +44,5 @@ internal fun String?.hidesBottomBar(): Boolean {
 }
 
 internal fun String?.drawsBehindStatusBar(): Boolean {
-    return this == FreeroomsRoute.RoomDetails || this == FreeroomsRoute.Map
+    return this == FreeroomsRoute.Map
 }
