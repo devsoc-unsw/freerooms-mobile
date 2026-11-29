@@ -11,7 +11,8 @@ public import Location
 
 // MARK: - CampusBuildings
 
-public struct CampusBuildings {
+/// A collection of ``Building``s, split into their locations
+public struct CampusBuildings: Sendable, Equatable {
   public var upper: [Building]
   public var middle: [Building]
   public var lower: [Building]
@@ -20,6 +21,29 @@ public struct CampusBuildings {
     self.upper = upper
     self.middle = middle
     self.lower = lower
+  }
+  
+  /// Creates a ``CampusBuildings`` from categorising an existing collection of buildings
+  ///
+  /// The buildings are categorised based on ``GridReference/campusSection``.
+  public init(from buildings: some Collection<Building>) {
+    var upper: [Building] = []
+    var middle: [Building] = []
+    var lower: [Building] = []
+    
+    for building in buildings {
+      let gridReference = building.gridReference
+      switch gridReference.campusSection {
+      case .upper:
+        upper.append(building)
+      case .middle:
+        middle.append(building)
+      case .lower:
+        lower.append(building)
+      }
+    }
+    
+    self.init(upper: upper, middle: middle, lower: lower)
   }
 
   public var all: [Building] {

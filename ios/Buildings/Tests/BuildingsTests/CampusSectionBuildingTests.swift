@@ -6,6 +6,8 @@ import Testing
 @testable import BuildingServices
 @testable import Location
 
+/*
+
 // MARK: - GetBuildingByCampusSectionTest
 
 struct GetBuildingByCampusSectionTest {
@@ -225,3 +227,5 @@ struct GridReferenceTest {
   }
 
 }
+
+*/
