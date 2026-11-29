@@ -9,6 +9,10 @@ detekt {
     buildUponDefaultConfig = true
 }
 
+secrets {
+    defaultPropertiesFileName = "local.defaults.properties"
+}
+
 android {
     namespace = "com.devsoc.freerooms"
     compileSdk = 37

@@ -43,6 +43,6 @@ internal fun String?.hidesBottomBar(): Boolean {
     return this == FreeroomsRoute.BuildingRooms || this == FreeroomsRoute.RoomDetails
 }
 
-internal fun String?.isRoomDetailsRoute(): Boolean {
-    return this == FreeroomsRoute.RoomDetails
+internal fun String?.drawsBehindStatusBar(): Boolean {
+    return this == FreeroomsRoute.RoomDetails || this == FreeroomsRoute.Map
 }

@@ -53,14 +53,14 @@ internal fun FreeroomsApp(
     val currentRoute = navBackStackEntry?.destination?.route
     val selectedPage = currentRoute.toFreeroomsPage()
     val showBottomBar = !currentRoute.hidesBottomBar()
-    val isRoomDetails = currentRoute.isRoomDetailsRoute()
+    val drawsBehindStatusBar = currentRoute.drawsBehindStatusBar()
 
     Column(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
             .then(
-                if (isRoomDetails) {
+                if (drawsBehindStatusBar) {
                     Modifier
                 } else {
                     Modifier.statusBarsPadding()

@@ -16,7 +16,7 @@ import com.devsoc.freerooms.feature.rooms.data.Room
 import com.devsoc.freerooms.feature.rooms.data.statusText
 
 @Composable
-internal fun RoomCard(
+fun RoomCard(
     room: Room,
     modifier: Modifier = Modifier,
     onClick: (() -> Unit)? = null,

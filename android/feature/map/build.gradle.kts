@@ -28,6 +28,7 @@ dependencies {
     implementation(project(":feature:buildings"))
     implementation(project(":feature:rooms"))
     implementation(libs.androidx.compose.ui.text)
+    implementation(libs.androidx.compose.material.icons.extended)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
@@ -37,6 +38,9 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     implementation(libs.androidx.ui.graphics)
-    implementation(libs.maps.compose)
+    implementation(libs.mapbox.maps)
+    implementation(libs.mapbox.maps.compose)
+    implementation(libs.play.services.location)
+    implementation(libs.androidx.activity.compose)
     testImplementation(libs.junit)
 }
