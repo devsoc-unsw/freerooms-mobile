@@ -72,6 +72,15 @@ public struct CampusBuildings: Sendable, Equatable {
       return upper
     }
   }
+  
+  /// Filter by building, returning a new ``CampusBuildings`` structure containing the results
+  public func filter<E: Error>(_ isIncluded: (_ building: Building) throws(E) -> Bool) throws(E) -> CampusBuildings {
+    return CampusBuildings(
+      upper: try upper.filter(isIncluded),
+      middle: try middle.filter(isIncluded),
+      lower: try lower.filter(isIncluded))
+  }
+  
 }
 
 // MARK: - Building

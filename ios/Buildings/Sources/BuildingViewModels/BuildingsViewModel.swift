@@ -68,8 +68,8 @@ public final class BuildingsViewModel {
     switch action {
       
     case .updateSearchText(let newSearch):
-      #warning("TODO: Not implemented")
-      return .completed
+      updateState(\.searchText, to: newSearch)
+      return queryEffect.run { await self.interactor.setSearchQuery(newSearch) }.completion
       
     case .updateSortOptions(let newOptions):
       #warning("TODO: Not implemented")
@@ -131,6 +131,7 @@ public final class BuildingsViewModel {
   private let interactor: Interactor
   private let loadingEffect = LatestEffect()
   private let observationEffect = LatestEffect()
+  private let queryEffect = LatestEffect()
 }
 
 // MARK: - Interactor
@@ -144,6 +145,10 @@ extension BuildingsViewModel {
     
     private nonisolated let inputSource: ObservationSource<InputSnapshot>
     private nonisolated let channel = ObservationChannel<OutputSnapshot>(nil)
+    private nonisolated let id = UUID()
+    
+    /// The last applied search query, or `""`
+    private var searchQuery: String = ""
     
     private nonisolated let logger = Logger(
       subsystem: "app.devsoc.Freerooms.BuildingsViewModels",
@@ -162,12 +167,31 @@ extension BuildingsViewModel {
     /// Call this method within a ``ViewModel`` managed task.
     /// Trigger task cancellation to stop observing.
     func observe() async throws {
-      let id = UUID()
+      let id = self.id
       logger.trace("[\(id)] Began observing buildings")
       defer { logger.trace("[\(id)] Stopped observing buildings") }
       for try await snapshot in inputSource {
         update(from: snapshot)
       }
+    }
+    
+    /// Signal that the search query was updated, and refilter results
+    ///
+    /// If there are no current results, does nothing
+    func setSearchQuery(_ query: String) {
+      guard let latestBuildings = inputSource.currentSnapshot() else { return }
+      let latest = CampusBuildings(from: latestBuildings)
+      self.searchQuery = query
+      
+      // Ignore empty search queries
+      guard !query.isEmpty else {
+        channel.publish(latest)
+        return
+      }
+      
+      // Filter the buildings based on search query
+      let filtered = latest.filter { $0.name.localizedStandardContains(query) }
+      channel.publish(filtered)
     }
     
     /// Convert building updates into `CampusBuildings`

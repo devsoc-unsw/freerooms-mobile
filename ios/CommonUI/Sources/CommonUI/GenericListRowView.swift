@@ -86,6 +86,24 @@ internal enum GenericListRowItemLocation: Sendable {
     return .middle
   }
   
+  var isTop: Bool {
+    switch self {
+    case .onlyItem, .top:
+      return true
+    case .bottom, .middle:
+      return false
+    }
+  }
+  
+  var isBottom: Bool {
+    switch self {
+    case .onlyItem, .bottom:
+      return true
+    case .top, .middle:
+      return false
+    }
+  }
+  
 }
 
 // MARK: - GenericListRowView
@@ -199,10 +217,10 @@ public struct GenericListRowView<
 
   private var cornerRadii: RectangleCornerRadii {
     RectangleCornerRadii(
-      topLeading: itemLocation == .top ? GenericListRowViewLayout.containerCornerRadius : 0,
-      bottomLeading: itemLocation == .bottom ? GenericListRowViewLayout.containerCornerRadius : 0,
-      bottomTrailing: itemLocation == .bottom ? GenericListRowViewLayout.containerCornerRadius : 0,
-      topTrailing: itemLocation == .top ? GenericListRowViewLayout.containerCornerRadius : 0)
+      topLeading: itemLocation.isTop ? GenericListRowViewLayout.containerCornerRadius : 0,
+      bottomLeading: itemLocation.isBottom ? GenericListRowViewLayout.containerCornerRadius : 0,
+      bottomTrailing: itemLocation.isBottom ? GenericListRowViewLayout.containerCornerRadius : 0,
+      topTrailing: itemLocation.isTop ? GenericListRowViewLayout.containerCornerRadius : 0)
   }
 
   private var rowBackground: some View {
@@ -215,8 +233,8 @@ public struct GenericListRowView<
         ],
         startPoint: .top,
         endPoint: .bottom))
-      .padding(.top, itemLocation == .top ? 0 : GenericListRowViewLayout.joinedRowOverlap)
-      .padding(.bottom, itemLocation == .bottom ? 0 : GenericListRowViewLayout.joinedRowOverlap)
+      .padding(.top, itemLocation.isTop ? 0 : GenericListRowViewLayout.joinedRowOverlap)
+      .padding(.bottom, itemLocation.isBottom ? 0 : GenericListRowViewLayout.joinedRowOverlap)
   }
 
   private var rowLabel: some View {
