@@ -31,7 +31,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
     {
       mainContent(state: state, bindings: bindings)
         .onAppear {
-          send(.updateBuildings)
+          send(.loadBuildingsIfNeeded)
         }
     }
   }
@@ -119,7 +119,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   private func mainContent(state: BuildingsViewModel.State, bindings: ViewModelBindings<BuildingsViewModel>) -> some View {
     buildingsView(state: state)
       .refreshable {
-        send(.updateBuildings)
+        send(.refreshBuildings)
       }
       .redacted(reason: state.isLoading ? .placeholder : [])
       .toolbar {

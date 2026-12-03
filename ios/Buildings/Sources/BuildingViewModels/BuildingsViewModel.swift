@@ -51,8 +51,13 @@ public final class BuildingsViewModel {
     /// Reverses the current sort options
     case reverseSortOptions
     
-    /// Refresh the current list of buildings
-    case updateBuildings
+    /// Loads an initial list of buildings if needed
+    ///
+    /// This action checks with the `BuildingService` and makes sure buildings are loaded.
+    case loadBuildingsIfNeeded
+    
+    /// Unconditionally loads buildings from the  `BuildingService`
+    case refreshBuildings
 
   }
   
@@ -76,7 +81,7 @@ public final class BuildingsViewModel {
       updateState(\.sortOptions, to: state.sortOptions.reversed())
       return .completed
       
-    case .updateBuildings:
+    case .refreshBuildings:
       updateState(\.isLoading, to: true)
       return loadingEffect.run(for: self, operation: buildingService.fetchBuildings) { owner, result in
         
@@ -94,13 +99,21 @@ public final class BuildingsViewModel {
         }
         
       }.completion
+      
+    case .loadBuildingsIfNeeded:
+      return loadingEffect.run { [self] in
+        guard await !self.buildingService.hasFetched else { return }
+        updateState(\.isLoading, to: true)
+        defer { updateState(\.isLoading, to: false) }
+        try await buildingService.fetchBuildings()
+      }.completion
     }
   }
   
   public let router: FreeroomsNavigationScene.Router
   public let buildingService: any BuildingServiceProtocol
   
-  private let loadingEffect = ConcurrentEffects()
+  private let loadingEffect = LatestEffect()
 }
 
 /*

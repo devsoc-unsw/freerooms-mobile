@@ -8,12 +8,17 @@
 public import BuildingModels
 import VISOR
 public import VISORObservation
-public import VISORTestDoubles
+import VISORTestDoubles
 import DevSocAPI
 
 /// Provides information about `Building`s
-@GenerateSpy(.sendable)
-@GenerateStub(.sendable)
+///
+/// This service provides an observable ``source``, allowing shown buildings to update automatically
+/// even if an update or refresh was triggered somewhere else in the application.
+// @GenerateSpy does not support effectful property accessor requirements (from macro 'GenerateSpy')
+// @GenerateSpy(.sendable)
+// @GenerateStub does not support effectful property accessor requirements (from macro 'GenerateStub')
+// @GenerateStub(.sendable)
 public protocol BuildingServiceProtocol: Sendable {
   
   /// An `ObservationSource` that produces updates on when the list of buildings changes
@@ -25,6 +30,11 @@ public protocol BuildingServiceProtocol: Sendable {
   @DefaultValue(ObservationSource<[Building]?>.constant(nil))
   var source: ObservationSource<[Building]?> { get }
   
+  /// Whether the service has **successfully** fetched buildings at least once
+  ///
+  /// This can be checked to prevent unnecessary fetches
+  var hasFetched: Bool { get async }
+  
   /// Fetches the latest status of buildings
   ///
   /// The result can be discarded, as the update can also be observed though ``channel``.
@@ -32,10 +42,26 @@ public protocol BuildingServiceProtocol: Sendable {
   @discardableResult
   func fetchBuildings() async throws -> [Building]
   
+  /// Fetches buildings only if they haven't already been fetched
+  ///
+  /// - Returns:
+  ///   An array of `Building`s, or `nil` if no fetch was required
+  @discardableResult
+  func fetchBuildingsIfNeeded() async throws -> [Building]?
+  
 }
 
-public final class BuildingService: BuildingServiceProtocol {
-  private let channel = ObservationChannel<[Building]?>(nil)
+extension BuildingServiceProtocol {
+  
+  public func fetchBuildingsIfNeeded() async throws -> [Building]? {
+    guard await !hasFetched else { return nil }
+    return try await fetchBuildings()
+  }
+  
+}
+
+public final actor BuildingService: BuildingServiceProtocol {
+  private nonisolated let channel = ObservationChannel<[Building]?>(nil)
   private let buildingLoader: any BuildingLoader
   
   public init(
@@ -44,15 +70,18 @@ public final class BuildingService: BuildingServiceProtocol {
     self.buildingLoader = buildingLoader
   }
   
-  public var source: ObservationSource<[Building]?> {
+  public nonisolated var source: ObservationSource<[Building]?> {
     channel.source
   }
+  
+  public var hasFetched: Bool = false
   
   @discardableResult
   public func fetchBuildings() async throws -> [Building] {
     do {
       let buildings = try await buildingLoader.fetch()
       channel.publish(buildings)
+      hasFetched = true
       return buildings
     } catch {
       channel.publish(nil)
