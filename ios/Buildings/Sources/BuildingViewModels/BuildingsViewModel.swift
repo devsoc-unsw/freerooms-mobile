@@ -100,7 +100,7 @@ public final class BuildingsViewModel {
   public let router: FreeroomsNavigationScene.Router
   public let buildingService: any BuildingServiceProtocol
   
-  private let loadingEffect = LatestEffect()
+  private let loadingEffect = ConcurrentEffects()
 }
 
 /*
