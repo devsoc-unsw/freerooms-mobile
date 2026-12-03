@@ -13,6 +13,7 @@ import RoomViewModels
 public import SwiftUI
 public import VISOR
 public import FreeroomsNavigation
+import Location
 
 @LazyViewModel(BuildingsViewModel.self)
 public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>: View {
@@ -76,10 +77,14 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
 */
 
   @ViewBuilder
-  func buildingsListSegment(for campus: String, state: BuildingsViewModel.State) -> some View {
-    if let buildings = state.buildings, !buildings.isEmpty {
+  func buildingsListSegment(
+    for section: CampusSection,
+    label: LocalizedStringKey,
+    state: BuildingsViewModel.State)
+    -> some View
+  {
+    if let buildings = state.buildings?.buildings(for: section) {
       Section {
-        // TODO: Make a custom RandomAccessCollection Adapter to provide indices
         ForEach(buildings.polyfillEnumerated(), id: \.element) { (index, building) in
           GenericListRowView(
             rowHeight: $rowHeight,
@@ -96,7 +101,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
           .padding(.vertical, BuildingsTabLayout.listRowVerticalPadding)
         }
       } header: {
-        Text(campus)
+        Text(label)
           .textCase(.uppercase)
           .foregroundStyle(theme.label.primary)
       }
@@ -132,7 +137,9 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   @ViewBuilder
   private func buildingsView(state: BuildingsViewModel.State) -> some View {
     List {
-      buildingsListSegment(for: "Buildings", state: state)
+      buildingsListSegment(for: .upper, label: "Upper Campus", state: state)
+      buildingsListSegment(for: .middle, label: "Middle Campus", state: state)
+      buildingsListSegment(for: .lower, label: "Lower Campus", state: state)
     }
 /*
     if selectedView == ViewOrientation.List {

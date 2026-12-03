@@ -13,7 +13,9 @@ import Location
 public import Observation
 public import RoomModels
 public import VISOR
+import VISORObservation
 public import FreeroomsNavigation
+import OSLog
 
 @ViewModel
 @MainActor
@@ -32,8 +34,8 @@ public final class BuildingsViewModel {
     // Error Handling
     public private(set) var loadBuildingErrorMessage: AlertError? = nil
     
-    @Bound(source: \BuildingsViewModel.buildingService.source)
-    public private(set) var buildings: [Building]?
+    @Bound(source: \BuildingsViewModel.interactor.source)
+    public private(set) var buildings: CampusBuildings?
   }
   
   public enum Action {
@@ -110,10 +112,75 @@ public final class BuildingsViewModel {
     }
   }
   
+  public init(
+    router: FreeroomsNavigationScene.Router,
+    buildingService: any BuildingServiceProtocol)
+  {
+    self.router = router
+    self.buildingService = buildingService
+    self.interactor = Interactor(inputSource: buildingService.source)
+    
+    // Begin observing buildings changes
+    self.observationEffect.run(operation: interactor.observe)
+  }
+  
+  public let state = State()
   public let router: FreeroomsNavigationScene.Router
   public let buildingService: any BuildingServiceProtocol
   
+  private let interactor: Interactor
   private let loadingEffect = LatestEffect()
+  private let observationEffect = LatestEffect()
+}
+
+// MARK: - Interactor
+
+extension BuildingsViewModel {
+  
+  /// Acts as an adaptor between the ``buildingService`` and the `ViewModel`
+  internal final actor Interactor: Sendable {
+    typealias InputSnapshot = [Building]?
+    typealias OutputSnapshot = CampusBuildings?
+    
+    private nonisolated let inputSource: ObservationSource<InputSnapshot>
+    private nonisolated let channel = ObservationChannel<OutputSnapshot>(nil)
+    
+    private nonisolated let logger = Logger(
+      subsystem: "app.devsoc.Freerooms.BuildingsViewModels",
+      category: "BuildingViewModel.Interactor")
+    
+    init(inputSource: ObservationSource<InputSnapshot>) {
+      self.inputSource = inputSource
+    }
+    
+    nonisolated var source: ObservationSource<OutputSnapshot> {
+      channel.source
+    }
+    
+    /// Observe ``source`` for changes
+    ///
+    /// Call this method within a ``ViewModel`` managed task.
+    /// Trigger task cancellation to stop observing.
+    func observe() async throws {
+      let id = UUID()
+      logger.trace("[\(id)] Began observing buildings")
+      defer { logger.trace("[\(id)] Stopped observing buildings") }
+      for try await snapshot in inputSource {
+        update(from: snapshot)
+      }
+    }
+    
+    /// Convert building updates into `CampusBuildings`
+    private func update(from snapshot: InputSnapshot) {
+      guard let snapshot else {
+        channel.publish(nil)
+        return
+      }
+      return channel.publish(CampusBuildings(from: snapshot))
+    }
+    
+  }
+  
 }
 
 /*

@@ -45,7 +45,13 @@ public struct CampusBuildings: Sendable, Equatable {
     
     self.init(upper: upper, middle: middle, lower: lower)
   }
-
+  
+  /// Get all the buildings
+  ///
+  /// Same as:
+  /// ```swift
+  /// upper + middle + lower
+  /// ```
   public var all: [Building] {
     var allBuildings = [Building]()
     allBuildings.reserveCapacity(upper.count + middle.count + lower.count)
@@ -53,6 +59,18 @@ public struct CampusBuildings: Sendable, Equatable {
     allBuildings.append(contentsOf: middle)
     allBuildings.append(contentsOf: lower)
     return allBuildings
+  }
+  
+  /// Get buildings based on their `CampusSection`
+  public func buildings(for section: CampusSection) -> [Building] {
+    switch section {
+    case .lower:
+      return lower
+    case .middle:
+      return middle
+    case .upper:
+      return upper
+    }
   }
 }
 
