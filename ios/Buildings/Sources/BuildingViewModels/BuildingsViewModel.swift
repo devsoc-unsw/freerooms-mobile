@@ -22,7 +22,7 @@ import OSLog
 @Observable
 public final class BuildingsViewModel {
   public final class State {
-    public private(set) var isLoading: Bool = false
+    public private(set) var isLoading: Bool = true
     public private(set) var sortOptions: Building.SortOptions = .alphabetical
     
     // Display
@@ -267,26 +267,6 @@ public class LiveBuildingViewModel: BuildingViewModel {
 
   public var allBuildings: [Building] {
     Building.SortOptions.alphabetical.sort(buildings.all)
-  }
-
-  public var placeHolderBuildings: CampusBuildings {
-    let createPlaceholder: (Int) -> Building = { index in
-      Building(
-        name: "Loading Building Name",
-        id: "placeholder-\(index)",
-        latitude: 0.0,
-        longitude: 0.0,
-        aliases: ["LBN"],
-        numberOfAvailableRooms: 5,
-        overallRating: 4.5)
-    }
-
-    // Create 2 placeholders for each section (6 total)
-    let upperPlaceholders = (0..<6).map(createPlaceholder)
-    let middlePlaceholders = (2..<12).map(createPlaceholder)
-    let lowerPlaceholders = (4..<18).map(createPlaceholder)
-
-    return CampusBuildings(upper: upperPlaceholders, middle: middlePlaceholders, lower: lowerPlaceholders)
   }
 
   public func reloadBuildings() {

@@ -77,15 +77,16 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
 */
 
   @ViewBuilder
-  func buildingsListSegment(
+  private func buildingsListSegment(
     for section: CampusSection,
     label: LocalizedStringKey,
+    buildings: CampusBuildings?,
     state: BuildingsViewModel.State)
     -> some View
   {
-    if let buildings = state.buildings?.buildings(for: section) {
+    if let buildings = buildings?.buildings(for: section) {
       Section {
-        ForEach(buildings.polyfillEnumerated(), id: \.element) { (index, building) in
+        ForEach(buildings.polyfillEnumerated(), id: \.element.id) { (index, building) in
           GenericListRowView(
             rowHeight: $rowHeight,
             item: building,
@@ -105,7 +106,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
           .textCase(.uppercase)
           .foregroundStyle(theme.label.primary)
       }
-    } else {
+    } else if state.isLoading {
       EmptyView()
     }
   }
@@ -136,10 +137,22 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
 
   @ViewBuilder
   private func buildingsView(state: BuildingsViewModel.State) -> some View {
+    
+    /// Use `CampusBuildings.placeholder` on first load
+    ///
+    /// Otherwise we can just redact the existing buildings while updating.
+    let buildings: CampusBuildings = {
+      if let b = state.buildings {
+        b
+      } else {
+        .placeholder
+      }
+    }()
+    
     List {
-      buildingsListSegment(for: .upper, label: "Upper Campus", state: state)
-      buildingsListSegment(for: .middle, label: "Middle Campus", state: state)
-      buildingsListSegment(for: .lower, label: "Lower Campus", state: state)
+      buildingsListSegment(for: .upper, label: "Upper Campus", buildings: buildings, state: state)
+      buildingsListSegment(for: .middle, label: "Middle Campus", buildings: buildings, state: state)
+      buildingsListSegment(for: .lower, label: "Lower Campus", buildings: buildings, state: state)
     }
 /*
     if selectedView == ViewOrientation.List {

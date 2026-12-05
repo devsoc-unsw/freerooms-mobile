@@ -47,7 +47,10 @@ struct FreeroomsApp: App {
     UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
     
     // Create services
-    self.services = FreeroomsServices.makeDefault()
+    let signposter = OSSignposter(logger: Self.logger)
+    self.services = signposter.withIntervalSignpost("[STARTUP] Creating Services") {
+      FreeroomsServices.makeDefault()
+    }
 
     // // Shared infrastructure
     // let locationService = FreeroomsApp.makeLocationService()
@@ -81,7 +84,7 @@ struct FreeroomsApp: App {
 
   // MARK: Internal
 
-  static let logger = Logger(subsystem: "com.devsoc.Freerooms", category: "FreeroomsApp")
+  static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
   static var sharedContainer: ModelContainer = {
     let schema = Schema([SwiftDataRoom.self, SwiftDataFavoriteRoom.self])
     let config = ModelConfiguration(schema: schema)

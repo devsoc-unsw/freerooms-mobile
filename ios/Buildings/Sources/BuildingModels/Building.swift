@@ -81,6 +81,27 @@ public struct CampusBuildings: Sendable, Equatable {
       lower: try lower.filter(isIncluded))
   }
   
+  /// Placeholder buildings to use in `UI`
+  public static var placeholder: CampusBuildings {
+    let createPlaceholder: (Int) -> Building = { index in
+      Building(
+        name: "Loading Building Name",
+        id: "placeholder-\(index)",
+        latitude: 0.0,
+        longitude: 0.0,
+        aliases: ["LBN"],
+        numberOfAvailableRooms: 5,
+        overallRating: 4.5)
+    }
+
+    // Create 2 placeholders for each section (6 total)
+    let upperPlaceholders = (0..<6).map(createPlaceholder)
+    let middlePlaceholders = (2..<12).map(createPlaceholder)
+    let lowerPlaceholders = (4..<18).map(createPlaceholder)
+
+    return CampusBuildings(upper: upperPlaceholders, middle: middlePlaceholders, lower: lowerPlaceholders)
+  }
+  
 }
 
 // MARK: - Building
