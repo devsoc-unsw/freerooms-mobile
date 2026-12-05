@@ -72,7 +72,8 @@ public final class BuildingsViewModel {
       return queryEffect.run { await self.interactor.setSearchQuery(newSearch) }.completion
       
     case .updateSortOptions(let newOptions):
-      #warning("TODO: Not implemented")
+      updateState(\.sortOptions, to: newOptions)
+      queryEffect.run { await self.interactor.setSortOptions(newOptions) }
       return .completed
       
     case .toggleDisplay:
@@ -80,7 +81,9 @@ public final class BuildingsViewModel {
       return .completed
       
     case .reverseSortOptions:
-      updateState(\.sortOptions, to: state.sortOptions.reversed())
+      let newOptions = state.sortOptions.reversed()
+      updateState(\.sortOptions, to: newOptions)
+      queryEffect.run { await self.interactor.setSortOptions(newOptions) }
       return .completed
       
     case .refreshBuildings:
@@ -150,6 +153,9 @@ extension BuildingsViewModel {
     /// The last applied search query, or `""`
     private var searchQuery: String = ""
     
+    /// The last applied sort option, or `Building.SortOptions.alphabetical`
+    private var sortOptions: Building.SortOptions = .alphabetical
+    
     private nonisolated let logger = Logger(
       subsystem: "app.devsoc.Freerooms.BuildingsViewModels",
       category: "BuildingViewModel.Interactor")
@@ -180,7 +186,7 @@ extension BuildingsViewModel {
     /// If there are no current results, does nothing
     func setSearchQuery(_ query: String) {
       guard let latestBuildings = inputSource.currentSnapshot() else { return }
-      let latest = CampusBuildings(from: latestBuildings)
+      let latest = CampusBuildings(from: sortOptions.sort(latestBuildings))
       self.searchQuery = query
       
       // Ignore empty search queries
@@ -192,6 +198,13 @@ extension BuildingsViewModel {
       // Filter the buildings based on search query
       let filtered = latest.filter { $0.name.localizedStandardContains(query) }
       channel.publish(filtered)
+    }
+    
+    func setSortOptions(_ option: Building.SortOptions) {
+      guard let latestBuildings = inputSource.currentSnapshot() else { return }
+      let latest = CampusBuildings(from: option.sort(latestBuildings))
+      self.sortOptions = option
+      channel.publish(latest)
     }
     
     /// Convert building updates into `CampusBuildings`
