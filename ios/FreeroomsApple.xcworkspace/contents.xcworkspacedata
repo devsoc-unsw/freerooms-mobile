@@ -5,6 +5,9 @@
       location = "group:Freerooms/Freerooms.xcodeproj">
    </FileRef>
    <FileRef
+      location = "group:FreeroomsKit">
+   </FileRef>
+   <FileRef
       location = "group:Bookings">
    </FileRef>
    <FileRef

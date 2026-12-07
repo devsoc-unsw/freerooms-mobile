@@ -1,5 +1,5 @@
 {
-  "originHash" : "6af1238e3c4ba8bc3869ac5ddddb508d0221f153bf1daaf2376cb3edb874e5e7",
+  "originHash" : "fcdd3a7b6fc213458f50033a54897ecc4d982e7f1c820fc83d4240f0a6ad179b",
   "pins" : [
     {
       "identity" : "apollo-ios",
@@ -33,8 +33,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/avdn-dev/VISOR.git",
       "state" : {
-        "revision" : "6227205f6aabbc2648559ae0b88fce9cdaf18b48",
-        "version" : "13.3.0"
+        "revision" : "d7a34d052c2ab77f9076c552ebdf7028c448406d",
+        "version" : "13.4.0"
       }
     }
   ],
