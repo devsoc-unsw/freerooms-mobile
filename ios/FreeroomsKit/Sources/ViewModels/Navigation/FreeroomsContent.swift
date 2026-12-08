@@ -39,3 +39,14 @@ public struct FreeroomsContentBuilder<
     self.fullScreenContent = fullScreenContent
   }
 }
+
+public struct EmptyContentBuilder: FreeroomsContentBuilderProtocol {
+  public init() {}
+  public let pushContent: (FreeroomsNavigationScene.Push) -> EmptyView = { _ in EmptyView() }
+  public let sheetContent: (FreeroomsNavigationScene.Sheet) -> EmptyView = { _ in EmptyView() }
+  public let fullScreenContent: (FreeroomsNavigationScene.FullScreen) -> EmptyView = { _ in EmptyView() }
+}
+
+extension FreeroomsContentBuilderProtocol where Self == EmptyContentBuilder {
+  public static var empty: Self { .init() }
+}

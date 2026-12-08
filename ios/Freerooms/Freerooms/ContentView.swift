@@ -19,7 +19,7 @@ struct ContentView: View {
 
   // MARK: Internal
   
-  init(services: FreeroomsServices) {
+  init(services: ServiceGroup) {
     
     // MARK: ViewModel Factory setup
     

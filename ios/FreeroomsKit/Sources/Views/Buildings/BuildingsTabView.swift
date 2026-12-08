@@ -20,7 +20,11 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   }
   
   @ViewBuilder
-  public func readyContent(viewModel: BuildingsViewModel, state: BuildingsViewModel.State, bindings: ViewModelBindings<BuildingsViewModel>) -> some View {
+  public func readyContent(
+    viewModel: BuildingsViewModel,
+    state: BuildingsViewModel.State,
+    bindings: ViewModelBindings<BuildingsViewModel>
+  ) -> some View {
     RouterStack(
       parentRouter: viewModel.router,
       root: .buildings,
@@ -110,7 +114,7 @@ private struct BuildingsTabContent: View {
           .textCase(.uppercase)
           .foregroundStyle(theme.label.primary)
       }
-    } else if state.isLoading {
+    } else {
       EmptyView()
     }
   }
@@ -131,7 +135,7 @@ private struct BuildingsTabContent: View {
       .refreshable {
         send(.refreshBuildings)
       }
-      .redacted(reason: state.isLoading ? .placeholder : [])
+      .redacted(reason: (state.isLoading || state.buildings == nil) ? .placeholder : [])
       .toolbar {
         toolbarButtons(state: state)
       }
@@ -238,4 +242,9 @@ private enum BuildingsTabLayout {
   static let toolbarIconPadding: CGFloat = 5
   static let toolbarSortIconWidth: CGFloat = 25
   static let toolbarViewToggleIconWidth: CGFloat = 22
+}
+
+#Preview {
+  BuildingsTabView(contentBuilder: .empty)
+    .previewEnvironment()
 }

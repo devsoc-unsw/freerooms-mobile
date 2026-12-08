@@ -1,63 +1,52 @@
 //
-//  FreeroomsServices.swift
+//  ServiceGroup.swift
 //  Freerooms
 //
 //  Created by Matthew Yuen on 28/11/2026.
 //
 
-public import Apollo
+import Apollo
+import FreeroomsModels
 public import Foundation
 
 /// A group of dependencies and services for `ViewModel`s
 ///
-/// This groups application services and loaders together for convenience
-public final class FreeroomsServices: Sendable {
+/// This groups application services together for convenience.
+/// Call ``production(using:)`` to create a ``ServiceGroup`` suitable for production use,
+/// or call ``preview(emulating:)`` to create a group for development and testing.
+///
+/// - Important:
+///   When adding new capabilities, only add outward facing services.
+///   (Don't add implementation details such as loaders)
+public final class ServiceGroup: Sendable {
   
   // Endpoints
   public let endpoints: FreeroomsEndpoints
-  
-  // Networking
-  public let httpClient: any HTTPSession
-  
-  // Apollo
-  public let apolloStore: ApolloStore
-  public let apolloClient: ApolloClient
-  
-  // Loaders
-  public let buildingLoader: any BuildingLoader
-  public let roomStatusLoader: any RoomStatusLoader
   
   // Services
   public let buildingService: any BuildingServiceProtocol
   
   public init(
     endpoints: FreeroomsEndpoints,
-    httpClient: any HTTPSession,
-    apolloStore: ApolloStore,
-    apolloClient: ApolloClient,
-    buildingLoader: any BuildingLoader,
-    roomStatusLoader: any RoomStatusLoader,
     buildingService: any BuildingServiceProtocol)
   {
     self.endpoints = endpoints
-    self.httpClient = httpClient
-    self.apolloStore = apolloStore
-    self.apolloClient = apolloClient
-    self.buildingLoader = buildingLoader
-    self.roomStatusLoader = roomStatusLoader
     self.buildingService = buildingService
   }
   
   /// Create the default **live** service group
   ///
+  /// This service group uses production services directly
+  ///
   /// - Parameters:
   ///   - endpoints: The endpoints to use
   ///
-  /// > Important:
-  /// > Do not call this multiple times, keep the service group after creation.
-  public static func makeDefault(
+  /// - Important:
+  ///   Do not call this multiple times, keep the service group after creation.
+  ///   Creating multiple ``ServiceGroup``s is expensive and may violate service invariants.
+  public static func production(
     using endpoints: FreeroomsEndpoints = .production
-  ) -> FreeroomsServices {
+  ) -> ServiceGroup {
     
     // Get the URLSession
     let httpSession = URLSession.freerooms
@@ -88,13 +77,23 @@ public final class FreeroomsServices: Sendable {
     let buildingService = BuildingService(
       buildingLoader: buildingLoader)
     
-    return FreeroomsServices(
+    return ServiceGroup(
       endpoints: endpoints,
-      httpClient: httpSession,
-      apolloStore: apolloStore,
-      apolloClient: apolloClient,
-      buildingLoader: buildingLoader,
-      roomStatusLoader: roomStatusLoader,
+      buildingService: buildingService)
+  }
+  
+  /// Create a service group suitable for previews and testing
+  ///
+  /// This group provides local-compatible services with fixed results.
+  /// A network connection is not required to use them.
+  public static func preview(
+    emulating endpoints: FreeroomsEndpoints
+  ) -> ServiceGroup {
+    
+    let buildingService = FixedBuildingsService(buildings: Building.previewData)
+    
+    return ServiceGroup(
+      endpoints: endpoints,
       buildingService: buildingService)
   }
   

@@ -91,6 +91,43 @@ public final actor BuildingService: BuildingServiceProtocol {
   
 }
 
+/// A ``BuildingServiceProtocol`` that always returns the same buildings
+///
+/// This is useful for testing or previews
+public final actor FixedBuildingsService: BuildingServiceProtocol {
+  private nonisolated let channel = ObservationChannel<[Building]?>(nil)
+  private let buildings: [Building]
+  private let delay: Duration?
+  
+  /// Creates a new ``FixedBuildingsService`` with the specified buildings and delay
+  ///
+  /// - Parameters:
+  ///   - buildings: The buildings to return
+  ///   - delay: The time to wait before returning. Set to `nil` to not wait.
+  public init(
+    buildings: [Building],
+    delay: Duration? = .milliseconds(500))
+  {
+    self.buildings = buildings
+    self.delay = delay
+  }
+  
+  public nonisolated var source: ObservationSource<[Building]?> {
+    channel.source
+  }
+  
+  public var hasFetched: Bool = false
+  
+  @discardableResult
+  public func fetchBuildings() async throws -> [Building] {
+    if let delay { try await Task.sleep(for: delay) }
+    channel.publish(buildings)
+    hasFetched = true
+    return buildings
+  }
+  
+}
+
 /*
 
 public typealias GetBuildingsResult = Swift.Result<[Building], FetchBuildingsError>

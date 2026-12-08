@@ -17,7 +17,7 @@ import FreeroomsKit
 
 @main
 struct FreeroomsApp: App {
-  let services: FreeroomsServices
+  let services: ServiceGroup
 
   // MARK: Lifecycle
 
@@ -30,7 +30,7 @@ struct FreeroomsApp: App {
     
     // Create services
     self.services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
-      FreeroomsServices.makeDefault()
+      ServiceGroup.production()
     }
 
     // // Shared infrastructure
