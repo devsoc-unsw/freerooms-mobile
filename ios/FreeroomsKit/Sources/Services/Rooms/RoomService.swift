@@ -1,0 +1,135 @@
+//
+//  RoomService.swift
+//  FreeroomsKit
+//
+//  Created by Matthew Yuen on 9/12/2026.
+//
+
+import VISOR
+public import FreeroomsModels
+public import VISORObservation
+import VISORTestDoubles
+
+// MARK: - RoomServiceProtocol
+
+/// Provies information about `Rooms`s
+///
+/// This service provides an observable ``allRoomsSource``, allowing show rooms to update automatically
+/// even if an update or refresh was triggered somewhere else in the application.
+public protocol RoomServiceProtocol: AnyObject, Sendable {
+  
+  /// An `ObservationSource` that provides updates on when the list of rooms changes
+  ///
+  /// `ObservationSource` conforms to `AsyncSequence`, but `ViewModel`s can also bind
+  /// to it to update UI.
+  ///
+  /// To potentially update this value, call ``fetchRooms()``. This value starts as `nil`.
+  var allRoomsSource: ObservationSource<Result<[Room], any Error>?> { get }
+  
+  /// Whether the service has **successfully** fetched **all** rooms on the last fetch
+  ///
+  /// - Important:
+  ///   If a fetch fails to complete, the value must be set back to `false`
+  ///
+  /// This can be checked to prevent unnecessary fetches
+  var hasFetchedAllRooms: Bool { get async }
+  
+  /// Fetches the latest status of rooms
+  ///
+  /// The results can be discarded, as the update can also be observed through ``allRoomsSource``.
+  /// When an error occurs, a `nil` update to ``allRoomsSource`` will be published.
+  @discardableResult
+  func fetchAllRooms() async throws -> [Room]
+  
+  /// Fetches **all** rooms if they haven't already been fetched
+  ///
+  /// - Returns:
+  ///   An array of `Room`s, or `nil` if no fetch was required
+  @discardableResult
+  func fetchAllBuildingsIfNeeded() async throws -> [Room]?
+  
+  #warning("TODO: Add individual buildings room fetching")
+  #warning("TODO: Add individual room fetching")
+  // INFO: Bookings will be moved to a separate service
+}
+
+extension RoomServiceProtocol {
+  
+  public func fetchAllBuildingsIfNeeded() async throws -> [Room]? {
+    guard await !hasFetchedAllRooms else { return nil }
+    return try await fetchAllRooms()
+  }
+  
+}
+
+// MARK: - RoomService
+
+public final actor RoomsService: RoomServiceProtocol {
+  private nonisolated let allRoomsChannel = ObservationChannel<Result<[Room], any Error>?>(nil)
+  private let roomLoader: any RoomLoader
+  
+  public init(
+    roomLoader: any RoomLoader)
+  {
+    self.roomLoader = roomLoader
+  }
+  
+  public nonisolated var allRoomsSource: ObservationSource<Result<[Room], any Error>?> {
+    allRoomsChannel.source
+  }
+  
+  public var hasFetchedAllRooms: Bool = false
+  
+  @discardableResult
+  public func fetchAllRooms() async throws -> [Room] {
+    do {
+      let rooms = try await roomLoader.fetch().get()
+      allRoomsChannel.publish(.success(rooms))
+      hasFetchedAllRooms = true
+      return rooms
+    } catch {
+      allRoomsChannel.publish(.failure(error))
+      hasFetchedAllRooms = false
+      throw error
+    }
+  }
+  
+}
+
+// MARK: FixedRoomsService
+
+/// A ``RoomServiceProtocol`` that always returns the same rooms
+///
+/// This is useful for testing or previews
+public final actor FixedRoomService: RoomServiceProtocol {
+  private nonisolated let allRoomsChannel = ObservationChannel<Result<[Room], any Error>?>(nil)
+  private let rooms: [Room]
+  private let delay: Duration?
+  
+  public nonisolated var allRoomsSource: ObservationSource<Result<[Room], any Error>?> {
+    allRoomsChannel.source
+  }
+  
+  public var hasFetchedAllRooms: Bool = false
+  
+  /// Creates a new ``FixedRoomService`` with the specified buildings and delay
+  ///
+  /// - Parameters:
+  ///   - rooms: The rooms to return
+  ///   - delay: The time to wait before returning. Set to `nil` to not wait
+  public init(
+    rooms: [Room],
+    delay: Duration? = .milliseconds(500))
+  {
+    self.rooms = rooms
+    self.delay = delay
+  }
+  
+  @discardableResult
+  public func fetchAllRooms() async throws -> [Room] {
+    if let delay { try await Task.sleep(for: delay) }
+    allRoomsChannel.publish(.success(rooms))
+    hasFetchedAllRooms = true
+    return rooms
+  }
+}

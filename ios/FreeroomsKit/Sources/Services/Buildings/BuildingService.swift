@@ -19,14 +19,14 @@ public import FreeroomsModels
 // @GenerateSpy(.sendable)
 // @GenerateStub does not support effectful property accessor requirements (from macro 'GenerateStub')
 // @GenerateStub(.sendable)
-public protocol BuildingServiceProtocol: Sendable {
+public protocol BuildingServiceProtocol: AnyObject, Sendable {
   
   /// An `ObservationSource` that produces updates on when the list of buildings changes
   ///
-  /// `ObservationChannel` conforms to `AsyncSequence`, but `ViewModel`s can also bind
+  /// `ObservationSource` conforms to `AsyncSequence`, but `ViewModel`s can also bind
   /// to it to update UI.
   ///
-  /// To potentially update this value, call ``fetchBuildings()``.
+  /// To potentially update this value, call ``fetchBuildings()``. This value starts as `nil`.
   @DefaultValue(ObservationSource<[Building]?>.constant(nil))
   var source: ObservationSource<[Building]?> { get }
   
@@ -37,8 +37,8 @@ public protocol BuildingServiceProtocol: Sendable {
   
   /// Fetches the latest status of buildings
   ///
-  /// The result can be discarded, as the update can also be observed though ``channel``.
-  /// When an error occurs, a `nil` update to `channel` will be published.
+  /// The result can be discarded, as the update can also be observed though ``source``.
+  /// When an error occurs, a `nil` update to ``source`` will be published.
   @discardableResult
   func fetchBuildings() async throws -> [Building]
   

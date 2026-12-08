@@ -249,69 +249,7 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable {
 
 /*
 
-// MARK: - GraphQLRoomProtocol
 
-public nonisolated protocol GraphQLRoomProtocol {
-  var abbr: String { get }
-  var accessibility: [String] { get }
-  var audiovisual: [String] { get }
-  var buildingId: String { get }
-  var capacity: Int { get }
-  var floor: String? { get }
-  var id: String { get }
-  var infotechnology: [String] { get }
-  var lat: String { get }
-  var long: String { get }
-  var microphone: [String] { get }
-  var name: String { get }
-  var school: String { get }
-  var seating: String? { get }
-  var usage: String { get }
-  var service: [String] { get }
-  var writingMedia: [String] { get }
-}
-
-extension Room {
-
-  public nonisolated init?(from graphQLRoom: some GraphQLRoomProtocol) {
-    guard
-      let lat = Double(graphQLRoom.lat),
-      let long = Double(graphQLRoom.long)
-    else {
-      return nil
-    }
-
-    self.init(
-      abbreviation: graphQLRoom.abbr,
-      accessibility: graphQLRoom.accessibility,
-      audioVisual: graphQLRoom.audiovisual,
-      buildingId: graphQLRoom.buildingId,
-      capacity: graphQLRoom.capacity,
-      floor: graphQLRoom.floor,
-      id: graphQLRoom.id,
-      infoTechnology: graphQLRoom.infotechnology,
-      latitude: lat,
-      longitude: long,
-      microphone: graphQLRoom.microphone,
-      name: graphQLRoom.name,
-      school: graphQLRoom.school,
-      seating: graphQLRoom.seating,
-      usage: graphQLRoom.usage,
-      service: graphQLRoom.service,
-      writingMedia: graphQLRoom.writingMedia,
-      endTime: nil,
-      overallRating: nil)
-  }
-
-}
-
-// MARK: - DevSocAPI.AllRoomsQuery.Data.Room + GraphQLRoomProtocol
-
-nonisolated extension DevSocAPI.AllRoomsQuery.Data.Room: GraphQLRoomProtocol { }
-
-// MARK: - DevSocAPI.BuildingRoomsQuery.Data.Room + GraphQLRoomProtocol
-
-nonisolated extension DevSocAPI.BuildingRoomsQuery.Data.Room: GraphQLRoomProtocol { }
  
 */
 
