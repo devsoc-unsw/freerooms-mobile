@@ -26,16 +26,25 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
       root: .buildings,
       pushContent: contentBuilder.pushContent)
     {
-      mainContent(state: state, bindings: bindings)
+      BuildingsTabContent(state: state, send: send, bindings: bindings)
         .onAppear {
           send(.loadBuildingsIfNeeded)
         }
     }
   }
-
-  // MARK: Internal
-  @State var rowHeight: CGFloat?
   
+}
+ 
+private struct BuildingsTabContent: View {
+  let state: BuildingsViewModel.State
+  let send: ViewModelActionSender<BuildingsViewModel>
+  let bindings: ViewModelBindings<BuildingsViewModel>
+  
+  @State private var rowHeight: CGFloat?
+  
+  var body: some View {
+    mainContent
+  }
 /*
 
   @ViewBuilder
@@ -76,8 +85,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   private func buildingsListSegment(
     for section: CampusSection,
     label: LocalizedStringKey,
-    buildings: CampusBuildings?,
-    state: BuildingsViewModel.State)
+    buildings: CampusBuildings?)
     -> some View
   {
     if let buildings = buildings?.buildings(for: section) {
@@ -118,8 +126,8 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   ]
 
   @ViewBuilder
-  private func mainContent(state: BuildingsViewModel.State, bindings: ViewModelBindings<BuildingsViewModel>) -> some View {
-    buildingsView(state: state)
+  private var mainContent: some View {
+    buildingsView
       .refreshable {
         send(.refreshBuildings)
       }
@@ -132,7 +140,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
   }
 
   @ViewBuilder
-  private func buildingsView(state: BuildingsViewModel.State) -> some View {
+  private var buildingsView: some View {
     
     /// Use `CampusBuildings.placeholder` on first load
     ///
@@ -146,9 +154,9 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>:
     }()
     
     List {
-      buildingsListSegment(for: .upper, label: "Upper Campus", buildings: buildings, state: state)
-      buildingsListSegment(for: .middle, label: "Middle Campus", buildings: buildings, state: state)
-      buildingsListSegment(for: .lower, label: "Lower Campus", buildings: buildings, state: state)
+      buildingsListSegment(for: .upper, label: "Upper Campus", buildings: buildings)
+      buildingsListSegment(for: .middle, label: "Middle Campus", buildings: buildings)
+      buildingsListSegment(for: .lower, label: "Lower Campus", buildings: buildings)
     }
 /*
     if selectedView == ViewOrientation.List {
@@ -231,33 +239,3 @@ private enum BuildingsTabLayout {
   static let toolbarSortIconWidth: CGFloat = 25
   static let toolbarViewToggleIconWidth: CGFloat = 22
 }
-
-/*
-
-// MARK: - PreviewWrapper
-
-private struct PreviewWrapper: View {
-  @State var path = NavigationPath()
-  @State var selectedView = ViewOrientation.List
-
-  var body: some View {
-    let viewModel: LiveBuildingViewModel = PreviewBuildingViewModel()
-    BuildingsTabView(
-      path: $path,
-      selectedView: $selectedView)
-    { _ in
-      EmptyView() // Buildings destination
-    } _: { _ in
-      EmptyView() // Rooms destination
-    }
-    .environment(viewModel)
-    .environment(PreviewRoomViewModel() as LiveRoomViewModel)
-    .defaultTheme()
-  }
-}
-
-#Preview {
-  PreviewWrapper()
-}
-
-*/

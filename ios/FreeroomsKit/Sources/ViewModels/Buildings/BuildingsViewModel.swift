@@ -32,6 +32,7 @@ public final class BuildingsViewModel {
     
     @Bound(source: \BuildingsViewModel.interactor.source)
     public private(set) var buildings: CampusBuildings?
+
   }
   
   public enum Action {
