@@ -5,13 +5,20 @@
 //  Created by Yanlin Li  on 6/8/2025.
 //
 
-import BuildingModels
 public import Foundation
-import Location
-import Observation
-public import RoomInteractors
-public import RoomModels
-import RoomServices
+public import VISOR
+public import VISORObservation
+
+@ViewModel
+@MainActor
+@Observable
+public final class RoomsViewModel {
+  public final class State {
+    
+  }
+}
+
+/*
 
 // MARK: - RoomViewModel
 
@@ -447,3 +454,5 @@ public enum RoomBookingConstants {
 extension Double {
   public static let day: Double = 86_400
 }
+
+*/

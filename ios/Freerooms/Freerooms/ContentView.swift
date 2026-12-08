@@ -97,7 +97,7 @@ struct ContentView: View {
     sceneNotImplemented(forType: "FullScreen")
   }
   
-  private var contentBuilder: some FreeroomsContentBuilderProtocol {
+  private var contentBuilder: some FreeroomsContentBuilding {
     FreeroomsContentBuilder(
       pushContent: pushContent(for:),
       sheetContent: sheetContent(for:),

@@ -10,7 +10,7 @@ import FreeroomsServices
 public import FreeroomsViewModels
 public import VISOR
 
-public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBuilderProtocol>: ViewModifier {
+public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBuilding>: ViewModifier {
   private let services: ServiceGroup
   private let router: Router
   private let contentBuilder: ContentBuilder
@@ -54,9 +54,14 @@ public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBui
 extension View {
   
   /// Provides preview dependencies to a `View`
-  public func previewEnvironment<C: FreeroomsContentBuilderProtocol>(
+  ///
+  /// Use this modifier in order to provide `VISOR.ViewModel` factories, and provide a ``FreeroomsViews/Theme``.
+  ///
+  /// - Warning:
+  ///   Do not use this modifier in shipping applications. Only use it for previews.
+  public func previewEnvironment<C: FreeroomsContentBuilding>(
     router: Router<FreeroomsNavigationScene> = .preview(),
-    contentBuilder: C = EmptyContentBuilder()
+    contentBuilder: C = .empty
   ) -> some View {
     modifier(PreviewEnvironmentViewModifier<C>(router: router, contentBuilder: contentBuilder))
   }

@@ -8,7 +8,7 @@
 public import SwiftUI
 public import VISOR
 
-public protocol FreeroomsContentBuilderProtocol {
+public protocol FreeroomsContentBuilding {
   associatedtype PushContent: View
   associatedtype SheetContent: View
   associatedtype FullScreenContent: View
@@ -22,7 +22,7 @@ public struct FreeroomsContentBuilder<
   PushContent: View,
   SheetContent: View,
   FullScreenContent: View
->: FreeroomsContentBuilderProtocol {
+>: FreeroomsContentBuilding {
   public typealias Scene = FreeroomsNavigationScene
   
   public let pushContent: (Scene.Push) -> PushContent
@@ -40,13 +40,13 @@ public struct FreeroomsContentBuilder<
   }
 }
 
-public struct EmptyContentBuilder: FreeroomsContentBuilderProtocol {
+public struct EmptyContentBuilder: FreeroomsContentBuilding {
   public init() {}
   public let pushContent: (FreeroomsNavigationScene.Push) -> EmptyView = { _ in EmptyView() }
   public let sheetContent: (FreeroomsNavigationScene.Sheet) -> EmptyView = { _ in EmptyView() }
   public let fullScreenContent: (FreeroomsNavigationScene.FullScreen) -> EmptyView = { _ in EmptyView() }
 }
 
-extension FreeroomsContentBuilderProtocol where Self == EmptyContentBuilder {
+extension FreeroomsContentBuilding where Self == EmptyContentBuilder {
   public static var empty: Self { .init() }
 }

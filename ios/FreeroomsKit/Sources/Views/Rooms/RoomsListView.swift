@@ -5,11 +5,10 @@
 //  Created by Yanlin Li  on 17/9/2025.
 //
 
-public import BuildingModels
-public import CommonUI
-import RoomModels
-import RoomViewModels
 public import SwiftUI
+public import FreeroomsModels
+
+/*
 
 // MARK: - RoomsListView
 
@@ -115,6 +114,10 @@ public struct RoomsListView: View {
 
 }
 
+*/
+
+/*
+
 // MARK: - InteractivePopGestureEnabler
 
 private struct InteractivePopGestureEnabler: UIViewControllerRepresentable {
@@ -132,6 +135,10 @@ private struct InteractivePopGestureEnabler: UIViewControllerRepresentable {
 
   func updateUIViewController(_: Controller, context _: Context) { }
 }
+
+*/
+
+/*
 
 // MARK: - PreviewWrapper
 
@@ -160,3 +167,5 @@ private struct PreviewWrapper: View {
 #Preview {
   PreviewWrapper()
 }
+
+*/

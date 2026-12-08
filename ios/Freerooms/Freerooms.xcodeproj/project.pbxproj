@@ -9,9 +9,7 @@
 /* Begin PBXBuildFile section */
 		54179CC230414C4F0078709A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54179CC130414C4F0078709A /* WidgetKit.framework */; };
 		54179CC430414C4F0078709A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54179CC330414C4F0078709A /* SwiftUI.framework */; };
-		5436554030C7C3D80091E8EE /* FreeroomsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5436553F30C7C3D80091E8EE /* FreeroomsCore */; };
 		5436554230C7C3D80091E8EE /* FreeroomsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5436554130C7C3D80091E8EE /* FreeroomsKit */; };
-		5436554430C7C3D80091E8EE /* FreeroomsUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5436554330C7C3D80091E8EE /* FreeroomsUI */; };
 		54FB7D4830C7C0020063AD49 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 54FB7D4730C7C0020063AD49 /* Apollo */; };
 		54FB7D4B30C7C0240063AD49 /* VISOR in Frameworks */ = {isa = PBXBuildFile; productRef = 54FB7D4A30C7C0240063AD49 /* VISOR */; };
 /* End PBXBuildFile section */
@@ -98,10 +96,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				5436554030C7C3D80091E8EE /* FreeroomsCore in Frameworks */,
 				54FB7D4B30C7C0240063AD49 /* VISOR in Frameworks */,
 				5436554230C7C3D80091E8EE /* FreeroomsKit in Frameworks */,
-				5436554430C7C3D80091E8EE /* FreeroomsUI in Frameworks */,
 				54FB7D4830C7C0020063AD49 /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -206,9 +202,7 @@
 			packageProductDependencies = (
 				54FB7D4730C7C0020063AD49 /* Apollo */,
 				54FB7D4A30C7C0240063AD49 /* VISOR */,
-				5436553F30C7C3D80091E8EE /* FreeroomsCore */,
 				5436554130C7C3D80091E8EE /* FreeroomsKit */,
-				5436554330C7C3D80091E8EE /* FreeroomsUI */,
 			);
 			productName = Freerooms;
 			productReference = 96F9AFCA2D9BCC1200671174 /* Freerooms.app */;
@@ -624,10 +618,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = app.devsoc.Freerooms;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Debug;
 		};
@@ -665,10 +660,11 @@
 				PRODUCT_BUNDLE_IDENTIFIER = app.devsoc.Freerooms;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
-				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator xros xrsimulator";
 				SUPPORTS_MACCATALYST = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 2.0;
 			};
 			name = Release;
 		};
@@ -740,17 +736,9 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		5436553F30C7C3D80091E8EE /* FreeroomsCore */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = FreeroomsCore;
-		};
 		5436554130C7C3D80091E8EE /* FreeroomsKit */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = FreeroomsKit;
-		};
-		5436554330C7C3D80091E8EE /* FreeroomsUI */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = FreeroomsUI;
 		};
 		54FB7D4730C7C0020063AD49 /* Apollo */ = {
 			isa = XCSwiftPackageProductDependency;

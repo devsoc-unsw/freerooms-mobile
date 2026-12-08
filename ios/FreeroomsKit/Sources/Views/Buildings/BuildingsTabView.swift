@@ -12,7 +12,7 @@ public import SwiftUI
 public import VISOR
 
 @LazyViewModel(BuildingsViewModel.self)
-public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilderProtocol>: View {
+public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilding>: View {
   let contentBuilder: ContentBuilder
   
   public init(contentBuilder: ContentBuilder) {
