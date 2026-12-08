@@ -23,7 +23,7 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   /// `ObservationSource` conforms to `AsyncSequence`, but `ViewModel`s can also bind
   /// to it to update UI.
   ///
-  /// To potentially update this value, call ``fetchRooms()``. This value starts as `nil`.
+  /// To potentially update this value, call ``fetchAllRooms()``. This value starts as `nil`.
   var allRoomsSource: ObservationSource<Result<[Room], any Error>?> { get }
   
   /// Whether the service has **successfully** fetched **all** rooms on the last fetch
@@ -64,7 +64,7 @@ extension RoomServiceProtocol {
 
 // MARK: - RoomService
 
-public final actor RoomsService: RoomServiceProtocol {
+public final actor RoomService: RoomServiceProtocol {
   private nonisolated let allRoomsChannel = ObservationChannel<Result<[Room], any Error>?>(nil)
   private let roomLoader: any RoomLoader
   

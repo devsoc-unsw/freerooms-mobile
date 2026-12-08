@@ -25,13 +25,16 @@ public final class ServiceGroup: Sendable {
   
   // Services
   public let buildingService: any BuildingServiceProtocol
+  public let roomService: any RoomServiceProtocol
   
   public init(
     endpoints: FreeroomsEndpoints,
-    buildingService: any BuildingServiceProtocol)
+    buildingService: any BuildingServiceProtocol,
+    roomService: any RoomServiceProtocol)
   {
     self.endpoints = endpoints
     self.buildingService = buildingService
+    self.roomService = roomService
   }
   
   /// Create the default **live** service group
@@ -73,13 +76,23 @@ public final class ServiceGroup: Sendable {
       roomStatusLoader: roomStatusLoader,
       buildingsCache: nil)
     
-    // Building service
+    // Room Loader
+    let roomLoader = LiveGraphQLRoomLoader(
+      client: apolloClient,
+      roomStatusLoader: roomStatusLoader)
+    
+    // Building Service
     let buildingService = BuildingService(
       buildingLoader: buildingLoader)
     
+    // Room Service
+    let roomService = RoomService(
+      roomLoader: roomLoader)
+    
     return ServiceGroup(
       endpoints: endpoints,
-      buildingService: buildingService)
+      buildingService: buildingService,
+      roomService: roomService)
   }
   
   /// Create a service group suitable for previews and testing
@@ -92,9 +105,13 @@ public final class ServiceGroup: Sendable {
     
     let buildingService = FixedBuildingsService(buildings: Building.previewData)
     
+    #warning("TODO: Provide some preview rooms")
+    let roomService = FixedRoomService(rooms: [])
+    
     return ServiceGroup(
       endpoints: endpoints,
-      buildingService: buildingService)
+      buildingService: buildingService,
+      roomService: roomService)
   }
   
 }
