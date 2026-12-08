@@ -7,34 +7,16 @@
 
 import Apollo
 import AppIntents
-import BookingInteractors
-import BookingServices
-import BookingViewModels
-import BuildingInteractors
-import BuildingModels
-import BuildingServices
-import BuildingViewModels
-import BuildingViews
-import CommonUI
 import Foundation
-import FreeroomsNavigation
-import Location
-import LocationInteractors
-import Networking
 import OSLog
-import Persistence
-import RoomInteractors
-import RoomModels
-import RoomServices
-import RoomViewModels
 import SwiftData
 import SwiftUI
+import FreeroomsKit
 
 // MARK: - FreeroomsApp
 
 @main
 struct FreeroomsApp: App {
-  
   let services: FreeroomsServices
 
   // MARK: Lifecycle
@@ -47,8 +29,7 @@ struct FreeroomsApp: App {
     UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
     
     // Create services
-    let signposter = OSSignposter(logger: Self.logger)
-    self.services = signposter.withIntervalSignpost("[STARTUP] Creating Services") {
+    self.services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
       FreeroomsServices.makeDefault()
     }
 
@@ -84,14 +65,19 @@ struct FreeroomsApp: App {
 
   // MARK: Internal
 
+  static let signposter = OSSignposter(logger: Self.logger)
   static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
+  
+  var signposter: OSSignposter { Self.signposter }
+  var logger: Logger { Self.logger }
+
+  /*
   static var sharedContainer: ModelContainer = {
     let schema = Schema([SwiftDataRoom.self, SwiftDataFavoriteRoom.self])
     let config = ModelConfiguration(schema: schema)
     return try! ModelContainer(for: schema, configurations: [config])
   }()
-
-  var logger: Logger { Self.logger }
+   */
 
   var body: some Scene {
     WindowGroup {

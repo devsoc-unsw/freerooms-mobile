@@ -7,29 +7,16 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2D7043062FF7AD02006BF888 /* Bookings in Frameworks */ = {isa = PBXBuildFile; productRef = 2D7043052FF7AD02006BF888 /* Bookings */; };
-		5417827630418382005BCD5E /* FreeroomsIntents in Frameworks */ = {isa = PBXBuildFile; productRef = 5417827530418382005BCD5E /* FreeroomsIntents */; };
 		54179CC230414C4F0078709A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54179CC130414C4F0078709A /* WidgetKit.framework */; };
 		54179CC430414C4F0078709A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 54179CC330414C4F0078709A /* SwiftUI.framework */; };
-		54179CD630414EB90078709A /* FreeroomsIntents in Frameworks */ = {isa = PBXBuildFile; productRef = 54179CD530414EB90078709A /* FreeroomsIntents */; };
-		54179CD73041512F0078709A /* FreeroomsWidgetsExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 54179CC030414C4F0078709A /* FreeroomsWidgetsExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
-		541DCFCB2FD2A5150040EB0F /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 541DCFCA2FD2A5150040EB0F /* Apollo */; };
-		541DCFCE2FD2A5420040EB0F /* DevSocAPI in Frameworks */ = {isa = PBXBuildFile; productRef = 541DCFCD2FD2A5420040EB0F /* DevSocAPI */; };
-		5454D04130B83ABD005F6638 /* FreeroomsNavigation in Frameworks */ = {isa = PBXBuildFile; productRef = 5454D04030B83ABD005F6638 /* FreeroomsNavigation */; };
-		546D1A952F7AACA2000667BC /* VISOR in Frameworks */ = {isa = PBXBuildFile; productRef = 546D1A942F7AACA2000667BC /* VISOR */; };
-		546D1AA62F7AAD87000667BC /* RoomViewModels in Frameworks */ = {isa = PBXBuildFile; productRef = 546D1AA52F7AAD87000667BC /* RoomViewModels */; };
-		546D1AA82F7AAD87000667BC /* RoomViews in Frameworks */ = {isa = PBXBuildFile; productRef = 546D1AA72F7AAD87000667BC /* RoomViews */; };
-		54A692CB30BA891C0036633B /* BuildingServices in Frameworks */ = {isa = PBXBuildFile; productRef = 54A692CA30BA891C0036633B /* BuildingServices */; };
+		5436554030C7C3D80091E8EE /* FreeroomsCore in Frameworks */ = {isa = PBXBuildFile; productRef = 5436553F30C7C3D80091E8EE /* FreeroomsCore */; };
+		5436554230C7C3D80091E8EE /* FreeroomsKit in Frameworks */ = {isa = PBXBuildFile; productRef = 5436554130C7C3D80091E8EE /* FreeroomsKit */; };
+		5436554430C7C3D80091E8EE /* FreeroomsUI in Frameworks */ = {isa = PBXBuildFile; productRef = 5436554330C7C3D80091E8EE /* FreeroomsUI */; };
+		54FB7D4830C7C0020063AD49 /* Apollo in Frameworks */ = {isa = PBXBuildFile; productRef = 54FB7D4730C7C0020063AD49 /* Apollo */; };
+		54FB7D4B30C7C0240063AD49 /* VISOR in Frameworks */ = {isa = PBXBuildFile; productRef = 54FB7D4A30C7C0240063AD49 /* VISOR */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
-		54179CD83041512F0078709A /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 96F9AFC22D9BCC1200671174 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 54179CBF30414C4F0078709A;
-			remoteInfo = FreeroomsWidgetsExtension;
-		};
 		54179CDB304151380078709A /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 96F9AFC22D9BCC1200671174 /* Project object */;
@@ -46,33 +33,12 @@
 		};
 /* End PBXContainerItemProxy section */
 
-/* Begin PBXCopyFilesBuildPhase section */
-		54179CDA3041512F0078709A /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				54179CD73041512F0078709A /* FreeroomsWidgetsExtension.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-/* End PBXCopyFilesBuildPhase section */
-
 /* Begin PBXFileReference section */
 		54179CC030414C4F0078709A /* FreeroomsWidgetsExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = FreeroomsWidgetsExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		54179CC130414C4F0078709A /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		54179CC330414C4F0078709A /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		54972F192F7D030900538E99 /* Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		855865392DC3E3CA00FD9A1D /* Persistence */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Persistence; sourceTree = "<group>"; };
-		960DCBC32DB76060003D848F /* Location */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Location; sourceTree = "<group>"; };
-		96D65EDC2DA39DDA0060D06B /* Buildings */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Buildings; sourceTree = "<group>"; };
-		96D65EF52DA3A2400060D06B /* Networking */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Networking; sourceTree = "<group>"; };
-		96D65F322DA414120060D06B /* TestingSupport */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = TestingSupport; sourceTree = "<group>"; };
-		96DE0C302DFBD45C00C77DD5 /* CommonUI */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = CommonUI; sourceTree = "<group>"; };
 		96F9AFCA2D9BCC1200671174 /* Freerooms.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Freerooms.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		96FF8A022E0025E500BC4365 /* Rooms */ = {isa = PBXFileReference; lastKnownFileType = wrapper; path = Rooms; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -117,7 +83,6 @@
 			buildActionMask = 2147483647;
 			files = (
 				54179CC430414C4F0078709A /* SwiftUI.framework in Frameworks */,
-				54179CD630414EB90078709A /* FreeroomsIntents in Frameworks */,
 				54179CC230414C4F0078709A /* WidgetKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -133,15 +98,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				541DCFCB2FD2A5150040EB0F /* Apollo in Frameworks */,
-				2D7043062FF7AD02006BF888 /* Bookings in Frameworks */,
-				54A692CB30BA891C0036633B /* BuildingServices in Frameworks */,
-				546D1AA82F7AAD87000667BC /* RoomViews in Frameworks */,
-				546D1AA62F7AAD87000667BC /* RoomViewModels in Frameworks */,
-				546D1A952F7AACA2000667BC /* VISOR in Frameworks */,
-				541DCFCE2FD2A5420040EB0F /* DevSocAPI in Frameworks */,
-				5454D04130B83ABD005F6638 /* FreeroomsNavigation in Frameworks */,
-				5417827630418382005BCD5E /* FreeroomsIntents in Frameworks */,
+				5436554030C7C3D80091E8EE /* FreeroomsCore in Frameworks */,
+				54FB7D4B30C7C0240063AD49 /* VISOR in Frameworks */,
+				5436554230C7C3D80091E8EE /* FreeroomsKit in Frameworks */,
+				5436554430C7C3D80091E8EE /* FreeroomsUI in Frameworks */,
+				54FB7D4830C7C0020063AD49 /* Apollo in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -151,13 +112,6 @@
 		96D65EDD2DA39EA30060D06B /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				96FF8A022E0025E500BC4365 /* Rooms */,
-				855865392DC3E3CA00FD9A1D /* Persistence */,
-				96DE0C302DFBD45C00C77DD5 /* CommonUI */,
-				960DCBC32DB76060003D848F /* Location */,
-				96D65F322DA414120060D06B /* TestingSupport */,
-				96D65EF52DA3A2400060D06B /* Networking */,
-				96D65EDC2DA39DDA0060D06B /* Buildings */,
 				54179CC130414C4F0078709A /* WidgetKit.framework */,
 				54179CC330414C4F0078709A /* SwiftUI.framework */,
 			);
@@ -206,7 +160,6 @@
 			);
 			name = FreeroomsWidgetsExtension;
 			packageProductDependencies = (
-				54179CD530414EB90078709A /* FreeroomsIntents */,
 			);
 			productName = FreeroomsWidgetsExtension;
 			productReference = 54179CC030414C4F0078709A /* FreeroomsWidgetsExtension.appex */;
@@ -240,12 +193,10 @@
 				96F9AFC72D9BCC1200671174 /* Frameworks */,
 				96F9AFC82D9BCC1200671174 /* Resources */,
 				96D65E752DA387360060D06B /* ShellScript */,
-				54179CDA3041512F0078709A /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				54179CD93041512F0078709A /* PBXTargetDependency */,
 				54179CDC304151380078709A /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -253,15 +204,11 @@
 			);
 			name = Freerooms;
 			packageProductDependencies = (
-				546D1A942F7AACA2000667BC /* VISOR */,
-				546D1AA52F7AAD87000667BC /* RoomViewModels */,
-				546D1AA72F7AAD87000667BC /* RoomViews */,
-				541DCFCA2FD2A5150040EB0F /* Apollo */,
-				541DCFCD2FD2A5420040EB0F /* DevSocAPI */,
-				2D7043052FF7AD02006BF888 /* Bookings */,
-				5417827530418382005BCD5E /* FreeroomsIntents */,
-				5454D04030B83ABD005F6638 /* FreeroomsNavigation */,
-				54A692CA30BA891C0036633B /* BuildingServices */,
+				54FB7D4730C7C0020063AD49 /* Apollo */,
+				54FB7D4A30C7C0240063AD49 /* VISOR */,
+				5436553F30C7C3D80091E8EE /* FreeroomsCore */,
+				5436554130C7C3D80091E8EE /* FreeroomsKit */,
+				5436554330C7C3D80091E8EE /* FreeroomsUI */,
 			);
 			productName = Freerooms;
 			productReference = 96F9AFCA2D9BCC1200671174 /* Freerooms.app */;
@@ -299,13 +246,9 @@
 			mainGroup = 96F9AFC12D9BCC1200671174;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				546D1A932F7AAC20000667BC /* XCRemoteSwiftPackageReference "VISOR" */,
-				546D1A962F7AACB9000667BC /* XCLocalSwiftPackageReference "../CommonUI" */,
-				546D1A992F7AAD16000667BC /* XCLocalSwiftPackageReference "../Buildings" */,
-				546D1AA42F7AAD87000667BC /* XCLocalSwiftPackageReference "../Rooms" */,
-				541DCFC92FD2A5150040EB0F /* XCRemoteSwiftPackageReference "apollo-ios" */,
-				541DCFCC2FD2A5420040EB0F /* XCLocalSwiftPackageReference "../DevSocAPI" */,
-				2D7043072FF7AD0C006BF888 /* XCLocalSwiftPackageReference "../Bookings" */,
+				54FB7D4630C7C0020063AD49 /* XCRemoteSwiftPackageReference "apollo-ios" */,
+				54FB7D4930C7C0230063AD49 /* XCRemoteSwiftPackageReference "VISOR" */,
+				5436553E30C7C3D80091E8EE /* XCLocalSwiftPackageReference "../FreeroomsKit" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 96F9AFCB2D9BCC1200671174 /* Products */;
@@ -389,11 +332,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		54179CD93041512F0078709A /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 54179CBF30414C4F0078709A /* FreeroomsWidgetsExtension */;
-			targetProxy = 54179CD83041512F0078709A /* PBXContainerItemProxy */;
-		};
 		54179CDC304151380078709A /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = 54179CBF30414C4F0078709A /* FreeroomsWidgetsExtension */;
@@ -774,89 +712,53 @@
 /* End XCConfigurationList section */
 
 /* Begin XCLocalSwiftPackageReference section */
-		2D7043072FF7AD0C006BF888 /* XCLocalSwiftPackageReference "../Bookings" */ = {
+		5436553E30C7C3D80091E8EE /* XCLocalSwiftPackageReference "../FreeroomsKit" */ = {
 			isa = XCLocalSwiftPackageReference;
-			relativePath = ../Bookings;
-		};
-		541DCFCC2FD2A5420040EB0F /* XCLocalSwiftPackageReference "../DevSocAPI" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../DevSocAPI;
-		};
-		546D1A962F7AACB9000667BC /* XCLocalSwiftPackageReference "../CommonUI" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../CommonUI;
-		};
-		546D1A992F7AAD16000667BC /* XCLocalSwiftPackageReference "../Buildings" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../Buildings;
-		};
-		546D1AA42F7AAD87000667BC /* XCLocalSwiftPackageReference "../Rooms" */ = {
-			isa = XCLocalSwiftPackageReference;
-			relativePath = ../Rooms;
+			relativePath = ../FreeroomsKit;
 		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		541DCFC92FD2A5150040EB0F /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
+		54FB7D4630C7C0020063AD49 /* XCRemoteSwiftPackageReference "apollo-ios" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/apollographql/apollo-ios";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 2.4.0;
+				minimumVersion = 2.6.0;
 			};
 		};
-		546D1A932F7AAC20000667BC /* XCRemoteSwiftPackageReference "VISOR" */ = {
+		54FB7D4930C7C0230063AD49 /* XCRemoteSwiftPackageReference "VISOR" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/avdn-dev/VISOR.git";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 13.0.0;
+				minimumVersion = 13.4.0;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		2D7043052FF7AD02006BF888 /* Bookings */ = {
+		5436553F30C7C3D80091E8EE /* FreeroomsCore */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = Bookings;
+			productName = FreeroomsCore;
 		};
-		5417827530418382005BCD5E /* FreeroomsIntents */ = {
+		5436554130C7C3D80091E8EE /* FreeroomsKit */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = FreeroomsIntents;
+			productName = FreeroomsKit;
 		};
-		54179CD530414EB90078709A /* FreeroomsIntents */ = {
+		5436554330C7C3D80091E8EE /* FreeroomsUI */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = FreeroomsIntents;
+			productName = FreeroomsUI;
 		};
-		541DCFCA2FD2A5150040EB0F /* Apollo */ = {
+		54FB7D4730C7C0020063AD49 /* Apollo */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 541DCFC92FD2A5150040EB0F /* XCRemoteSwiftPackageReference "apollo-ios" */;
+			package = 54FB7D4630C7C0020063AD49 /* XCRemoteSwiftPackageReference "apollo-ios" */;
 			productName = Apollo;
 		};
-		541DCFCD2FD2A5420040EB0F /* DevSocAPI */ = {
+		54FB7D4A30C7C0240063AD49 /* VISOR */ = {
 			isa = XCSwiftPackageProductDependency;
-			productName = DevSocAPI;
-		};
-		5454D04030B83ABD005F6638 /* FreeroomsNavigation */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = FreeroomsNavigation;
-		};
-		546D1A942F7AACA2000667BC /* VISOR */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 546D1A932F7AAC20000667BC /* XCRemoteSwiftPackageReference "VISOR" */;
+			package = 54FB7D4930C7C0230063AD49 /* XCRemoteSwiftPackageReference "VISOR" */;
 			productName = VISOR;
-		};
-		546D1AA52F7AAD87000667BC /* RoomViewModels */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = RoomViewModels;
-		};
-		546D1AA72F7AAD87000667BC /* RoomViews */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = RoomViews;
-		};
-		54A692CA30BA891C0036633B /* BuildingServices */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = BuildingServices;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

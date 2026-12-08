@@ -11,9 +11,6 @@ let package = Package(
     .library(
       name: "CommonUI",
       targets: ["CommonUI"]),
-    .library(
-      name: "FreeroomsNavigation",
-      targets: ["FreeroomsNavigation"]),
   ],
   dependencies: [
     .package(name: "Rooms", path: "../Rooms"),
@@ -33,15 +30,6 @@ let package = Package(
         .product(name: "RoomViewModels", package: "Rooms"),
       ],
       resources: [.process("Resources")],
-      swiftSettings: swiftSettings),
-    .target(
-      name: "FreeroomsNavigation",
-      dependencies: [
-        .product(name: "RoomModels", package: "Rooms"),
-        .product(name: "BuildingModels", package: "Buildings"),
-        .product(name: "BookingModels", package: "Bookings"),
-        .product(name: "VISOR", package: "VISOR"),
-      ],
       swiftSettings: swiftSettings),
   ])
 

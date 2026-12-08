@@ -1,0 +1,33 @@
+{
+  "originHash" : "ffc67e7a148d7ee11197c5c11398df1fe3437a198b7ba0d2d70d73b6cb5d1c4c",
+  "pins" : [
+    {
+      "identity" : "apollo-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apollographql/apollo-ios",
+      "state" : {
+        "revision" : "d467ec9c3356c18ad2ae29590c540321b22d8238",
+        "version" : "2.6.0"
+      }
+    },
+    {
+      "identity" : "swift-syntax",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-syntax.git",
+      "state" : {
+        "revision" : "050f1a346fbbac0ca2cfb15a95274f7bd1cf0ccf",
+        "version" : "604.0.0"
+      }
+    },
+    {
+      "identity" : "visor",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/avdn-dev/VISOR.git",
+      "state" : {
+        "revision" : "d7a34d052c2ab77f9076c552ebdf7028c448406d",
+        "version" : "13.4.0"
+      }
+    }
+  ],
+  "version" : 3
+}

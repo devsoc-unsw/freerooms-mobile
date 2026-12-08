@@ -60,7 +60,6 @@ let package = Package(
         "BookingModels",
         "BookingServices",
         "BookingInteractors",
-        .product(name: "FreeroomsNavigation", package: "CommonUI"),
       ],
       swiftSettings: swiftSettings),
     .target(

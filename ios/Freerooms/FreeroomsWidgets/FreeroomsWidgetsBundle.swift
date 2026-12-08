@@ -6,13 +6,12 @@
 //
 
 import AppIntents
-import FreeroomsIntents
 import SwiftUI
 import WidgetKit
 
 @main
 struct FreeroomsWidgetsBundle: WidgetBundle {
   var body: some Widget {
-    OpenTabWidget()
+//    OpenTabWidget()
   }
 }

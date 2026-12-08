@@ -5,21 +5,11 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
-import BookingViewModels
-import BookingViews
-import BuildingModels
-import BuildingViewModels
-import BuildingViews
-import BuildingServices
-import CommonUI
-import FreeroomsNavigation
 import OSLog
-import RoomModels
-import RoomViewModels
-import RoomViews
 import SwiftUI
 import VISOR
 import VISORObservation
+import FreeroomsKit
 
 /// The root view for the application
 ///
@@ -72,7 +62,7 @@ struct ContentView: View {
                 : "door.left.hand.closed")
           }
           .tag(FreeroomsTab.rooms)
-        BookingsTabView(contentBuilder: contentBuilder)
+        Text("Bookings")
           .tabItem {
             Label("Bookings", systemImage: "book.pages")
           }
