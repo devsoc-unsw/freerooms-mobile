@@ -9,16 +9,13 @@ import VISOR
 public import VISORObservation
 import VISORTestDoubles
 import DevSocAPI
+import Foundation
 public import FreeroomsModels
 
 /// Provides information about `Building`s
 ///
 /// This service provides an observable ``source``, allowing shown buildings to update automatically
 /// even if an update or refresh was triggered somewhere else in the application.
-// @GenerateSpy does not support effectful property accessor requirements (from macro 'GenerateSpy')
-// @GenerateSpy(.sendable)
-// @GenerateStub does not support effectful property accessor requirements (from macro 'GenerateStub')
-// @GenerateStub(.sendable)
 public protocol BuildingServiceProtocol: AnyObject, Sendable {
   
   /// An `ObservationSource` that produces updates on when the list of buildings changes
@@ -27,7 +24,6 @@ public protocol BuildingServiceProtocol: AnyObject, Sendable {
   /// to it to update UI.
   ///
   /// To potentially update this value, call ``fetchBuildings()``. This value starts as `nil`.
-  @DefaultValue(ObservationSource<[Building]?>.constant(nil))
   var source: ObservationSource<[Building]?> { get }
   
   /// Whether the service has **successfully** fetched buildings at least once

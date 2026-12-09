@@ -29,38 +29,13 @@ struct FreeroomsApp: App {
     UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
     
     // Create services
-    self.services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
+    
+    let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
       ServiceGroup.production()
     }
 
-    // // Shared infrastructure
-    // let locationService = FreeroomsApp.makeLocationService()
-    // let apolloClient = FreeroomsApp.makeApolloClient()
-    // let (roomStatusLoader, buildingRatingLoader, remoteBookingLoader, roomRatingLoader, roomFilterLoader) = FreeroomsApp
-    //  .makeRemoteLoaders()
-    //
-    // // Shared interactors
-    // let buildingInteractor = FreeroomsApp.makeBuildingInteractor(
-    //  locationService: locationService,
-    //  apolloClient: apolloClient,
-    //  roomStatusLoader: roomStatusLoader,
-    //  buildingRatingLoader: buildingRatingLoader)
-    // let roomInteractor = FreeroomsApp.makeRoomInteractor(
-    //  locationService: locationService,
-    //  roomStatusLoader: roomStatusLoader,
-    //  remoteBookingLoader: remoteBookingLoader,
-    //  roomRatingLoader: roomRatingLoader,
-    //  roomFilterLoader: roomFilterLoader)
-    // let bookingInteractor = FreeroomsApp.makeBookingInteractor(apolloClient: apolloClient)
-    //
-    // _buildingViewModel = State(initialValue: LiveBuildingViewModel(interactor: buildingInteractor))
-    // _roomViewModel = State(initialValue: LiveRoomViewModel(interactor: roomInteractor))
-    // _bookingViewModel = State(initialValue: LiveBookingViewModel(interactor: bookingInteractor))
-    // _mapViewModel = State(initialValue: FreeroomsApp.makeMapViewModel(
-    //  buildingInteractor: buildingInteractor,
-    //  roomInteractor: roomInteractor,
-    //  locationService: locationService))
-    //
+    
+    self.services = services
   }
 
   // MARK: Internal

@@ -32,15 +32,15 @@ let package = Package(
     // Products define the executables and libraries a package produces, making them visible to other packages.
     .library(
       name: "FreeroomsCore",
-      targets: coreTargets + ["FreeroomsCore"]
+      targets: coreTargets
     ),
     .library(
       name: "FreeroomsUI",
-      targets: uiTargets + ["FreeroomsUI"]
+      targets: uiTargets
     ),
     .library(
       name: "FreeroomsKit",
-      targets: allTargets + ["FreeroomsKit"]
+      targets: allTargets
     ),
   ],
   dependencies: [
@@ -97,25 +97,6 @@ let package = Package(
       ],
       path: "Sources/Views",
     ),
-    
-    // MARK: Umbrella
-    
-    .target(
-      name: "FreeroomsCore",
-      dependencies: coreTargets.map { .target(name: $0) },
-      path: "UmbrellaTargets/Core",
-    ),
-    .target(
-      name: "FreeroomsUI",
-      dependencies: uiTargets.map { .target(name: $0) },
-      path: "UmbrellaTargets/UI",
-    ),
-    .target(
-      name: "FreeroomsKit",
-      dependencies: allTargets.map { .target(name: $0) },
-      path: "UmbrellaTargets/Kit",
-    ),
-    
   ]
 )
 
@@ -134,5 +115,6 @@ var swiftSettings: [SwiftSetting] {
 }
 
 for target in package.targets {
-  target.swiftSettings = (target.swiftSettings ?? []) + swiftSettings
+  let targetSettings = target.swiftSettings ?? []
+  target.swiftSettings = targetSettings + swiftSettings
 }

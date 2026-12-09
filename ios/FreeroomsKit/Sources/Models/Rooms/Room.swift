@@ -22,7 +22,7 @@ public enum RoomAvailability: String, Codable, Sendable {
 
 // MARK: - Room
 
-public struct Room: Equatable, Identifiable, Hashable, Sendable {
+public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
 
   // MARK: Lifecycle
 
@@ -246,22 +246,3 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable {
   }
 
 }
-
-/*
-
-
- 
-*/
-
-// MARK: - Testing
-
-// import Apollo
-// import ApolloAPI
-// import Networking
-// import Playgrounds
-//
-// #Playground {
-//  let client = DevSoc.createLiveApolloClient(using: ApolloStore())
-//  let result = try await client.fetch(query: AllRoomsQuery())
-//  extendLifetime(result)
-// }
