@@ -2,7 +2,7 @@
 //  Room+PreviewData.swift
 //  FreeroomsModels
 //
-//  Generated 09/12/2026
+//  Generated 11/12/2026
 //
 
 //
@@ -11,13 +11,14 @@
 
 extension Room {
 
+  #if FREEROOMS_INCLUDE_PREVIEW_DATA
   /// A collection of preview ``Room``s
   ///
-  /// These rooms represent a snapshot of real rooms at a specific point in time.
-  /// Use this property 
+  /// These rooms represent a snapshot of real ``Room``s at a specific point in time.
+  /// Use this property for offline previews and testing.
   ///
   /// - Warning:
-  ///   Do not use this property in shipping code.
+  ///   Do not use this property in shipping code, only for testing and previews.
   ///   It is **not guaranteed to exist** when building the shipping application.
   public static let previewData: [Room] = {
     return [
@@ -10103,5 +10104,11 @@ extension Room {
       ),
     ]
   }()
+  #else
+  @available(*, unavailable, message: "Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include.")
+  public static var previewData: [Room] {
+    preconditionFailure("Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include.")
+  }
+  #endif
 
 }

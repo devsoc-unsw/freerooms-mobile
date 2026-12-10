@@ -11,7 +11,8 @@ import Foundation
 import OSLog
 import SwiftData
 import SwiftUI
-import FreeroomsKit
+import FreeroomsServices
+import FreeroomsViews
 
 // MARK: - FreeroomsApp
 

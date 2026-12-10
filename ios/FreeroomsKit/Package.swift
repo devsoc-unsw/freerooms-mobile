@@ -104,6 +104,7 @@ let package = Package(
 
 var swiftSettings: [SwiftSetting] {
   [
+    // Language Features
     .strictMemorySafety(),
     .enableUpcomingFeature("ExistentialAny"),
     .enableUpcomingFeature("InternalImportsByDefault"),
@@ -111,6 +112,9 @@ var swiftSettings: [SwiftSetting] {
     .enableUpcomingFeature("InferIsolatedConformances"),
     .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
     .enableUpcomingFeature("ImmutableWeakCaptures"),
+    
+    // Defines
+    .define("FREEROOMS_INCLUDE_PREVIEW_DATA", .when(configuration: .debug)),
   ]
 }
 

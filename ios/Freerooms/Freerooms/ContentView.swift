@@ -9,7 +9,9 @@ import OSLog
 import SwiftUI
 import VISOR
 import VISORObservation
-import FreeroomsKit
+import FreeroomsServices
+import FreeroomsViewModels
+import FreeroomsViews
 
 /// The root view for the application
 ///

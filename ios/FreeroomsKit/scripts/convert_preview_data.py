@@ -99,21 +99,29 @@ def main() -> None:
         print(contents)
 
 def generate_file(model: str, input: list[dict[str, Any]]) -> str:
+    unavailable_message = "Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include."
     return f"""{generate_header(model)}
 
 extension {model} {{
 
+  #if FREEROOMS_INCLUDE_PREVIEW_DATA
   /// A collection of preview ``{model}``s
   ///
-  /// These rooms represent a snapshot of real rooms at a specific point in time.
-  /// Use this property 
+  /// These rooms represent a snapshot of real ``{model}``s at a specific point in time.
+  /// Use this property for offline previews and testing.
   ///
   /// - Warning:
-  ///   Do not use this property in shipping code.
+  ///   Do not use this property in shipping code, only for testing and previews.
   ///   It is **not guaranteed to exist** when building the shipping application.
   public static let previewData: [{model}] = {{
     return {generate_array_str(model, input)}
   }}()
+  #else
+  @available(*, unavailable, message: "{unavailable_message}")
+  public static var previewData: [{model}] {{
+    preconditionFailure("{unavailable_message}")
+  }}
+  #endif
 
 }}
 """
