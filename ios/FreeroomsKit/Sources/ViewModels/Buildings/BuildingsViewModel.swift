@@ -57,7 +57,9 @@ public final class BuildingsViewModel {
     
     /// Unconditionally loads buildings from the  `BuildingService`
     case refreshBuildings
-
+    
+    /// The user selected the building with the given id
+    case didSelectBuilding(Building.ID)
   }
   
   @discardableResult
@@ -109,6 +111,10 @@ public final class BuildingsViewModel {
         defer { updateState(\.isLoading, to: false) }
         try await buildingService.fetchBuildings()
       }.completion
+      
+    case .didSelectBuilding(let id):
+      router.push(.building(id: id))
+      return .completed
     }
   }
   

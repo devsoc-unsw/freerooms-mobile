@@ -85,18 +85,23 @@ struct ContentView: View {
     logger: Logger(subsystem: "app.devsoc.Freerooms", category: "Router"))
 
   @ViewBuilder
-  private func pushContent(for _: Scene.Push) -> some View {
-    sceneNotImplemented(forType: "Push")
+  private func pushContent(for push: Scene.Push) -> some View {
+    switch push {
+    case .building(let id):
+      Text("Building content for \(id)")
+    case .booking, .room:
+      Text("Unimplemented push content")
+    }
   }
 
   @ViewBuilder
   private func sheetContent(for _: Scene.Sheet) -> some View {
-    sceneNotImplemented(forType: "Sheet")
+    Text("Unimplemented sheet content")
   }
 
   @ViewBuilder
   private func fullScreenContent(for _: Scene.FullScreen) -> some View {
-    sceneNotImplemented(forType: "FullScreen")
+    Text("Unimplemented fullscreen content")
   }
   
   private var contentBuilder: some FreeroomsContentBuilding {
@@ -104,15 +109,6 @@ struct ContentView: View {
       pushContent: pushContent(for:),
       sheetContent: sheetContent(for:),
       fullScreenContent: fullScreenContent(for:))
-  }
-
-  private func sceneNotImplemented(
-    forType type: StaticString,
-    file: StaticString = #file,
-    line: UInt = #line)
-    -> Never
-  {
-    preconditionFailure("Scene type \(type) not implemented.", file: file, line: line)
   }
   
   // MARK: ViewModel Factories

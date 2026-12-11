@@ -101,8 +101,11 @@ private struct BuildingsTabContent: View {
             index: index,
             itemCount: buildings.count,
             isLoading: state.isLoading,
+            onSelect: {
+              send(.didSelectBuilding($0.id))
+            },
             imageProvider: {
-              BuildingImage[$0]
+              BuildingImage[$0, .small]
             })
           { building in
             GenericItemDataRow(rowHeight: $rowHeight, item: building)

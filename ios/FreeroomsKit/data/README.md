@@ -2,6 +2,8 @@
 
 ## Generating preview sources
 
+Use the `convert_preview_data.py` script to turn data into `.swift` source files. Below are some usage examples (assuming running from **package** root):
+
 To generate buildings:
 ```bash
 python3 ./scripts/convert_preview_data.py \
