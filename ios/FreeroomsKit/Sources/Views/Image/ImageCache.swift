@@ -160,19 +160,11 @@ public final class ImageCache: Sendable {
     key: NSString)
     -> PlatformImage?
   {
-    #if canImport(AppKit)
-    guard let url = bundle.urlForImageResource(name) else {
-      logger.error("Failed to find image named \(name) in bundle: \(bundle)")
-      return nil
-    }
-    return NSImage.createThumbnail(from: url, maxPixelSize: size.rawValue)
-    #else
-    guard let image = UIImage.loadImage(in: bundle, withName: name) else {
+    guard let image = PlatformImage.loadImage(in: bundle, withName: name) else {
       logger.error("Failed to find iamge named \(name) in bundle: \(bundle)")
       return nil
     }
     return image.createThumbnail(maxPixelSize: size.rawValue)
-    #endif
   }
 
   @concurrent

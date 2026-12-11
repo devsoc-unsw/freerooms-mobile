@@ -52,6 +52,9 @@
 			membershipExceptions = (
 				Resources/Info.plist,
 			);
+			platformFiltersByRelativePath = {
+				"Resources/Launch Screen.storyboard" = (ios, );
+			};
 			target = 96F9AFC92D9BCC1200671174 /* Freerooms */;
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
