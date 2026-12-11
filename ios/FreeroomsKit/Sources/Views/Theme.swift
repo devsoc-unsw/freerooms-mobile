@@ -5,11 +5,18 @@
 //  Created by Anh Nguyen on 13/6/2025.
 //
 
+#if canImport(UIKit)
+public import UIKit
+#elseif canImport(AppKit)
+public import AppKit
+#else
+#error("Unsupported platform")
+#endif
+
 import CoreGraphics
 import CoreText
 import Observation
 public import SwiftUI
-import UIKit
 
 // MARK: - Theme
 
@@ -96,6 +103,8 @@ extension String {
   }
 }
 
+#if canImport(UIKit)
+
 /// This cannot be called directly in preview, but you may call it in a view initialiser if it is required for correct preview
 @MainActor
 public func setFontOnToolbars(_ font: String) {
@@ -138,6 +147,8 @@ func setFontOnTabBar(_ font: String) {
     [.font: UIFont(name: font, size: UIFont.preferredFont(forTextStyle: .caption2).pointSize) as Any],
     for: .normal)
 }
+
+#endif
 
 // MARK: - DefaultTheme
 

@@ -140,7 +140,11 @@ private struct BuildingsTabContent: View {
         toolbarButtons(state: state)
       }
       .navigationTitle("Buildings")
+    #if os(macOS)
+      .searchable(text: bindings.searchText, prompt: "K17")
+    #else
       .searchable(text: bindings.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "K17")
+    #endif
   }
 
   @ViewBuilder

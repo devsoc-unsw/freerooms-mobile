@@ -47,6 +47,8 @@ let package = Package(
     .package(path: "../DevSocAPI"),
     .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.4.0"),
     .package(url: "https://github.com/apollographql/apollo-ios", from: "2.6.0"),
+    .package(url: "https://github.com/apple/swift-async-algorithms.git", from: "1.1.7"),
+    .package(url: "https://github.com/swiftlang/swift-docc-plugin.git", from: "1.5.0"),
   ],
   targets: [
     // Targets are the basic building blocks of a package, defining a module or a test suite.

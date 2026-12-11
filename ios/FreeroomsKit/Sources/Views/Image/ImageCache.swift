@@ -3,7 +3,16 @@
 //  CommonUI
 //
 
+#if canImport(UIKit)
 public import UIKit
+#elseif canImport(AppKit)
+public import AppKit
+#else
+#error("Unsupported platform")
+#endif
+
+public import FreeroomsCompatability
+import OSLog
 
 // MARK: - ImageCache
 
@@ -82,11 +91,11 @@ public final class ImageCache: Sendable {
   ///   - bundle: The resource bundle containing the asset catalog (e.g. `.module`).
   ///   - size: The target `ImageSize`. Defaults to `.medium` (400px).
   /// - Returns: A downsampled `UIImage`, or `nil` if the asset wasn't found.
-  nonisolated public func image(
+  public func image(
     named name: String,
     in bundle: Bundle,
     size: ImageSize = .medium)
-    -> UIImage?
+    -> PlatformImage?
   {
     let key = _key(for: name, size: size)
     if let image = cache.object(forKey: key) {
@@ -106,12 +115,11 @@ public final class ImageCache: Sendable {
   ///
   /// > ``image(named:in:size:)``
   /// > for sync function.
-  nonisolated(nonsending)
   public func getImage(
     named name: String,
     in bundle: Bundle,
     size: ImageSize = .medium)
-    async -> UIImage?
+    async -> PlatformImage?
   {
     let key = _key(for: name, size: size)
     if let image = cache.object(forKey: key) {
@@ -130,12 +138,15 @@ public final class ImageCache: Sendable {
   }
 
   // MARK: Private
+  
+  private static let logger = Logger(subsystem: "app.devsoc.FreeroomsKit.Views", category: "ImageCache")
+  private var logger: Logger { Self.logger }
 
   /// `NSCache` is thread safe as long as the key and value types are `Sendable`
   ///
   /// Since `NSString` and `UIImage` are thread safe (and `Sendable`), `NSCache` is also thread safe.
   @safe nonisolated(unsafe)
-  private let cache = NSCache<NSString, UIImage>()
+  private let cache = NSCache<NSString, PlatformImage>()
 
   private func _key(for name: String, size: ImageSize) -> NSString {
     let maxPixelSize = size.rawValue
@@ -147,29 +158,21 @@ public final class ImageCache: Sendable {
     in bundle: Bundle,
     size: ImageSize,
     key: NSString)
-    -> UIImage?
+    -> PlatformImage?
   {
-    guard let original = UIImage(named: name, in: bundle, with: nil) else {
+    #if canImport(AppKit)
+    guard let url = bundle.urlForImageResource(name) else {
+      logger.error("Failed to find image named \(name) in bundle: \(bundle)")
       return nil
     }
-
-    let maxPixelSize = size.rawValue
-    let aspectRatio = original.size.width / original.size.height
-    let thumbnailSize: CGSize =
-      if aspectRatio > 1 {
-        CGSize(width: maxPixelSize, height: maxPixelSize / aspectRatio)
-      } else {
-        CGSize(width: maxPixelSize * aspectRatio, height: maxPixelSize)
-      }
-
-    guard let thumbnail = original.preparingThumbnail(of: thumbnailSize) else {
-      return original
+    return NSImage.createThumbnail(from: url, maxPixelSize: size.rawValue)
+    #else
+    guard let image = UIImage.loadImage(in: bundle, withName: name) else {
+      logger.error("Failed to find iamge named \(name) in bundle: \(bundle)")
+      return nil
     }
-
-    let cost = thumbnail.cgImage.map { $0.bytesPerRow * $0.height } ?? 0
-    cache.setObject(thumbnail, forKey: key, cost: cost)
-
-    return thumbnail
+    return image.createThumbnail(maxPixelSize: size.rawValue)
+    #endif
   }
 
   @concurrent
@@ -178,7 +181,7 @@ public final class ImageCache: Sendable {
     in bundle: Bundle,
     size: ImageSize,
     key: NSString)
-    async -> UIImage?
+    async -> PlatformImage?
   {
     _generateThumbnail(for: name, in: bundle, size: size, key: key)
   }

@@ -3,9 +3,7 @@
 //  CommonUI
 //
 
-public import CoreGraphics
-
-public enum ImageSize: CGFloat, Sendable {
+public enum ImageSize: Int, Sendable {
   case small = 200
   case medium = 400
   case large = 1000

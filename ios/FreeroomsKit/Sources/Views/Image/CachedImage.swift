@@ -3,6 +3,7 @@
 //  CommonUI
 //
 
+import FreeroomsCompatability
 public import SwiftUI
 
 public struct CachedImage: View {
@@ -30,7 +31,7 @@ public struct CachedImage: View {
   public var body: some View {
     ZStack {
       if let resolved {
-        Image(uiImage: resolved)
+        Image(platformImage: resolved)
           .resizable()
       } else {
         Rectangle()
@@ -49,7 +50,7 @@ public struct CachedImage: View {
 
   private static let placeholderOpacity = 0.15
 
-  @State private var resolved: UIImage?
+  @State private var resolved: PlatformImage?
 
   private let name: String
   private let bundle: Bundle

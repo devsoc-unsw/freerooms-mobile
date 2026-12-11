@@ -3,7 +3,6 @@
 //  CommonUI
 //
 
-nonisolated
 public struct CacheConfig: Sendable {
 
   // MARK: Lifecycle
