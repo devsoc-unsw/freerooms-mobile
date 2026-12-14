@@ -10,7 +10,8 @@ import FreeroomsServices
 public import FreeroomsViewModels
 public import VISOR
 
-public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBuilding>: ViewModifier {
+#if FREEROOMS_INCLUDE_PREVIEW_DATA
+private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBuilding>: ViewModifier {
   private let services: ServiceGroup
   private let router: Router
   private let contentBuilder: ContentBuilder
@@ -18,9 +19,9 @@ public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBui
   private let buildingsViewModelFactory: BuildingsViewModel.Factory
   private let bookingViewModelFactory: BookingViewModel.Factory
   
-  public typealias Router = FreeroomsNavigationScene.Router
+  typealias Router = FreeroomsNavigationScene.Router
   
-  public init(router: Router = .preview(), contentBuilder: ContentBuilder) {
+  init(router: Router = .preview(), contentBuilder: ContentBuilder) {
     let services = ServiceGroup.preview(emulating: .production)
     
     buildingsViewModelFactory = .routed { (router: Router) in
@@ -36,7 +37,7 @@ public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBui
     self.contentBuilder = contentBuilder
   }
   
-  public func body(content: Content) -> some View {
+  func body(content: Content) -> some View {
     RouterHost(
       router: router,
       pushContent: contentBuilder.pushContent,
@@ -50,6 +51,7 @@ public struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBui
     }
   }
 }
+#endif // FREEROOMS_INCLUDE_PREVIEW_DATA
 
 extension View {
   
@@ -63,6 +65,12 @@ extension View {
     router: Router<FreeroomsNavigationScene> = .preview(),
     contentBuilder: C = .empty
   ) -> some View {
+#if FREEROOMS_INCLUDE_PREVIEW_DATA
     modifier(PreviewEnvironmentViewModifier<C>(router: router, contentBuilder: contentBuilder))
+#else
+    // We use fatalError instead of @available(*, unavailable)
+    // to not require wrapping all preview blocks with the conditional
+    fatalError("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
+#endif
   }
 }

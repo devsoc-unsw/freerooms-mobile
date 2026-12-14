@@ -95,23 +95,43 @@ public final class ServiceGroup: Sendable {
       roomService: roomService)
   }
   
+  
   /// Create a service group suitable for previews and testing
   ///
   /// This group provides local-compatible services with fixed results.
   /// A network connection is not required to use them.
+  ///
+  /// - Important:
+  ///   If ``hasPreviewSupport`` is `false`, this function will trap.
   public static func preview(
     emulating endpoints: FreeroomsEndpoints
   ) -> ServiceGroup {
-    
+#if FREEROOMS_INCLUDE_PREVIEW_DATA
     let buildingService = FixedBuildingsService(buildings: Building.previewData)
-    
-    #warning("TODO: Provide some preview rooms")
-    let roomService = FixedRoomService(rooms: [])
+    let roomService     = FixedRoomService(rooms: Room.previewData)
     
     return ServiceGroup(
       endpoints: endpoints,
       buildingService: buildingService,
       roomService: roomService)
+#else
+    preconditionFailure("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
+#endif
+  }
+  
+  /// Checks if the application was built with preview data support
+  ///
+  /// Controlled by the define `FREEROOMS_INCLUDE_PREVIEW_DATA` in `FreeroomsKit`.
+  ///
+  /// - Note:
+  ///   Preview data is conditionally compiled into the binary,
+  ///   as we don't want to bloat the production build with preview data.
+  public static var hasPreviewSupport: Bool {
+#if FREEROOMS_INCLUDE_PREVIEW_DATA
+    return true
+#else
+    return false
+#endif
   }
   
 }
@@ -120,6 +140,12 @@ public final class ServiceGroup: Sendable {
 
 extension JSONDecoder {
   
+  /// The shared `JSONDecoder`
+  ///
+  /// Use this decoder to prevent allocating separate decoders.
+  ///
+  /// > Warning:
+  /// > **Do not** change the decoder's configuration.
   public static let freerooms: JSONDecoder = {
     let decoder = JSONDecoder()
     return decoder
@@ -129,6 +155,12 @@ extension JSONDecoder {
 
 extension JSONEncoder {
   
+  /// The shared `JSONEncoder`
+  ///
+  /// Use this decoder to prevent allocating separate encoders.
+  ///
+  /// > Warning:
+  /// > **Do not** change the encoder's configuration.
   public static let freerooms: JSONEncoder = {
     let encoder = JSONEncoder()
     return encoder
@@ -138,6 +170,10 @@ extension JSONEncoder {
 
 extension URLSession {
   
+  /// The shared `URLSession`
+  ///
+  /// This allows for session configurations to be shared across the application.
+  /// Prefer using this over `URLSession.default`.
   public static let freerooms: URLSession = {
     let session = URLSession(configuration: .default)
     return session

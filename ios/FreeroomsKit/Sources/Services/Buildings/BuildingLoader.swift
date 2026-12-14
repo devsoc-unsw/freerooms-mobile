@@ -103,7 +103,7 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
   private static let minutesPerHour: TimeInterval = 60
   private static let secondsPerMinute: TimeInterval = 60
 
-  private static let logger = Logger(subsystem: "app.devsoc.Freerooms.Buildings", category: "LiveGraphQLBuildingLoader")
+  private static let logger = Logger(subsystem: "app.devsoc.Freerooms.Services", category: "LiveGraphQLBuildingLoader")
 
   private var logger: Logger { Self.logger }
 
@@ -224,7 +224,7 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
 
 extension Building {
 
-  nonisolated init?(from graphQLBuilding: DevSocAPI.AllBuildingsQuery.Data.Building) {
+  init?(from graphQLBuilding: DevSocAPI.AllBuildingsQuery.Data.Building) {
     // Make sure the lat and long are valid
     guard let lat = Double(graphQLBuilding.lat), let long = Double(graphQLBuilding.long) else {
       return nil
