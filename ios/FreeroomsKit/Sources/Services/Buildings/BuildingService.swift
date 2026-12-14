@@ -10,6 +10,7 @@ public import VISORObservation
 import VISORTestDoubles
 import DevSocAPI
 import Foundation
+import OSLog
 public import FreeroomsModels
 
 /// Provides information about `Building`s
@@ -60,6 +61,10 @@ public final actor BuildingService: BuildingServiceProtocol {
   private nonisolated let channel = ObservationChannel<[Building]?>(nil)
   private let buildingLoader: any BuildingLoader
   
+  private nonisolated let logger = Logger(
+    subsystem: "app.devsoc.Freerooms.Services",
+    category: "BuildingService")
+  
   public init(
     buildingLoader: any BuildingLoader)
   {
@@ -76,10 +81,12 @@ public final actor BuildingService: BuildingServiceProtocol {
   public func fetchBuildings() async throws -> [Building] {
     do {
       let buildings = try await buildingLoader.fetch()
+      logger.trace("Fetched \(buildings.count) buildings")
       channel.publish(buildings)
       hasFetched = true
       return buildings
     } catch {
+      logger.error("Failed to fetch buildings: \(error)")
       channel.publish(nil)
       throw error
     }

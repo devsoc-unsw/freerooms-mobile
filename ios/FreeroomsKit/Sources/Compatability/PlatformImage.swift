@@ -58,6 +58,9 @@ extension PlatformImage {
 
 extension Image {
   
+  /// Creates a `SwiftUI.Image` from the corresponding platform image type
+  ///
+  /// On macOS, this is an `AppKit.NSImage`. On other platforms this is an `UIKit.UIImage`.
   public init(platformImage: PlatformImage) {
     #if canImport(UIKit)
     self.init(uiImage: platformImage)

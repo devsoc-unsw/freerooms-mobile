@@ -10,6 +10,7 @@ public import Observation
 public import VISOR
 import VISORObservation
 import OSLog
+import FreeroomsCompatability
 public import FreeroomsModels
 public import FreeroomsServices
 
@@ -18,7 +19,7 @@ public import FreeroomsServices
 @Observable
 public final class BuildingsViewModel {
   public final class State {
-    public private(set) var isLoading: Bool = true
+    public private(set) var isLoading: Bool = false
     public private(set) var sortOptions: Building.SortOptions = .alphabetical
     
     // Display
@@ -106,7 +107,10 @@ public final class BuildingsViewModel {
       
     case .loadBuildingsIfNeeded:
       return loadingEffect.run { [self] in
-        guard await !self.buildingService.hasFetched else { return }
+        guard await !self.buildingService.hasFetched else {
+          await self.interactor.republish()
+          return
+        }
         updateState(\.isLoading, to: true)
         defer { updateState(\.isLoading, to: false) }
         try await buildingService.fetchBuildings()
@@ -145,13 +149,12 @@ public final class BuildingsViewModel {
 extension BuildingsViewModel {
   
   /// Acts as an adaptor between the ``buildingService`` and the `ViewModel`
-  internal final actor Interactor: Sendable {
+  internal final actor Interactor {
     typealias InputSnapshot = [Building]?
     typealias OutputSnapshot = CampusBuildings?
     
     private nonisolated let inputSource: ObservationSource<InputSnapshot>
     private nonisolated let channel = ObservationChannel<OutputSnapshot>(nil)
-    private nonisolated let id = UUID()
     
     /// The last applied search query, or `""`
     private var searchQuery: String = ""
@@ -176,9 +179,8 @@ extension BuildingsViewModel {
     /// Call this method within a ``ViewModel`` managed task.
     /// Trigger task cancellation to stop observing.
     func observe() async throws {
-      let id = self.id
-      logger.trace("[\(id)] Began observing buildings")
-      defer { logger.trace("[\(id)] Stopped observing buildings") }
+      logger.trace("[\(objectLogString(self), privacy: .public)] Began observing buildings")
+      defer { logger.trace("[\(objectLogString(self), privacy: .public)] Stopped observing buildings") }
       for try await snapshot in inputSource {
         update(from: snapshot)
       }
@@ -218,6 +220,16 @@ extension BuildingsViewModel {
       }
       return channel.publish(CampusBuildings(from: snapshot))
     }
+    
+    /// Republishes the latest snapshot
+    ///
+    /// Use this to receive a new snapshot when using cached fetched buildings.
+    /// This is necessary when multiple scenes are used.
+    func republish() {
+      update(from: inputSource.currentSnapshot())
+    }
+    
+    #warning("TODO: Handle when buildings source updates for filters and sorting")
     
   }
   
