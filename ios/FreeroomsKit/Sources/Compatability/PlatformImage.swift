@@ -148,7 +148,7 @@ extension PlatformImage {
       logger.error("Image could not be converted to TIFF data, which is required to create a thumbnail.")
       return nil
     }
-    guard let image = CGImage.createThumbnail(from: data, maxPixelSize: maxPixelSize) else { return nil }
+    guard let image = CGImage.createThumbnailSync(from: data, maxPixelSize: maxPixelSize) else { return nil }
     return NSImage(cgImage: image, size: .zero)
     #else
     
