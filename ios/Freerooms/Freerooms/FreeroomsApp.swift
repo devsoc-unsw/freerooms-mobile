@@ -25,7 +25,7 @@ struct FreeroomsApp: App {
   init() {
     
     // UI setup
-    Theme.registerFont(named: .ttCommonsPro)
+    try! Theme.registerFont(named: .ttCommonsPro)
     setFontOnToolbars(.ttCommonsPro)
     UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
     

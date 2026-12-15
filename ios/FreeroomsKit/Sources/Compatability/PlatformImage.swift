@@ -92,7 +92,7 @@ extension CGImageSource {
 
 extension CGImage {
   
-  public static func createThumbnail(from url: URL, maxPixelSize: Int) -> CGImage? {
+  public static func createThumbnailSync(from url: URL, maxPixelSize: Int) -> CGImage? {
     
     // Make sure we can create the image source
     // - Creation can fail when the image does not exist
@@ -111,11 +111,11 @@ extension CGImage {
   }
   
   @concurrent
-  public static func createThumbnailInBackground(from url: URL, maxPixelSize: Int) async -> CGImage? {
-    return createThumbnail(from: url, maxPixelSize: maxPixelSize)
+  public static func createThumbnail(from url: URL, maxPixelSize: Int) async -> CGImage? {
+    return createThumbnailSync(from: url, maxPixelSize: maxPixelSize)
   }
   
-  public static func createThumbnail(from data: Data, maxPixelSize: Int) -> CGImage? {
+  public static func createThumbnailSync(from data: Data, maxPixelSize: Int) -> CGImage? {
     
     // Make sure we can create the image source
     // - Creation can fail when the data is invalid
@@ -134,15 +134,15 @@ extension CGImage {
   }
   
   @concurrent
-  public static func createThumbnailInBackground(from data: Data, maxPixelSize: Int) async -> CGImage? {
-    return createThumbnail(from: data, maxPixelSize: maxPixelSize)
+  public static func createThumbnail(from data: Data, maxPixelSize: Int) async -> CGImage? {
+    return createThumbnailSync(from: data, maxPixelSize: maxPixelSize)
   }
   
 }
 
 extension PlatformImage {
   
-  public func createThumbnail(maxPixelSize: Int) -> PlatformImage? {
+  public func createThumbnailSync(maxPixelSize: Int) -> PlatformImage? {
     #if canImport(AppKit)
     guard let data = tiffRepresentation else {
       logger.error("Image could not be converted to TIFF data, which is required to create a thumbnail.")
@@ -168,12 +168,12 @@ extension PlatformImage {
   }
   
   @concurrent
-  public func createThumbnailInBackground(maxPixelSize: Int) async -> PlatformImage? {
-    return createThumbnail(maxPixelSize: maxPixelSize)
+  public func createThumbnail(maxPixelSize: Int) async -> PlatformImage? {
+    return createThumbnailSync(maxPixelSize: maxPixelSize)
   }
   
-  public static func createThumbnail(from url: URL, maxPixelSize: Int) -> PlatformImage? {
-    guard let image = CGImage.createThumbnail(from: url, maxPixelSize: maxPixelSize) else { return nil }
+  public static func createThumbnailSync(from url: URL, maxPixelSize: Int) -> PlatformImage? {
+    guard let image = CGImage.createThumbnailSync(from: url, maxPixelSize: maxPixelSize) else { return nil }
     #if canImport(UIKit)
     return UIImage(cgImage: image)
     #else
@@ -182,8 +182,8 @@ extension PlatformImage {
   }
   
   @concurrent
-  public static func createThumbnailInBackground(from url: URL, maxPixelSize: Int) async -> PlatformImage? {
-    return createThumbnail(from: url, maxPixelSize: maxPixelSize)
+  public static func createThumbnail(from url: URL, maxPixelSize: Int) async -> PlatformImage? {
+    return createThumbnailSync(from: url, maxPixelSize: maxPixelSize)
   }
   
 }

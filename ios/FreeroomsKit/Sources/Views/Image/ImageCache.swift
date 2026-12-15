@@ -164,7 +164,7 @@ public final class ImageCache: Sendable {
       logger.error("Failed to find iamge named \(name) in bundle: \(bundle)")
       return nil
     }
-    return image.createThumbnail(maxPixelSize: size.rawValue)
+    return image.createThumbnailSync(maxPixelSize: size.rawValue)
   }
 
   @concurrent

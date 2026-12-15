@@ -98,6 +98,9 @@ let package = Package(
         .product(name: "VISORObservation", package: "VISOR"),
       ],
       path: "Sources/Views",
+      resources: [
+        .copy("Resources/TT Commons Pro Trial Variable.ttf"),
+      ]
     ),
   ]
 )

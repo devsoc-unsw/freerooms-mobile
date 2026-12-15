@@ -75,16 +75,32 @@ public final class Theme {
 
   public var preferredColorScheme: ColorScheme?
 
-  /// DO NOT CALL IN PREVIEWS
-  public static func registerFont(named name: String) {
-    #warning(
-      """
-      TODO: Migrate away from deprecated CTFontManagerRegisterGraphicsFont.
-      One of the problems we have is the new api is async and takes a completion handler,
-      but this function must finish before the first screen is loaded. We could use a semaphore
-      but there may be better solutions.
-      """
-    )
+  /// Registers the specified font with the provided `name`
+  ///
+  /// This function looks for the font in the current bundle (``Bundle/module``).
+  /// It assume a file extension of `.ttf`.
+  ///
+  /// - Parameters:
+  ///   - name: The name of the font to register
+  ///
+  /// - Throws:
+  ///   ``Error/failedToFindFont(name:bundle:)`` If the font was not found in the bundle
+  /// - Throws:
+  ///   ``Error/failedToLoadFont(name:bundle:error:)`` if the font was found but could not
+  ///   be loaded.
+  public static func registerFont(named name: String) throws {
+    let bundle = Bundle.module
+    guard let fontURL = bundle.url(forResource: name, withExtension: "ttf") else {
+      throw Error.failedToFindFont(name: name, bundle: bundle)
+    }
+    do throws(CFError) {
+      try unsafe CFError.captureAndThrowError { errorPtr in
+        unsafe CTFontManagerRegisterFontsForURL(fontURL as CFURL, .none, errorPtr)
+      }
+    } catch {
+      throw Error.failedToLoadFont(name: name, bundle: bundle, error: error)
+    }
+    /*
     guard let asset = NSDataAsset(name: "Fonts/\(name)", bundle: Bundle.module) else {
       fatalError("Could not find font asset.")
     }
@@ -97,6 +113,7 @@ public final class Theme {
     guard CTFontManagerRegisterGraphicsFont(font, nil) else {
       fatalError("Could not set font.")
     }
+     */
   }
 
   /// Toggles the color scheme from the current scheme.
@@ -175,4 +192,27 @@ extension View {
   public func defaultTheme() -> some View {
     modifier(DefaultTheme())
   }
+}
+
+// MARK: - Errors
+
+extension Theme {
+  
+  /// ``Theme`` errors
+  public enum Error: Swift.Error, LocalizedError {
+    /// The requested font was not found in the specified bundle
+    case failedToFindFont(name: String, bundle: Bundle)
+    /// The requested font could not be loaded from the specified bundle
+    case failedToLoadFont(name: String, bundle: Bundle, error: any Swift.Error)
+    
+    public var errorDescription: String? {
+      switch self {
+      case .failedToFindFont(name: let name, bundle: let bundle):
+        "Failed to find font named \(name) in bundle: \(bundle)"
+      case .failedToLoadFont(name: let name, bundle: let bundle, error: let error):
+        "Failed to load font named \(name) in bundle \(bundle): \(error)"
+      }
+    }
+  }
+  
 }
