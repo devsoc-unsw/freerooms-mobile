@@ -125,7 +125,7 @@ public final class ImageCache: Sendable {
     if let image = cache.object(forKey: key) {
       return image
     }
-    logger.trace("Cache miss for \(name), size: \(size.rawValue). Generating thumbnail...")
+    logger.trace("Cache miss for \(name, privacy: .public), size: \(size.rawValue, privacy: .public). Generating thumbnail...")
     return await _generateThumbnailConcurrently(
       for: name, in: bundle, size: size, key: key.copy() as! NSString)
   }

@@ -31,7 +31,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilding>: View {
       pushContent: contentBuilder.pushContent)
     {
       BuildingsTabContent(state: state, send: send, bindings: bindings)
-        .onAppear {
+        .onFirstAppear {
           send(.loadBuildingsIfNeeded)
         }
     }

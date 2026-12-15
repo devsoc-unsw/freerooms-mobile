@@ -21,18 +21,19 @@ Prefer to use `@concurrent` alternatives unless already running on the global co
 
 - ``UIKit/UIImage/createThumbnail(maxPixelSize:)``
 - ``UIKit/UIImage/createThumbnailSync(maxPixelSize:)``
-- ``UIKit/UIImage/createThumbnail(from:maxPixelSize:)``
+- ``UIKit/UIImage/createThumbnail(from:maxPixelSize:)-(Data,_)``
+- ``UIKit/UIImage/createThumbnail(from:maxPixelSize:)-(URL,_)``
 - ``UIKit/UIImage/createThumbnailSync(from:maxPixelSize:)-(Data,_)``
 - ``UIKit/UIImage/createThumbnailSync(from:maxPixelSize:)-(URL,_)``
 - ``AppKit/NSImage/createThumbnail(maxPixelSize:)``
 - ``AppKit/NSImage/createThumbnailSync(maxPixelSize:)``
-- ``AppKit/NSImage/createThumbnail(from:maxPixelSize:)``
-- ``AppKit/NSImage/createThumbnailSync(from:maxPixelSize:)``
+- ``AppKit/NSImage/createThumbnail(from:maxPixelSize:)-(Data,_)``
+- ``AppKit/NSImage/createThumbnail(from:maxPixelSize:)-(URL,_)``
 - ``AppKit/NSImage/createThumbnailSync(from:maxPixelSize:)-(Data,_)``
 - ``AppKit/NSImage/createThumbnailSync(from:maxPixelSize:)-(URL,_)``
 - ``CoreGraphics/CGImage/createThumbnail(from:maxPixelSize:)-(Data,_)``
-- ``CoreGraphics/CGImage/createThumbnailSync(from:maxPixelSize:)-(Data,_)``
 - ``CoreGraphics/CGImage/createThumbnail(from:maxPixelSize:)-(URL,_)``
+- ``CoreGraphics/CGImage/createThumbnailSync(from:maxPixelSize:)-(Data,_)``
 - ``CoreGraphics/CGImage/createThumbnailSync(from:maxPixelSize:)-(URL,_)``
 
 ### Polyfills
@@ -42,6 +43,12 @@ so they are replicated here.
 
 - ``RandomAccessEnumeratedCollection``
 - ``Swift/RandomAccessCollection/polyfillEnumerated()``
+  
+### ViewModifiers
+
+Additional `SwiftUI` utility `ViewModifier`s
+
+- ``SwiftUICore/View/onFirstAppear(perform:)``
 
 ### CF Support
 
