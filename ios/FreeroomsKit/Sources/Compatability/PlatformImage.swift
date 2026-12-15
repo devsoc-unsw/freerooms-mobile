@@ -73,17 +73,21 @@ extension Image {
 
 // MARK: - Generating Thumbnails
 
-private func createThumbnail(using source: CGImageSource, maxPixelSize: Int) -> CGImage? {
+extension CGImageSource {
   
-  // Thumbnail options
-  // https://developer.apple.com/videos/play/wwdc2018/416?time=1411
-  let options = [
-    kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
-    kCGImageSourceCreateThumbnailFromImageAlways: true,
-  ] as CFDictionary
+  fileprivate func createThumbnail(maxPixelSize: Int) -> CGImage? {
+    
+    // Thumbnail options
+    // https://developer.apple.com/videos/play/wwdc2018/416?time=1411
+    let options = [
+      kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
+      kCGImageSourceCreateThumbnailFromImageAlways: true,
+    ] as CFDictionary
+    
+    // Return the created image
+    return CGImageSourceCreateThumbnailAtIndex(self, 0, options)
+  }
   
-  // Return the created image
-  return CGImageSourceCreateThumbnailAtIndex(source, 0, options)
 }
 
 extension CGImage {
@@ -98,7 +102,7 @@ extension CGImage {
     }
   
     // Create the thumbnail if possible
-    let image = FreeroomsCompatability.createThumbnail(using: imageSource, maxPixelSize: maxPixelSize)
+    let image = imageSource.createThumbnail(maxPixelSize: maxPixelSize)
     
     // Log image generation failures
     if image == nil { logger.error("Failed to create thumbnail for image at \(url.path).") }
@@ -121,7 +125,7 @@ extension CGImage {
     }
     
     // Create the thumbnail if possible
-    let image = FreeroomsCompatability.createThumbnail(using: imageSource, maxPixelSize: maxPixelSize)
+    let image = imageSource.createThumbnail(maxPixelSize: maxPixelSize)
     
     // Log image generation failures
     if image == nil { logger.error("Failed to create thumbnail for data.") }

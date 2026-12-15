@@ -160,7 +160,7 @@ public struct GenericListRowView<
     itemCount: Int,
     isLoading: Bool,
     onSelect: ((Item) -> Void)? = nil,
-    imageProvider: @escaping (Item.ID) -> ImageContent,
+    @ViewBuilder imageProvider: @escaping (Item.ID) -> ImageContent,
     @ViewBuilder content: @escaping (Item) -> RowContent)
   {
     _rowHeight = rowHeight

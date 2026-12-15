@@ -107,10 +107,7 @@ public final class BuildingsViewModel {
       
     case .loadBuildingsIfNeeded:
       return loadingEffect.run { [self] in
-        guard await !self.buildingService.hasFetched else {
-          await self.interactor.republish()
-          return
-        }
+        guard await !self.buildingService.hasFetched else { return }
         updateState(\.isLoading, to: true)
         defer { updateState(\.isLoading, to: false) }
         try await buildingService.fetchBuildings()
@@ -163,7 +160,7 @@ extension BuildingsViewModel {
     private var sortOptions: Building.SortOptions = .alphabetical
     
     private nonisolated let logger = Logger(
-      subsystem: "app.devsoc.Freerooms.BuildingsViewModels",
+      subsystem: "app.devsoc.FreeroomsKit.ViewModels",
       category: "BuildingViewModel.Interactor")
     
     init(inputSource: ObservationSource<InputSnapshot>) {
@@ -219,14 +216,6 @@ extension BuildingsViewModel {
         return
       }
       return channel.publish(CampusBuildings(from: snapshot))
-    }
-    
-    /// Republishes the latest snapshot
-    ///
-    /// Use this to receive a new snapshot when using cached fetched buildings.
-    /// This is necessary when multiple scenes are used.
-    func republish() {
-      update(from: inputSource.currentSnapshot())
     }
     
     #warning("TODO: Handle when buildings source updates for filters and sorting")

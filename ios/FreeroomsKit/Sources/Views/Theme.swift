@@ -17,6 +17,7 @@ import CoreGraphics
 import CoreText
 import Observation
 public import SwiftUI
+import FreeroomsCompatability
 
 // MARK: - Theme
 
@@ -76,6 +77,14 @@ public final class Theme {
 
   /// DO NOT CALL IN PREVIEWS
   public static func registerFont(named name: String) {
+    #warning(
+      """
+      TODO: Migrate away from deprecated CTFontManagerRegisterGraphicsFont.
+      One of the problems we have is the new api is async and takes a completion handler,
+      but this function must finish before the first screen is loaded. We could use a semaphore
+      but there may be better solutions.
+      """
+    )
     guard let asset = NSDataAsset(name: "Fonts/\(name)", bundle: Bundle.module) else {
       fatalError("Could not find font asset.")
     }
