@@ -94,7 +94,7 @@ public final class Theme {
       throw Error.failedToFindFont(name: name, bundle: bundle)
     }
     do throws(CFError) {
-      try unsafe CFError.captureAndThrowError { errorPtr in
+      try unsafe CFError.captureAndThrow { errorPtr in
         unsafe CTFontManagerRegisterFontsForURL(fontURL as CFURL, .none, errorPtr)
       }
     } catch {

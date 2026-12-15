@@ -5,6 +5,10 @@
 //  Created by Matthew Yuen on 29/11/2026.
 //
 
+/// A `RandomAccessCollection` adapter that adds the index to its element type.
+/// 
+/// This acts the same as `Collection.enumerated()` but supports random access before `iOS 26`
+/// and aligned releases.
 public struct RandomAccessEnumeratedCollection<Base: RandomAccessCollection>: RandomAccessCollection {
   
   public typealias Index = Base.Index
@@ -39,6 +43,7 @@ public struct RandomAccessEnumeratedCollection<Base: RandomAccessCollection>: Ra
 }
 
 extension RandomAccessCollection {
+  /// Behaves the same as `Collection.enumerated()`, but supports random access before `iOS 26` and aligned releases.
   public func polyfillEnumerated() -> RandomAccessEnumeratedCollection<Self> {
     RandomAccessEnumeratedCollection(self)
   }

@@ -11,7 +11,7 @@ DOCC_PLUGIN_FLAGS: list[str] = [
 
     # Source locations
     "--source-service", "github",
-    "--source-service-base-url", "https://github.com/devsoc-unsw/freerooms-mobile/blob/main",
+    "--source-service-base-url", "https://github.com/devsoc-unsw/freerooms-mobile/blob/139-story5-19-adopt-visor-package/ios/FreeroomsKit",
 ]
 
 DOCC_PREVIEW_FLAGS: list[str] = DOCC_PLUGIN_FLAGS + [

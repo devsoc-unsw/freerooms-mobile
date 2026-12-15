@@ -4,26 +4,32 @@ A set of compatability and utility functions for use in other `FreeroomsKit` tar
 
 ## Topics
 
-### Image Handling
+### Loading Images
 
-Contains uility functions for image loading and thumbnail generation
-in a platform-independent way.
+Contains uility functions for image loading in a platform-independent way.
 
 - ``PlatformImage``
 - ``SwiftUICore/Image/init(platformImage:)``
 - ``UIKit/UIImage/loadImage(in:withName:)``
-- ``UIKit/UIImage/createThumbnail(maxPixelSize:)``
-- ``UIKit/UIImage/createThumbnail(from:maxPixelSize:)``
-- ``UIKit/UIImage/createThumbnailSync(maxPixelSize:)``
-- ``UIKit/UIImage/createThumbnailSync(from:maxPixelSize:)``
 - ``AppKit/NSImage/loadImage(in:withName:)``
+
+### Generating Thumbnails
+
+Unified API for generating thumbnails across platforms. 
+`NSImage` and `CGImage` both use the `ImageIO` framework directly to generate thumbnails.
+Prefer to use `@concurrent` alternatives unless already running on the global concurrent executor.
+
+- ``UIKit/UIImage/createThumbnail(maxPixelSize:)``
+- ``UIKit/UIImage/createThumbnailSync(maxPixelSize:)``
+- ``UIKit/UIImage/createThumbnail(from:maxPixelSize:)``
+- ``UIKit/UIImage/createThumbnailSync(from:maxPixelSize:)``
 - ``AppKit/NSImage/createThumbnail(maxPixelSize:)``
-- ``AppKit/NSImage/createThumbnail(from:maxPixelSize:)``
 - ``AppKit/NSImage/createThumbnailSync(maxPixelSize:)``
+- ``AppKit/NSImage/createThumbnail(from:maxPixelSize:)``
 - ``AppKit/NSImage/createThumbnailSync(from:maxPixelSize:)``
 - ``CoreGraphics/CGImage/createThumbnail(from:maxPixelSize:)-(Data,_)``
-- ``CoreGraphics/CGImage/createThumbnail(from:maxPixelSize:)-(URL,_)``
 - ``CoreGraphics/CGImage/createThumbnailSync(from:maxPixelSize:)-(Data,_)``
+- ``CoreGraphics/CGImage/createThumbnail(from:maxPixelSize:)-(URL,_)``
 - ``CoreGraphics/CGImage/createThumbnailSync(from:maxPixelSize:)-(URL,_)``
 
 ### Polyfills
@@ -39,7 +45,7 @@ so they are replicated here.
 Utility functions to make using APIs that use `Core Foundation` types easier
 and safer.
 
-- ``CoreFoundation/CFError/captureAndThrowError(_:)``
+- ``CoreFoundation/CFError/captureAndThrow(_:)``
 
 ### Logging
 

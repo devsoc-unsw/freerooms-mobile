@@ -17,7 +17,7 @@ extension CFError {
   /// This function automatically checks if the operation succeeded and throws the error if it fails.
   ///
   /// ```swift
-  /// try unsafe CFError.captureAndThrowError { errorPtr in
+  /// try unsafe CFError.captureAndThrow { errorPtr in
   ///   unsafe CTFontManagerRegisterFontsForURL(url as CFURL, .process, errorPtr)
   /// }
   /// ```
@@ -38,7 +38,7 @@ extension CFError {
   /// - Throws:
   ///   The error in `operation` if `operation` returns `false`.
   @unsafe
-  public static func captureAndThrowError(
+  public static func captureAndThrow(
     _ operation: (_ errorPtr: UnsafeMutablePointer<Unmanaged<CFError>?>) -> Bool
   ) throws(CFError) {
     var errorPtr: Unmanaged<CFError>? = nil
