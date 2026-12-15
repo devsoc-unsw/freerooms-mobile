@@ -8,34 +8,28 @@
 import Apollo
 import AppIntents
 import Foundation
+import FreeroomsServices
+import FreeroomsViews
 import OSLog
 import SwiftData
 import SwiftUI
-import FreeroomsServices
-import FreeroomsViews
 
 // MARK: - FreeroomsApp
 
 @main
 struct FreeroomsApp: App {
-  let services: ServiceGroup
 
   // MARK: Lifecycle
 
   init() {
-    
     // UI setup
-    try! Theme.registerFont(named: .ttCommonsPro)
-    setFontOnToolbars(.ttCommonsPro)
-    UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
-    
+    Theme.prepare()
+
     // Create services
-    
     let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
       ServiceGroup.production()
     }
 
-    
     self.services = services
   }
 
@@ -43,17 +37,17 @@ struct FreeroomsApp: App {
 
   static let signposter = OSSignposter(logger: Self.logger)
   static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
-  
+
+  let services: ServiceGroup
+
   var signposter: OSSignposter { Self.signposter }
   var logger: Logger { Self.logger }
 
-  /*
-  static var sharedContainer: ModelContainer = {
-    let schema = Schema([SwiftDataRoom.self, SwiftDataFavoriteRoom.self])
-    let config = ModelConfiguration(schema: schema)
-    return try! ModelContainer(for: schema, configurations: [config])
-  }()
-   */
+  // static var sharedContainer: ModelContainer = {
+  //  let schema = Schema([SwiftDataRoom.self, SwiftDataFavoriteRoom.self])
+  //  let config = ModelConfiguration(schema: schema)
+  //  return try! ModelContainer(for: schema, configurations: [config])
+  // }()
 
   var body: some Scene {
     WindowGroup {

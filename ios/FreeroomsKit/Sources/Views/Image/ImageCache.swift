@@ -125,6 +125,7 @@ public final class ImageCache: Sendable {
     if let image = cache.object(forKey: key) {
       return image
     }
+    logger.trace("Cache miss for \(name), size: \(size.rawValue). Generating thumbnail...")
     return await _generateThumbnailConcurrently(
       for: name, in: bundle, size: size, key: key.copy() as! NSString)
   }
@@ -161,10 +162,17 @@ public final class ImageCache: Sendable {
     -> PlatformImage?
   {
     guard let image = PlatformImage.loadImage(in: bundle, withName: name) else {
-      logger.error("Failed to find iamge named \(name) in bundle: \(bundle)")
+      logger.error("Failed to find image named \(name) in bundle: \(bundle)")
       return nil
     }
-    return image.createThumbnailSync(maxPixelSize: size.rawValue)
+    guard let thumbnail = image.createThumbnailSync(maxPixelSize: size.rawValue) else {
+      logger.error("Failed to create thumbnail for image named \(name) in bundle: \(bundle)")
+      return nil
+    }
+    // Worst-case byte cost if image was a square
+    let cost = size.rawValue * size.rawValue * 4
+    cache.setObject(thumbnail, forKey: key, cost: cost)
+    return thumbnail
   }
 
   @concurrent

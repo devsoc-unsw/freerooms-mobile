@@ -18,6 +18,7 @@ import CoreText
 import Observation
 public import SwiftUI
 import FreeroomsCompatability
+import OSLog
 
 // MARK: - Theme
 
@@ -74,10 +75,30 @@ public final class Theme {
   public let list = ListColors()
 
   public var preferredColorScheme: ColorScheme?
+  
+  private static let logger = Logger(
+    subsystem: "app.devsoc.FreeroomsKit.Views",
+    category: "Theme")
+  
+  /// Prepares the current application or extension with the Freerooms theme
+  ///
+  /// Call this function early in the application/extension lifecycle, such as the `init` method of the application.
+  public static func prepare() {
+    let fontName = String.ttCommonsPro
+    do {
+      try Theme.registerFont(named: fontName)
+      setFontOnToolbars(fontName)
+    } catch {
+      logger.fault("Failed to register font \(fontName): \(error)")
+    }
+    #if canImport(UIKit)
+    UIBarButtonItem.appearance(whenContainedInInstancesOf: [UISearchBar.self]).tintColor = UIColor(Theme.default.accent.primary)
+    #endif
+  }
 
   /// Registers the specified font with the provided `name`
   ///
-  /// This function looks for the font in the current bundle (``Bundle/module``).
+  /// This function looks for the font in the current bundle (`Bundle.module`).
   /// It assume a file extension of `.ttf`.
   ///
   /// - Parameters:
@@ -95,25 +116,11 @@ public final class Theme {
     }
     do throws(CFError) {
       try unsafe CFError.captureAndThrow { errorPtr in
-        unsafe CTFontManagerRegisterFontsForURL(fontURL as CFURL, .none, errorPtr)
+        unsafe CTFontManagerRegisterFontsForURL(fontURL as CFURL, .process, errorPtr)
       }
     } catch {
       throw Error.failedToLoadFont(name: name, bundle: bundle, error: error)
     }
-    /*
-    guard let asset = NSDataAsset(name: "Fonts/\(name)", bundle: Bundle.module) else {
-      fatalError("Could not find font asset.")
-    }
-    guard let provider = CGDataProvider(data: asset.data as NSData) else {
-      fatalError("Could not create data provider for font file.")
-    }
-    guard let font = CGFont(provider) else {
-      fatalError("Could not create CGFont.")
-    }
-    guard CTFontManagerRegisterGraphicsFont(font, nil) else {
-      fatalError("Could not set font.")
-    }
-     */
   }
 
   /// Toggles the color scheme from the current scheme.
@@ -129,18 +136,21 @@ extension String {
   }
 }
 
-#if canImport(UIKit)
+
 
 /// This cannot be called directly in preview, but you may call it in a view initialiser if it is required for correct preview
 @MainActor
-public func setFontOnToolbars(_ font: String) {
+private func setFontOnToolbars(_ font: String) {
+  #if canImport(UIKit)
   setFontOnNavigationBarLargeTitle(font)
   setFontOnNavigationBarTitle(font)
   setFontOnTabBar(font)
+  #endif
 }
 
+#if canImport(UIKit)
 @MainActor
-func setFontOnNavigationBarLargeTitle(_ font: String) {
+private func setFontOnNavigationBarLargeTitle(_ font: String) {
   let largeTitlePointSize = UIFont.preferredFont(forTextStyle: .largeTitle).pointSize
   var largeTitleFont = UIFont(name: font, size: largeTitlePointSize)
   if let largeTitleBoldFontDescriptor = largeTitleFont?.fontDescriptor.withSymbolicTraits(.traitBold) {
@@ -154,7 +164,7 @@ func setFontOnNavigationBarLargeTitle(_ font: String) {
 }
 
 @MainActor
-func setFontOnNavigationBarTitle(_ font: String) {
+private func setFontOnNavigationBarTitle(_ font: String) {
   let titlePointSize = UIFont.preferredFont(forTextStyle: .body).pointSize
   var titleFont = UIFont(name: font, size: titlePointSize)
   if let titleBoldFontDescriptor = titleFont?.fontDescriptor.withSymbolicTraits(.traitBold) {
@@ -168,7 +178,7 @@ func setFontOnNavigationBarTitle(_ font: String) {
 }
 
 @MainActor
-func setFontOnTabBar(_ font: String) {
+private func setFontOnTabBar(_ font: String) {
   UITabBarItem.appearance().setTitleTextAttributes(
     [.font: UIFont(name: font, size: UIFont.preferredFont(forTextStyle: .caption2).pointSize) as Any],
     for: .normal)

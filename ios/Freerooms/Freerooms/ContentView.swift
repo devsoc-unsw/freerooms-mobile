@@ -5,37 +5,43 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
+import FreeroomsServices
+import FreeroomsViewModels
+import FreeroomsViews
 import OSLog
 import SwiftUI
 import VISOR
 import VISORObservation
-import FreeroomsServices
-import FreeroomsViewModels
-import FreeroomsViews
 
 /// The root view for the application
 ///
 /// There should only be one ``ContentView`` per `Scene`.
-/// This `View` manages the
+/// This `View` manages dependencies like services and routers.
+/// There can be multiple ``ContentView``s per application.
 struct ContentView: View {
 
-  // MARK: Internal
-  
+  // MARK: Lifecycle
+
   init(services: ServiceGroup) {
-    
     // MARK: ViewModel Factory setup
-    
+
     buildingViewModelFactory = .routed { (router: Scene.Router) in
-      return BuildingsViewModel(
+      BuildingsViewModel(
         router: router,
         buildingService: services.buildingService)
     }
-    
+
     bookingViewModelFactory = .routed { (router: Scene.Router) in
-      return BookingViewModel(router: router)
+      BookingViewModel(router: router)
     }
-    
   }
+
+  // MARK: Internal
+
+  // MARK: ViewModel Factories
+
+  let buildingViewModelFactory: BuildingsViewModel.Factory
+  let bookingViewModelFactory: BookingViewModel.Factory
 
   var body: some View {
     RouterHost(
@@ -84,6 +90,13 @@ struct ContentView: View {
   @State private var router = FreeroomsNavigationScene.Router(
     logger: Logger(subsystem: "app.devsoc.Freerooms", category: "Router"))
 
+  private var contentBuilder: some FreeroomsContentBuilding {
+    FreeroomsContentBuilder(
+      pushContent: pushContent(for:),
+      sheetContent: sheetContent(for:),
+      fullScreenContent: fullScreenContent(for:))
+  }
+
   @ViewBuilder
   private func pushContent(for push: Scene.Push) -> some View {
     switch push {
@@ -103,24 +116,12 @@ struct ContentView: View {
   private func fullScreenContent(for _: Scene.FullScreen) -> some View {
     Text("Unimplemented fullscreen content")
   }
-  
-  private var contentBuilder: some FreeroomsContentBuilding {
-    FreeroomsContentBuilder(
-      pushContent: pushContent(for:),
-      sheetContent: sheetContent(for:),
-      fullScreenContent: fullScreenContent(for:))
-  }
-  
-  // MARK: ViewModel Factories
-  
-  let buildingViewModelFactory: BuildingsViewModel.Factory
-  let bookingViewModelFactory: BookingViewModel.Factory
 
 }
 
-//#Preview {
+// #Preview {
 //  ContentView()
-//}
+// }
 
 // // MARK: - ContentView
 //

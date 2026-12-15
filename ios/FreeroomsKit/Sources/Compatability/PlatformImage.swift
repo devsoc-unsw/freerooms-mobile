@@ -144,6 +144,7 @@ extension PlatformImage {
   
   public func createThumbnailSync(maxPixelSize: Int) -> PlatformImage? {
     #if canImport(AppKit)
+    // FIXME: This causes a lot of transient memory growth
     guard let data = tiffRepresentation else {
       logger.error("Image could not be converted to TIFF data, which is required to create a thumbnail.")
       return nil
@@ -184,6 +185,20 @@ extension PlatformImage {
   @concurrent
   public static func createThumbnail(from url: URL, maxPixelSize: Int) async -> PlatformImage? {
     return createThumbnailSync(from: url, maxPixelSize: maxPixelSize)
+  }
+  
+  public static func createThumbnailSync(from data: Data, maxPixelSize: Int) -> PlatformImage? {
+    guard let image = CGImage.createThumbnailSync(from: data, maxPixelSize: maxPixelSize) else { return nil }
+    #if canImport(UIKit)
+    return UIImage(cgImage: image)
+    #else
+    return NSImage(cgImage: image, size: .zero)
+    #endif
+  }
+  
+  @concurrent
+  public static func createThumbnail(from data: Data, maxPixelSize: Int) async -> PlatformImage? {
+    return createThumbnailSync(from: data, maxPixelSize: maxPixelSize)
   }
   
 }
