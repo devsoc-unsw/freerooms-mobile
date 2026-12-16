@@ -27,7 +27,7 @@ extension CFError {
   /// - Warning:
   ///   **DO NOT** escape the `errorPtr` in `operation`. Otherwise, the behaviour is undefined.
   ///
-  /// - Precondition:
+  /// - Postcondition:
   ///   When the operation fails (`operation` returns `false`), `errorPtr` is populated with a `CFError`.
   ///   Similarly if `operation` returns `true`, `errorPtr` **must not** be populated.
   ///

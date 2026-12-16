@@ -8,6 +8,8 @@
 public import Foundation
 public import VISOR
 public import VISORObservation
+public import FreeroomsModels
+public import FreeroomsServices
 
 @ViewModel
 @MainActor
@@ -16,6 +18,35 @@ public final class RoomsViewModel {
   public final class State {
     
   }
+  
+  private let mode: Mode
+  private let router: FreeroomsNavigationScene.Router
+  private let roomsService: any RoomServiceProtocol
+}
+
+// MARK: - Interactor
+
+extension RoomsViewModel {
+  
+  internal final actor Interactor {
+    
+    
+  }
+  
+}
+
+// MARK: - Mode
+
+extension RoomsViewModel {
+  
+  /// What data to display to the user
+  public enum Mode {
+    /// Shows all rooms
+    case all
+    /// Shows all rooms in a building
+    case building(id: Building.ID)
+  }
+  
 }
 
 /*

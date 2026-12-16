@@ -25,7 +25,7 @@ public enum RoomLoaderError: Error {
 // MARK: - RoomLoader
 
 @GenerateStub
-public protocol RoomLoader {
+public protocol RoomLoader: AnyObject {
   func fetch(buildingId: String) async -> Result<[Room], RoomLoaderError>
   func fetch() async -> Result<[Room], RoomLoaderError>
 }

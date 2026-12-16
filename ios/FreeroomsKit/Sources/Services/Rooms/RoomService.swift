@@ -9,6 +9,7 @@ import VISOR
 public import FreeroomsModels
 public import VISORObservation
 import VISORTestDoubles
+import OSLog
 
 // MARK: - RoomServiceProtocol
 
@@ -46,16 +47,21 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   /// - Returns:
   ///   An array of `Room`s, or `nil` if no fetch was required
   @discardableResult
-  func fetchAllBuildingsIfNeeded() async throws -> [Room]?
+  func fetchAllRoomsIfNeeded() async throws -> [Room]?
   
-  #warning("TODO: Add individual buildings room fetching")
+ /// Fetches all the rooms matching the provided `buildingId`
+ ///
+ /// - Parameters:
+ ///   - buildingId: The rooms to fetch that match the provided building`id`.
+ func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room]
+  
   #warning("TODO: Add individual room fetching")
   // INFO: Bookings will be moved to a separate service
 }
 
 extension RoomServiceProtocol {
   
-  public func fetchAllBuildingsIfNeeded() async throws -> [Room]? {
+  public func fetchAllRoomsIfNeeded() async throws -> [Room]? {
     guard await !hasFetchedAllRooms else { return nil }
     return try await fetchAllRooms()
   }
@@ -67,6 +73,10 @@ extension RoomServiceProtocol {
 public final actor RoomService: RoomServiceProtocol {
   private nonisolated let allRoomsChannel = ObservationChannel<Result<[Room], any Error>?>(nil)
   private let roomLoader: any RoomLoader
+
+  nonisolated private let logger = Logger(
+    subsystem: "app.devsoc.FreeroomsKit.Services",
+    category: "RoomService")
   
   public init(
     roomLoader: any RoomLoader)
@@ -90,6 +100,17 @@ public final actor RoomService: RoomServiceProtocol {
     } catch {
       allRoomsChannel.publish(.failure(error))
       hasFetchedAllRooms = false
+      throw error
+    }
+  }
+
+  public func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room] {
+    do {
+      let rooms = try await roomLoader.fetch(buildingId: buildingId).get()
+      logger.trace("Fetched \(rooms.count) rooms with building id \(buildingId)")
+      return rooms
+    } catch {
+      logger.error("Failed to fetch rooms with buildig id \(buildingId): \(error)")
       throw error
     }
   }
@@ -131,5 +152,9 @@ public final actor FixedRoomService: RoomServiceProtocol {
     allRoomsChannel.publish(.success(rooms))
     hasFetchedAllRooms = true
     return rooms
+  }
+
+  public func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room] {
+    return rooms.filter { $0.buildingId == buildingId }
   }
 }

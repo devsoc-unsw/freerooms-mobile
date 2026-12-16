@@ -81,6 +81,8 @@ let package = Package(
     .target(
       name: "FreeroomsViewModels",
       dependencies: coreTargets.map { .target(name: $0) } + [
+        // Internal
+        .target(name: "FreeroomsCompatability"),
         // External
         .product(name: "VISOR", package: "VISOR"),
         .product(name: "VISORObservation", package: "VISOR"),
