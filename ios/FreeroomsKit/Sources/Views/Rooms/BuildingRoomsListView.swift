@@ -1,12 +1,101 @@
 //
-//  RoomsListView.swift
+//  BuildingRoomsListView.swift
 //  Rooms
 //
 //  Created by Yanlin Li  on 17/9/2025.
 //
 
 public import SwiftUI
+import FreeroomsCompatability
 public import FreeroomsModels
+public import FreeroomsViewModels
+public import VISOR
+
+@LazyViewModel(BuildingRoomsViewModel.self)
+public struct BuildingRoomsListView: View {
+  func readyContent(
+    viewModel: BuildingRoomsViewModel,
+    state: BuildingRoomsViewModel.State
+  ) -> some View {
+    RoomsListContent(state: state, send: send, buildingName: viewModel.building.name)
+      .onFirstAppear {
+        send(.onFirstAppear)
+      }
+  }
+}
+
+private struct RoomsListContent: View {
+  private let state: BuildingRoomsViewModel.State
+  private let send: ViewModelActionSender<BuildingRoomsViewModel>
+  private let buildingName: String
+  
+  @State private var rowHeight: CGFloat?
+  
+  init(
+    state: BuildingRoomsViewModel.State,
+    send: ViewModelActionSender<BuildingRoomsViewModel>,
+    buildingName: String
+  ) {
+    self.state        = state
+    self.send         = send
+    self.buildingName = buildingName
+  }
+  
+  var body: some View {
+    List {
+      switch state.rooms {
+      case .empty:
+        noRoomsView
+      case .loaded(let rooms) where rooms.isEmpty:
+        noRoomsView
+      case .failure(let error):
+        errorView(for: error)
+      case .loading:
+        roomsList(rooms: [])
+          .redacted(reason: .placeholder)
+      case .loaded(let rooms):
+        roomsList(rooms: rooms)
+      }
+    }
+    .navigationTitle(buildingName)
+  }
+  
+  @ViewBuilder
+  private var noRoomsView: some View {
+    
+  }
+  
+  @ViewBuilder
+  private func errorView(for error: any Error) -> some View {
+    
+  }
+  
+  @ViewBuilder
+  private func roomsList(rooms: [Room]) -> some View {
+    ForEach(rooms.polyfillEnumerated(), id: \.element.id) { (i, room) in
+      GenericListRowView(
+        rowHeight: $rowHeight,
+        item: room,
+        index: i,
+        itemCount: rooms.count,
+        isLoading: state.rooms.isLoading,
+        imageProvider: {
+          RoomImage[$0]
+        })
+      { _ in
+        Text(String(describing: room.name))
+      }
+    }
+  }
+  
+}
+
+#Preview("Building Rooms") {
+  NavigationStack {
+    BuildingRoomsListView()
+      .previewEnvironment()
+  }
+}
 
 /*
 

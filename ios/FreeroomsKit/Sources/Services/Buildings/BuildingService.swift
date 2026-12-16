@@ -109,7 +109,7 @@ public final actor FixedBuildingsService: BuildingServiceProtocol {
   ///   - delay: The time to wait before returning. Set to `nil` to not wait.
   public init(
     buildings: [Building],
-    delay: Duration? = .milliseconds(500))
+    delay: Duration? = .seconds(1))
   {
     self.buildings = buildings
     self.delay = delay

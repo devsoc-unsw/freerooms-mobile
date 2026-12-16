@@ -56,7 +56,6 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
  func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room]
   
   #warning("TODO: Add individual room fetching")
-  // INFO: Bookings will be moved to a separate service
 }
 
 extension RoomServiceProtocol {
@@ -94,10 +93,12 @@ public final actor RoomService: RoomServiceProtocol {
   public func fetchAllRooms() async throws -> [Room] {
     do {
       let rooms = try await roomLoader.fetch().get()
+      logger.trace("Fetched all \(rooms.count) rooms")
       allRoomsChannel.publish(.success(rooms))
       hasFetchedAllRooms = true
       return rooms
     } catch {
+      logger.error("Failed to fetch all rooms: \(error)")
       allRoomsChannel.publish(.failure(error))
       hasFetchedAllRooms = false
       throw error
@@ -140,7 +141,7 @@ public final actor FixedRoomService: RoomServiceProtocol {
   ///   - delay: The time to wait before returning. Set to `nil` to not wait
   public init(
     rooms: [Room],
-    delay: Duration? = .milliseconds(500))
+    delay: Duration? = .seconds(1))
   {
     self.rooms = rooms
     self.delay = delay
@@ -155,6 +156,7 @@ public final actor FixedRoomService: RoomServiceProtocol {
   }
 
   public func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room] {
+    if let delay { try await Task.sleep(for: delay) }
     return rooms.filter { $0.buildingId == buildingId }
   }
 }

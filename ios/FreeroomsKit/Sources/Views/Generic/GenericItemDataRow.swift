@@ -22,28 +22,47 @@ public struct HeightPreferenceKey: PreferenceKey {
   }
 }
 
+internal struct GenericItemDataRowFrame<Content: View>: View {
+  @Binding private var rowHeight: CGFloat?
+  
+  init(rowHeight: Binding<CGFloat?>) {
+    _rowHeight = rowHeight
+  }
+  
+  @Environment(Theme.self) private var theme
+  
+  var body: some View {
+    
+  }
+}
+
 // MARK: - HasName
 
+@available(*, deprecated)
 public protocol HasName {
   var name: String { get }
 }
 
 // MARK: - HasRating
 
+@available(*, deprecated)
 public protocol HasRating {
   var overallRating: Double? { get }
 }
 
 // MARK: - Room + HasName, HasRating
 
+@available(*, deprecated)
 extension Room: HasName, HasRating { }
 
 // MARK: - Building + HasName, HasRating
 
+@available(*, deprecated)
 extension Building: HasName, HasRating { }
 
 // MARK: - GenericItemDataRow
 
+@available(*, deprecated)
 public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasName & HasRating>: View {
 
   // MARK: Lifecycle

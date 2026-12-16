@@ -27,6 +27,7 @@ public final class ServiceGroup: Sendable {
   public let buildingService: any BuildingServiceProtocol
   public let roomService: any RoomServiceProtocol
   
+  /// Creates a service group by manually specifying services
   public init(
     endpoints: FreeroomsEndpoints,
     buildingService: any BuildingServiceProtocol,
@@ -104,11 +105,12 @@ public final class ServiceGroup: Sendable {
   /// - Important:
   ///   If ``hasPreviewSupport`` is `false`, this function will trap.
   public static func preview(
-    emulating endpoints: FreeroomsEndpoints
+    emulating endpoints: FreeroomsEndpoints,
+    delay: Duration? = .seconds(1)
   ) -> ServiceGroup {
 #if FREEROOMS_INCLUDE_PREVIEW_DATA
-    let buildingService = FixedBuildingsService(buildings: Building.previewData)
-    let roomService     = FixedRoomService(rooms: Room.previewData)
+    let buildingService = FixedBuildingsService(buildings: Building.previewData, delay: delay)
+    let roomService     = FixedRoomService(rooms: Room.previewData, delay: delay)
     
     return ServiceGroup(
       endpoints: endpoints,

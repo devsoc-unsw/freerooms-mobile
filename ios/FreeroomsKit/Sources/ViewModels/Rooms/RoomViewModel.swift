@@ -1,5 +1,5 @@
 //
-//  RoomViewModel.swift
+//  BuildingRoomsViewModel.swift
 //  Rooms
 //
 //  Created by Yanlin Li  on 6/8/2025.
@@ -14,37 +14,73 @@ public import FreeroomsServices
 @ViewModel
 @MainActor
 @Observable
-public final class RoomsViewModel {
+public final class BuildingRoomsViewModel {
   public final class State {
-    
+    @Bound(source: \BuildingRoomsViewModel.interactor.source)
+    public private(set) var rooms = Interactor.OutputSnapshot.loading
   }
   
-  private let mode: Mode
+  public enum Action {
+    /// The view has appeared for the first time
+    case onFirstAppear
+  }
+  
+  public func handle(_ action: Action) -> ActionCompletion {
+    switch action {
+    case .onFirstAppear:
+      loadingEffect.run { [interactor, id = building.id] in
+        await interactor.fetchRooms(inBuildingWithId: id)
+      }.completion
+    }
+  }
+  
+  public let state = State()
+  public let building: Building
+  
   private let router: FreeroomsNavigationScene.Router
-  private let roomsService: any RoomServiceProtocol
+  private let interactor: Interactor
+  
+  private let loadingEffect = LatestEffect()
+  
+  public init(building: Building, router: FreeroomsNavigationScene.Router, roomService: any RoomServiceProtocol) {
+    self.building = building
+    self.router = router
+    self.interactor = Interactor(roomService: roomService)
+  }
 }
 
 // MARK: - Interactor
 
-extension RoomsViewModel {
+extension BuildingRoomsViewModel {
   
   internal final actor Interactor {
+    private let roomService: any RoomServiceProtocol
+    private nonisolated let channel = ObservationChannel<OutputSnapshot>(.loading)
     
+    typealias OutputSnapshot = Loadable<[Room], any Error>
     
-  }
-  
-}
-
-// MARK: - Mode
-
-extension RoomsViewModel {
-  
-  /// What data to display to the user
-  public enum Mode {
-    /// Shows all rooms
-    case all
-    /// Shows all rooms in a building
-    case building(id: Building.ID)
+    init(roomService: any RoomServiceProtocol) {
+      self.roomService = roomService
+    }
+    
+    nonisolated var source: ObservationSource<OutputSnapshot> {
+      channel.source
+    }
+    
+    /// Fetches rooms matching the provided `buildingId`
+    ///
+    /// Results are published to an `ObservationChannel` and can be accessed through ``source``.
+    func fetchRooms(inBuildingWithId buildingId: Building.ID) async {
+      // Signal that we have begun loading
+      channel.publish(.loading)
+      do {
+        let rooms = try await roomService.fetchRooms(inBuildingWithId: buildingId)
+        channel.publish(.loaded(rooms))
+      } catch {
+        channel.publish(.failure(error))
+      }
+    }
+    
   }
   
 }

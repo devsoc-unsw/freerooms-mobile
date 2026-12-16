@@ -5,8 +5,6 @@
 //  Created by Yanlin on 23/6/2025.
 //
 
-public import CommonUI
-
 public enum RoomImage {
   @MainActor
   public static subscript(roomID: String, size: ImageSize = .medium) -> CachedImage {

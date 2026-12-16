@@ -6,9 +6,12 @@
 //
 
 public import SwiftUI
+import FreeroomsModels
 import FreeroomsServices
 public import FreeroomsViewModels
 public import VISOR
+
+// MARK: - ViewModifier
 
 #if FREEROOMS_INCLUDE_PREVIEW_DATA
 private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBuilding>: ViewModifier {
@@ -17,19 +20,33 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
   private let contentBuilder: ContentBuilder
   
   private let buildingsViewModelFactory: BuildingsViewModel.Factory
+  private let buildingRoomsViewModelFactory: BuildingRoomsViewModel.Factory
   private let bookingViewModelFactory: BookingViewModel.Factory
   
   typealias Router = FreeroomsNavigationScene.Router
   
-  init(router: Router = .preview(), contentBuilder: ContentBuilder) {
-    let services = ServiceGroup.preview(emulating: .production)
+  init(router: Router = .preview(), contentBuilder: ContentBuilder, delay: Duration?) {
+    let services = ServiceGroup.preview(emulating: .production, delay: delay)
     
     buildingsViewModelFactory = .routed { (router: Router) in
-      BuildingsViewModel(router: router, buildingService: services.buildingService)
+      BuildingsViewModel(
+        router: router,
+        buildingService: services.buildingService
+      )
+    }
+    
+    buildingRoomsViewModelFactory = .routed { (router: Router) in
+      BuildingRoomsViewModel(
+        building: Building.previewData.first!,
+        router: router,
+        roomService: services.roomService
+      )
     }
     
     bookingViewModelFactory = .routed { (router: Router) in
-      BookingViewModel(router: router)
+      BookingViewModel(
+        router: router
+      )
     }
     
     self.services = services
@@ -46,6 +63,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
     {
       content
         .environment(buildingsViewModelFactory)
+        .environment(buildingRoomsViewModelFactory)
         .environment(bookingViewModelFactory)
         .environment(Theme.default)
     }
@@ -63,14 +81,26 @@ extension View {
   ///   Do not use this modifier in shipping applications. Only use it for previews.
   public func previewEnvironment<C: FreeroomsContentBuilding>(
     router: Router<FreeroomsNavigationScene> = .preview(),
-    contentBuilder: C = .empty
+    contentBuilder: C = .empty,
+    delay: Duration? = .seconds(1)
   ) -> some View {
 #if FREEROOMS_INCLUDE_PREVIEW_DATA
-    modifier(PreviewEnvironmentViewModifier<C>(router: router, contentBuilder: contentBuilder))
+    modifier(
+      PreviewEnvironmentViewModifier<C>(
+        router: router,
+        contentBuilder: contentBuilder,
+        delay: delay
+      )
+    )
 #else
     // We use fatalError instead of @available(*, unavailable)
     // to not require wrapping all preview blocks with the conditional
     fatalError("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
 #endif
   }
+}
+
+#Preview {
+  Text("Preview")
+    .previewEnvironment()
 }
