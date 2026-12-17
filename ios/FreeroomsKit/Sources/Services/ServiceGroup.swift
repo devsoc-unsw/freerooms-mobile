@@ -104,6 +104,10 @@ public final class ServiceGroup: Sendable {
   ///
   /// - Important:
   ///   If ``hasPreviewSupport`` is `false`, this function will trap.
+  ///
+  /// - Parameters:
+  ///   - endpoints: The simulated endpoints. These won't actually be used.
+  ///   - delay: The delay to add to simulated network request. Pass `nil` for no delay.
   public static func preview(
     emulating endpoints: FreeroomsEndpoints,
     delay: Duration? = .seconds(1)

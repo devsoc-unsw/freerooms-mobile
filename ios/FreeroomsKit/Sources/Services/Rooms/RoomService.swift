@@ -49,11 +49,11 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   @discardableResult
   func fetchAllRoomsIfNeeded() async throws -> [Room]?
   
- /// Fetches all the rooms matching the provided `buildingId`
- ///
- /// - Parameters:
- ///   - buildingId: The rooms to fetch that match the provided building`id`.
- func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room]
+  /// Fetches all the rooms matching the provided `buildingId`
+  ///
+  /// - Parameters:
+  ///   - buildingId: The rooms to fetch that match the provided building`id`.
+  func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room]
   
   #warning("TODO: Add individual room fetching")
 }

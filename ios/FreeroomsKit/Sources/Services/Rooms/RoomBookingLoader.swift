@@ -1,0 +1,149 @@
+//
+//  RoomBookingLoader.swift
+//  Rooms
+//
+//  Created by Chris Wong on 4/9/2025.
+//
+
+public import Foundation
+public import FreeroomsModels
+import VISOR
+import VISORTestDoubles
+
+// MARK: - RoomBookingLoaderError
+
+/// Errors that can occur when loading room bookings
+public enum RoomBookingLoaderError: Error, LocalizedError {
+  /// The room id that was provided was invalid
+  case invalidRoomID(Room.ID)
+  /// Something went wrong when making the network request
+  case connectivity(Room.ID, any Error)
+  /// The server did not respond with a success response, or the response is invalid
+  case invalidResponse(Room.ID, HTTPURLResponse)
+  /// The server responded with invalid data
+  case invalidData(Room.ID, any Error)
+  
+  public var errorDescription: String? {
+    switch self {
+    case .invalidRoomID(let roomID):
+      "The room id \"\(roomID)\" is invalid"
+    case .connectivity(let roomID, let error):
+      "Failed to fetch room bookings for room \(roomID): \(error.localizedDescription)"
+    case .invalidResponse(let roomID, let response):
+      "Failed to fetch room bookings for room \(roomID): \(response.statusCode) \(HTTPURLResponse.localizedString(forStatusCode: response.statusCode))"
+    case .invalidData(let roomID, let error):
+      "Failed to decode room bookings for room \(roomID): \(error.localizedDescription)"
+    }
+  }
+}
+
+// MARK: - RemoteRoomBookingLoader
+
+@GenerateStub(.sendable)
+public protocol RoomBookingLoader: AnyObject, Sendable {
+  func fetch(bookingsOf roomID: Room.ID) async throws -> [RoomBooking]
+}
+
+// MARK: - LiveRemoteRoomBookingLoader
+
+public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
+  public typealias Error = RoomBookingLoaderError
+
+  // MARK: Lifecycle
+  
+  public init(session: any HTTPSession, statusURL: URL) {
+    #warning("TODO: Move this in a cerntralised place for all services")
+    let timeZone    = TimeZone(identifier: "Australia/Sydney")!
+    let formatStyle = Date.ISO8601FormatStyle(timeZone: timeZone)
+    
+    self.session      = session
+    self.statusURL    = statusURL
+    self.formatStyle  = formatStyle
+  }
+  
+  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/bookings/") {
+    self.init(session: session, statusURL: baseURL.appending(path: statusEndpointPath))
+  }
+
+  // MARK: Public
+
+  @concurrent
+  public func fetch(bookingsOf roomID: String) async throws -> [RoomBooking] {
+    guard !roomID.isEmpty else {
+      throw Error.invalidRoomID(roomID)
+    }
+    let url = statusURL.appending(component: roomID)
+    
+    let data: Data
+    let response: URLResponse
+    do {
+      (data, response) = try await session.data(from: url)
+    } catch {
+      throw Error.connectivity(roomID, error)
+    }
+    
+    guard let response = response as? HTTPURLResponse else {
+      preconditionFailure("Expected to receive a HTTPURLResponse instead of \(type(of: response)).")
+    }
+    
+    guard response.statusCode == 200 else {
+      throw Error.invalidResponse(roomID, response)
+    }
+    
+    let remoteBookings: [RemoteRoomBooking]
+    do {
+      remoteBookings = try JSONDecoder.freerooms.decode(RemoteRoomBookingResponse.self, from: data).bookings
+    } catch {
+      throw Error.invalidData(roomID, error)
+    }
+    
+    return try remoteBookings.map {
+      do {
+        return RoomBooking(
+          bookingType: $0.bookingType,
+          end: try formatStyle.parse($0.end),
+          name: $0.name,
+          start: try formatStyle.parse($0.start)
+        )
+      } catch {
+        throw Error.invalidData(roomID, error)
+      }
+    }
+  }
+
+  // MARK: Private
+
+  private let session: any HTTPSession
+  private let statusURL: URL
+  private let formatStyle: Date.ISO8601FormatStyle
+}
+
+// MARK: - RemoteRoomBooking
+
+private struct RemoteRoomBooking: Sendable, Codable {
+  let bookingType: String
+  let end: String
+  let name: String
+  let start: String
+
+  init(bookingType: String, end: String, name: String, start: String) {
+    self.bookingType = bookingType
+    self.end = end
+    self.name = name
+    self.start = start
+  }
+}
+
+// MARK: - RemoteRoomBookingResponse
+
+private struct RemoteRoomBookingResponse: Codable, Sendable {
+  let id: String
+  let name: String
+  let bookings: [RemoteRoomBooking]
+
+  init(id: String, name: String, bookings: [RemoteRoomBooking]) {
+    self.id = id
+    self.name = name
+    self.bookings = bookings
+  }
+}
