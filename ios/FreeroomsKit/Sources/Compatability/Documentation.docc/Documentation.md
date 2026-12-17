@@ -62,3 +62,9 @@ and safer.
 Utility functions for logging
 
 - ``objectLogString(_:)``
+
+### Utility
+
+General utility functions and types
+
+- ``SharedBox``
