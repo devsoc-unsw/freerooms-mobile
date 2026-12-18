@@ -7,6 +7,7 @@
 
 public import Foundation
 public import FreeroomsModels
+import FreeroomsCompatability
 import VISOR
 import VISORTestDoubles
 
@@ -41,24 +42,36 @@ public enum RoomBookingLoaderError: Error, LocalizedError {
 
 @GenerateStub(.sendable)
 public protocol RoomBookingLoader: AnyObject, Sendable {
-  func fetch(bookingsOf roomID: Room.ID) async throws -> [RoomBooking]
+  /// Fetches the room bookings of a room
+  ///
+  /// Results can be cached by the loader to allow faster, but can become outdated.
+  /// Prefer to use cached results whenever possible.
+  ///
+  /// - Parameters:
+  ///   - roomID: The room id to search for bookings
+  ///   - allowingCache: Whether to allow the use of cached results.
+  ///     Set this to `false` when the user manually refreshes the content.
+  func fetch(bookingsOf roomID: Room.ID, allowingCache: Bool) async throws -> [RoomBooking]
 }
 
 // MARK: - LiveRemoteRoomBookingLoader
 
-public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
+public final class LiveRoomBookingLoader: RoomBookingLoader, Sendable {
   public typealias Error = RoomBookingLoaderError
 
   // MARK: Lifecycle
   
   public init(session: any HTTPSession, statusURL: URL) {
-    #warning("TODO: Move this in a cerntralised place for all services")
+    #warning("TODO: Move this in a centralised place for all services")
     let timeZone    = TimeZone(identifier: "Australia/Sydney")!
     let formatStyle = Date.ISO8601FormatStyle(timeZone: timeZone)
     
     self.session      = session
     self.statusURL    = statusURL
     self.formatStyle  = formatStyle
+    
+    // The max amount of bookings the cache should hold
+    cache.countLimit = 1_000
   }
   
   public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/bookings/") {
@@ -68,12 +81,21 @@ public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
   // MARK: Public
 
   @concurrent
-  public func fetch(bookingsOf roomID: String) async throws -> [RoomBooking] {
+  public func fetch(
+    bookingsOf roomID: String,
+    allowingCache: Bool
+  ) async throws -> [RoomBooking] {
     guard !roomID.isEmpty else {
       throw Error.invalidRoomID(roomID)
     }
-    let url = statusURL.appending(component: roomID)
     
+    /// Check if we already have cached bookings
+    if allowingCache, let bookings = checkCache(for: roomID) {
+      return bookings
+    }
+    
+    /// Fetch the data from the server
+    let url = statusURL.appending(component: roomID)
     let data: Data
     let response: URLResponse
     do {
@@ -82,14 +104,15 @@ public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
       throw Error.connectivity(roomID, error)
     }
     
+    /// Make sure we get a success response
     guard let response = response as? HTTPURLResponse else {
-      preconditionFailure("Expected to receive a HTTPURLResponse instead of \(type(of: response)).")
+      preconditionFailure("Expected to receive a HTTPURLResponse instead of \(type(of: response as Any)).")
     }
-    
     guard response.statusCode == 200 else {
       throw Error.invalidResponse(roomID, response)
     }
     
+    /// Convert the fetched data into remote bookings with date strings
     let remoteBookings: [RemoteRoomBooking]
     do {
       remoteBookings = try JSONDecoder.freerooms.decode(RemoteRoomBookingResponse.self, from: data).bookings
@@ -97,7 +120,8 @@ public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
       throw Error.invalidData(roomID, error)
     }
     
-    return try remoteBookings.map {
+    /// Convert date strings into `Foundation.Date`
+    let bookings = try remoteBookings.map {
       do {
         return RoomBooking(
           bookingType: $0.bookingType,
@@ -109,6 +133,11 @@ public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
         throw Error.invalidData(roomID, error)
       }
     }
+    
+    /// Save bookings into the loader cache
+    setCache(for: roomID, to: bookings)
+    
+    return bookings
   }
 
   // MARK: Private
@@ -116,6 +145,18 @@ public final class LiveRemoteRoomBookingLoader: RoomBookingLoader, Sendable {
   private let session: any HTTPSession
   private let statusURL: URL
   private let formatStyle: Date.ISO8601FormatStyle
+  
+  private func checkCache(for roomID: String) -> [RoomBooking]? {
+    cache.object(forKey: roomID as NSString)?.value
+  }
+  
+  private func setCache(for roomID: String, to bookings: [RoomBooking]) {
+    cache.setObject(SharedBox(value: bookings), forKey: roomID as NSString)
+  }
+  
+  // Both NSString and [RoomBooking] are Sendable
+  @safe nonisolated(unsafe)
+  private let cache = NSCache<NSString, SharedBox<[RoomBooking]>>()
 }
 
 // MARK: - RemoteRoomBooking
