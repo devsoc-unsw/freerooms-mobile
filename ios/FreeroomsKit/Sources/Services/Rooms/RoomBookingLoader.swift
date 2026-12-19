@@ -40,6 +40,7 @@ public enum RoomBookingLoaderError: Error, LocalizedError {
 
 // MARK: - RemoteRoomBookingLoader
 
+/// Loads room bookings from a data source
 @GenerateStub(.sendable)
 public protocol RoomBookingLoader: AnyObject, Sendable {
   /// Fetches the room bookings of a room

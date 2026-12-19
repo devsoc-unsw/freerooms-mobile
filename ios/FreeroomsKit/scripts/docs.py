@@ -1,8 +1,11 @@
+import os
 import subprocess
 from argparse import ArgumentParser
 from pathlib import Path
 
 # MARK: - Config
+
+# MARK: DocC
 
 DOCC_PLUGIN_FLAGS: list[str] = [
 
@@ -13,6 +16,10 @@ DOCC_PLUGIN_FLAGS: list[str] = [
     "--source-service", "github",
     "--source-service-base-url", "https://github.com/devsoc-unsw/freerooms-mobile/blob/139-story5-19-adopt-visor-package/ios/FreeroomsKit",
 ]
+
+DOCC_PLUGIN_ENV: dict[str, str] = {
+    "DOCC_JSON_PRETTYPRINT": "YES",
+}
 
 DOCC_PREVIEW_FLAGS: list[str] = DOCC_PLUGIN_FLAGS + [
 
@@ -34,6 +41,21 @@ SUPPORTED_ACCESS_LEVELS: list[str] = [
     "internal",
     "fileprivate",
     "private",
+]
+
+# MARK: Targets
+
+DOC_TARGETS: list[str] = [
+
+    # Package
+    "FreeroomsCompatability",
+    "FreeroomsModels",
+    "FreeroomsServices",
+    "FreeroomsViewModels",
+    "FreeroomsViews",
+
+    # Dependencies
+    "DevSocAPI"
 ]
 
 class Config:
@@ -106,7 +128,10 @@ def preview_documentation(package_location: Path, target: str, config: Config) -
     ]
 
     try:
-        subprocess.run(base_flags + config.flags() + DOCC_PREVIEW_FLAGS)
+        subprocess.run(
+            base_flags + config.flags() + DOCC_PREVIEW_FLAGS,
+            env=os.environ | DOCC_PLUGIN_ENV
+        )
     except KeyboardInterrupt:
         pass
 
@@ -124,10 +149,25 @@ def generate_documentation(package_location: Path, output_path: Path, config: Co
         "--checkout-path", str(package_location),
     ]
 
+    # Add target flags to not include dependencies
+    base_flags += generate_target_flags(DOC_TARGETS)
+
     try:
-        subprocess.run(base_flags + config.flags() + DOCC_GENERATE_FLAGS)
+        subprocess.run(
+            base_flags + config.flags() + DOCC_GENERATE_FLAGS,
+            env=os.environ | DOCC_PLUGIN_ENV
+        )
     except KeyboardInterrupt:
         pass
+
+# MARK: - Utility
+
+def generate_target_flags(targets: list[str]) -> list[str]:
+    res: list[str] = []
+    for target in targets:
+        res.append("--target")
+        res.append(target)
+    return res
 
 if __name__ == "__main__":
     main()
