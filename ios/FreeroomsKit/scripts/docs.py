@@ -54,7 +54,7 @@ DOC_TARGETS: list[str] = [
     "FreeroomsViewModels",
     "FreeroomsViews",
 
-    # Dependencies
+    # Generated Targets
     "DevSocAPI"
 ]
 

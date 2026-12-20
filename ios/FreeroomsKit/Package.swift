@@ -24,9 +24,10 @@ let package = Package(
   platforms: [
     .iOS(.v17),
     .macOS(.v14),
-    .tvOS(.v17),
     .watchOS(.v10),
     .visionOS(.v2),
+    .tvOS(.v17),
+    .macCatalyst(.v17),
   ],
   products: [
     // Products define the executables and libraries a package produces, making them visible to other packages.
@@ -68,6 +69,7 @@ let package = Package(
       dependencies: [
         // Internal
         .target(name: "FreeroomsModels"),
+        .target(name: "FreeroomsCompatability"),
         .product(name: "DevSocAPI", package: "DevSocAPI"),
         // External
         .product(name: "Apollo", package: "apollo-ios"),

@@ -130,7 +130,7 @@ extension {model} {{
 
 def is_json_object_list(o: Any) -> TypeGuard[list[dict[str, Any]]]:
     """
-    Checks if the provided object is a lsit of json objects
+    Checks if the provided object is a list of json objects
     """
 
     if not isinstance(o, list):
