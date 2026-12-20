@@ -24,10 +24,20 @@ struct FreeroomsApp: App {
   init() {
     // UI setup
     Theme.prepare()
+    // Defaults setup
+    UserDefaults.registerFreeroomsDefaults()
+    
+    // Check if we should use preview services
+    let shouldUsePreview = UserDefaults.standard.usePreviewData
 
     // Create services
     let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
-      ServiceGroup.production()
+      if shouldUsePreview, ServiceGroup.hasPreviewSupport {
+        Self.logger.info("Using preview data")
+        return ServiceGroup.preview(emulating: .production)
+      } else {
+        return ServiceGroup.production()
+      }
     }
 
     self.services = services
