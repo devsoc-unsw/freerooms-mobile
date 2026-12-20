@@ -268,6 +268,7 @@ public struct GenericListRowView<
 
 // MARK: - Building convenience
 
+@available(*, deprecated)
 extension GenericListRowView where
   Item == Building,
   ImageContent == CachedImage,
@@ -298,6 +299,7 @@ extension GenericListRowView where
 
 // MARK: - Room convenience
 
+@available(*, deprecated)
 extension GenericListRowView where
   Item == Room,
   ImageContent == CachedImage,
@@ -339,43 +341,24 @@ private enum GenericListRowViewLayout {
   static let rowHeightExtraPadding: CGFloat = 15
 }
 
-// MARK: - PreviewWrapper
-
-private struct PreviewWrapper: View {
-
-  // MARK: Internal
-
-  let rooms: [Room] = [Room.exampleOne, Room.exampleTwo]
-
-  var body: some View {
-    List {
-      ForEach(rooms) { room in
-        GenericListRowView(
-          path: $path,
-          rowHeight: $rowHeight,
-          room: room,
-          rooms: rooms,
-          isLoading: false,
-          imageProvider: { roomID in
-            CachedImage(name: roomID, bundle: .module)
-          })
-      }
-    }
-  }
-
-  // MARK: Private
-
-  @State private var path = NavigationPath()
-  @State private var rowHeight: CGFloat?
-}
-
-/*
+// MARK: - Preview
 
 #Preview {
-  let viewModel: LiveRoomViewModel = PreviewRoomViewModel()
-  return PreviewWrapper()
-    .defaultTheme()
-    .environment(viewModel)
+  @Previewable let building = Building.previewData[0]
+  @Previewable @State var rowHeight: CGFloat? = nil
+  List {
+    GenericListRowView(
+      rowHeight: $rowHeight,
+      item: building,
+      index: 0,
+      itemCount: 1,
+      isLoading: false,
+      imageProvider: {
+        BuildingImage[$0]
+      })
+    {
+      BuildingListRow(rowHeight: $rowHeight, building: $0)
+    }
+  }
+  .previewEnvironment()
 }
- 
- */

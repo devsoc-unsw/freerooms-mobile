@@ -29,14 +29,23 @@ struct FreeroomsApp: App {
     
     // Check if we should use preview services
     let shouldUsePreview = UserDefaults.standard.usePreviewData
-
+    
     // Create services
+    func createProductionServices() -> ServiceGroup {
+      return ServiceGroup.production()
+    }
+
     let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
-      if shouldUsePreview, ServiceGroup.hasPreviewSupport {
-        Self.logger.info("Using preview data")
-        return ServiceGroup.preview(emulating: .production)
+      if shouldUsePreview {
+        if ServiceGroup.hasPreviewSupport {
+          Self.logger.info("Using preview data.")
+          return ServiceGroup.preview(emulating: .production)
+        } else {
+          Self.logger.info("Preview data is unavailable, using production instead.")
+          return createProductionServices()
+        }
       } else {
-        return ServiceGroup.production()
+        return createProductionServices()
       }
     }
 

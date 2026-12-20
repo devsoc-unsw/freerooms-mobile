@@ -2,7 +2,7 @@
 //  Building+PreviewData.swift
 //  FreeroomsModels
 //
-//  Generated 11/12/2026
+//  Generated 21/12/2026
 //
 
 //
@@ -421,9 +421,8 @@ extension Building {
     ]
   }()
   #else
-  @available(*, unavailable, message: "Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include.")
   public static var previewData: [Building] {
-    preconditionFailure("Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include.")
+    fatalError("Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include.")
   }
   #endif
 

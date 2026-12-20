@@ -117,9 +117,8 @@ extension {model} {{
     return {generate_array_str(model, input)}
   }}()
   #else
-  @available(*, unavailable, message: "{unavailable_message}")
   public static var previewData: [{model}] {{
-    preconditionFailure("{unavailable_message}")
+    fatalError("{unavailable_message}")
   }}
   #endif
 

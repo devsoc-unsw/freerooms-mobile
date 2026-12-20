@@ -51,13 +51,14 @@ private struct RoomsListContent: View {
       case .failure(let error):
         errorView(for: error)
       case .loading:
-        roomsList(rooms: [])
+        roomsList(rooms: Room.placeholders())
           .redacted(reason: .placeholder)
       case .loaded(let rooms):
         roomsList(rooms: rooms)
       }
     }
     .navigationTitle(buildingName)
+    .scrollDisabled(state.rooms.isLoading)
   }
   
   @ViewBuilder
@@ -82,8 +83,8 @@ private struct RoomsListContent: View {
         imageProvider: {
           RoomImage[$0]
         })
-      { _ in
-        Text(String(describing: room.name))
+      {
+        Text(String(describing: $0.name))
       }
     }
   }
