@@ -22,47 +22,77 @@ public struct HeightPreferenceKey: PreferenceKey {
   }
 }
 
-internal struct GenericItemDataRowFrame<Content: View>: View {
+/// A container for list items that have a name and rating
+public struct GenericItemDataRowView<AccessoryContent: View>: View {
+  private let name: String
+  private let overallRating: Double?
   @Binding private var rowHeight: CGFloat?
+  private let accessoryContent: AccessoryContent
   
-  init(rowHeight: Binding<CGFloat?>) {
+  public init(
+    name: String,
+    overallRating: Double?,
+    rowHeight: Binding<CGFloat?>,
+    @ViewBuilder accessoryContent: () -> AccessoryContent = EmptyView.init
+  ) {
+    self.name = name
+    self.overallRating = overallRating
     _rowHeight = rowHeight
+    self.accessoryContent = accessoryContent()
   }
   
   @Environment(Theme.self) private var theme
   
-  var body: some View {
-    
+  public var body: some View {
+    HStack(spacing: 0) {
+      VStack(alignment: .leading, spacing: GenericItemDataRowLayout.contentSpacing) {
+        Text(name)
+          .bold()
+          .foregroundStyle(theme.label.primary)
+          .lineLimit(1)
+          .truncationMode(.tail)
+        accessoryContent
+      }
+
+      Spacer()
+      if let overallRating = overallRating {
+        Text(overallRating.formatted())
+        Image(systemName: "star.fill")
+          .foregroundStyle(theme.yellow)
+          .padding(.trailing)
+      }
+      Image(systemName: "chevron.right")
+    }
   }
 }
 
 // MARK: - HasName
 
-@available(*, deprecated)
+@available(*, deprecated, message: "Use GenericItemDataRowView directly instead")
 public protocol HasName {
   var name: String { get }
 }
 
 // MARK: - HasRating
 
-@available(*, deprecated)
+@available(*, deprecated, message: "Use GenericItemDataRowView directly instead")
 public protocol HasRating {
   var overallRating: Double? { get }
 }
 
 // MARK: - Room + HasName, HasRating
 
-@available(*, deprecated)
+@available(*, deprecated, message: "Use GenericItemDataRowView directly instead")
 extension Room: HasName, HasRating { }
 
 // MARK: - Building + HasName, HasRating
 
-@available(*, deprecated)
+@available(*, deprecated, message: "Use GenericItemDataRowView directly instead")
 extension Building: HasName, HasRating { }
 
 // MARK: - GenericItemDataRow
 
-@available(*, deprecated)
+@available(*, deprecated, renamed: "GenericItemDataRowView")
 public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasName & HasRating>: View {
 
   // MARK: Lifecycle

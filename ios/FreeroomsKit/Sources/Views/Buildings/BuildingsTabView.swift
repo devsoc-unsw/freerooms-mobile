@@ -108,7 +108,7 @@ private struct BuildingsTabContent: View {
               BuildingImage[$0, .small]
             })
           { building in
-            GenericItemDataRow(rowHeight: $rowHeight, item: building)
+            BuildingListRow(rowHeight: $rowHeight, building: building)
           }
           .padding(.vertical, BuildingsTabLayout.listRowVerticalPadding)
         }
