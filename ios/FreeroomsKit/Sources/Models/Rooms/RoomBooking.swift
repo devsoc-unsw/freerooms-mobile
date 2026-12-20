@@ -22,33 +22,33 @@ public struct RoomBooking: Equatable, Sendable, Hashable {
 
   public static let exampleOne = RoomBooking(
     bookingType: "CLASS",
-    end: formatter.date(from: "2025-11-11T23:30:00.000Z")!,
+    end: try! formatStyle.parse("2025-11-11T23:30:00.000Z"),
     name: "COMM2501 LAB",
-    start: formatter.date(from: "2025-11-11T22:00:00.000Z")!)
+    start: try! formatStyle.parse("2025-11-11T22:00:00.000Z"))
 
   public static let twoAMToThreePM = RoomBooking(
     bookingType: "CLASS",
-    end: formatter.date(from: "2026-03-24T04:00:30.000Z")!,
+    end: try! formatStyle.parse("2026-03-24T04:00:30.000Z"),
     name: "COMM2501 LAB",
-    start: formatter.date(from: "2026-03-23T15:00:30.000Z")!)
+    start: try! formatStyle.parse("2026-03-23T15:00:30.000Z"))
 
   public static let exampleTwo = RoomBooking(
     bookingType: "CLASS",
-    end: formatter.date(from: "2025-11-12T01:00:00.000Z")!,
+    end: try! formatStyle.parse("2025-11-12T01:00:00.000Z"),
     name: "COMM2501 LAB",
-    start: formatter.date(from: "2025-11-11T23:30:00.000Z")!)
+    start: try! formatStyle.parse("2025-11-11T23:30:00.000Z"))
 
   public static let exampleThree = RoomBooking(
     bookingType: "CLASS",
-    end: formatter.date(from: "2025-11-12T02:30:00.000Z")!,
+    end: try! formatStyle.parse("2025-11-12T02:30:00.000Z"),
     name: "COMM2501 LAB",
-    start: formatter.date(from: "2025-11-12T01:00:00.000Z")!)
+    start: try! formatStyle.parse("2025-11-12T01:00:00.000Z"))
 
   public static let exampleFour = RoomBooking(
     bookingType: "CLASS",
-    end: formatter.date(from: "2025-11-12T04:00:00.000Z")!,
+    end: try! formatStyle.parse("2025-11-12T04:00:00.000Z"),
     name: "COMM2501 LAB",
-    start: formatter.date(from: "2025-11-12T02:30:00.000Z")!)
+    start: try! formatStyle.parse("2025-11-12T02:30:00.000Z"))
 
   public let bookingType: String
   public let end: Date
@@ -57,11 +57,9 @@ public struct RoomBooking: Equatable, Sendable, Hashable {
 
   // MARK: Private
   
-  #warning("TODO: Migrate to the new Foundation FormatStyle API")
-  private static var formatter: ISO8601DateFormatter {
-    let formatter = ISO8601DateFormatter()
-    formatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-    return formatter
+  private static var formatStyle: Date.ISO8601FormatStyle {
+    let formatStyle = Date.ISO8601FormatStyle()
+    return formatStyle
   }
 
 }

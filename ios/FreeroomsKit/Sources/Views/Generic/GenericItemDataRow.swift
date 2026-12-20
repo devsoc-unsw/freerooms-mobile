@@ -92,7 +92,7 @@ extension Building: HasName, HasRating { }
 
 // MARK: - GenericItemDataRow
 
-@available(*, deprecated, renamed: "GenericItemDataRowView")
+@available(*, deprecated, renamed: "GenericItemDataRowView", message: "Use GenericItemDataRowView as a frame and add your own specialized accessory views")
 public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasName & HasRating>: View {
 
   // MARK: Lifecycle
@@ -105,56 +105,18 @@ public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasNam
   // MARK: Public
 
   public var body: some View {
-    HStack(spacing: 0) {
-      VStack(alignment: .leading, spacing: GenericItemDataRowLayout.contentSpacing) {
-        Text(item.name)
-          .bold()
-          .foregroundStyle(theme.label.primary)
-          .lineLimit(1)
-          .truncationMode(.tail)
-
-        if let room = item as? Room {
-          /*
-          let isFilterActive = roomViewModel.selectedDate != DateDefaults.selectedDate
-          let bookings = roomViewModel.bookingsByRoomId[room.id]
-          Text(room.statusTextWhenFiltering(
-            referenceInstant: roomViewModel.selectedDate,
-            isCustomFilterActive: isFilterActive,
-            bookings: bookings))
-            .fontWeight(.semibold)
-            .foregroundStyle(room.contextualStatusTextColour(
-              referenceInstant: roomViewModel.selectedDate,
-              isCustomFilterActive: isFilterActive,
-              bookings: bookings))
-            .padding(.vertical, GenericItemDataRowLayout.statusBadgeVerticalPadding)
-            .padding(.horizontal, GenericItemDataRowLayout.statusBadgeHorizontalPadding)
-            .background(
-              RoundedRectangle(cornerRadius: GenericItemDataRowLayout.statusBadgeCornerRadius)
-                .fill(room.contextualStatusBackgroundColor(
-                  referenceInstant: roomViewModel.selectedDate,
-                  isCustomFilterActive: isFilterActive,
-                  bookings: bookings)))
-           */
-        } else if let building = item as? Building {
-          Text("^[\(building.numberOfAvailableRooms ?? 0) room](inflect: true) available")
-        }
-      }
-
-      Spacer()
-      if let overallRating = item.overallRating {
-        Text(overallRating.formatted())
-        Image(systemName: "star.fill")
-          .foregroundStyle(theme.yellow)
-          .padding(.trailing)
-      }
-      Image(systemName: "chevron.right")
+    if let room = item as? Room {
+      RoomListRow(rowHeight: $rowHeight, room: room)
+    } else if let building = item as? Building {
+      BuildingListRow(rowHeight: $rowHeight, building: building)
+    } else {
+      preconditionFailure("Unsupported item type: \(type(of: item as Any))")
     }
   }
 
   // MARK: Private
 
   @Environment(Theme.self) private var theme
-//  @Environment(LiveRoomViewModel.self) private var roomViewModel
 
   @Binding private var rowHeight: CGFloat?
 
@@ -164,24 +126,39 @@ public struct GenericItemDataRow<T: Equatable & Hashable & Identifiable & HasNam
 
 // MARK: - GenericItemDataRowLayout
 
-private enum GenericItemDataRowLayout {
+internal enum GenericItemDataRowLayout {
   static let contentSpacing: CGFloat = 5
   static let statusBadgeCornerRadius: CGFloat = 5
   static let statusBadgeHorizontalPadding: CGFloat = 4
   static let statusBadgeVerticalPadding: CGFloat = 2
 }
 
-/*
+// MARK: - Preview
 
-#Preview {
-  @Previewable @State var height: CGFloat? = nil
-  let viewModel: LiveRoomViewModel = PreviewRoomViewModel()
-
-  GenericItemDataRow(
-    rowHeight: $height,
-    item: Room.exampleOne)
-    .defaultTheme()
-    .environment(viewModel)
+#Preview("GenericItemDataRowView") {
+  @Previewable @State var rowHeight: CGFloat? = nil
+  GenericItemDataRowView(
+    name: "hello, world",
+    overallRating: 4.2,
+    rowHeight: $rowHeight)
+  {
+    Text("Accessory Content")
+  }
+  .previewEnvironment()
 }
 
-*/
+@available(*, deprecated)
+#Preview("GenericItemDataRow [Building]") {
+  @Previewable @State var rowHeight: CGFloat? = nil
+  @Previewable let building = Building.previewData[0]
+  GenericItemDataRow(rowHeight: $rowHeight, item: building)
+    .previewEnvironment()
+}
+
+@available(*, deprecated)
+#Preview("GenericItemDataRow [Room]") {
+  @Previewable @State var rowHeight: CGFloat? = nil
+  @Previewable let room = Room.previewData[0]
+  GenericItemDataRow(rowHeight: $rowHeight, item: room)
+    .previewEnvironment()
+}
