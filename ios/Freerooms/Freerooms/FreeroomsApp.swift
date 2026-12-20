@@ -25,7 +25,7 @@ struct FreeroomsApp: App {
     // UI setup
     Theme.prepare()
     // Defaults setup
-    UserDefaults.registerFreeroomsDefaults()
+    UserDefaults.standard.registerFreeroomsDefaults()
     
     // Check if we should use preview services
     let shouldUsePreview = UserDefaults.standard.usePreviewData
