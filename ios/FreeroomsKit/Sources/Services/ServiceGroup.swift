@@ -82,13 +82,19 @@ public final class ServiceGroup: Sendable {
       client: apolloClient,
       roomStatusLoader: roomStatusLoader)
     
+    // Room Status Loader
+    let roomBookingLoader = LiveRoomBookingLoader(
+      session: httpSession,
+      baseURL: endpoints.backend)
+    
     // Building Service
     let buildingService = BuildingService(
       buildingLoader: buildingLoader)
     
     // Room Service
     let roomService = RoomService(
-      roomLoader: roomLoader)
+      roomLoader: roomLoader,
+      roomBookingLoader: roomBookingLoader)
     
     return ServiceGroup(
       endpoints: endpoints,

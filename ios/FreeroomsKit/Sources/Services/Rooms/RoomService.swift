@@ -72,15 +72,18 @@ extension RoomServiceProtocol {
 public final actor RoomService: RoomServiceProtocol {
   private nonisolated let allRoomsChannel = ObservationChannel<Result<[Room], any Error>?>(nil)
   private let roomLoader: any RoomLoader
+  private let roomBookingLoader: any RoomBookingLoader
 
   nonisolated private let logger = Logger(
     subsystem: "app.devsoc.FreeroomsKit.Services",
     category: "RoomService")
   
   public init(
-    roomLoader: any RoomLoader)
+    roomLoader: any RoomLoader,
+    roomBookingLoader: any RoomBookingLoader)
   {
     self.roomLoader = roomLoader
+    self.roomBookingLoader = roomBookingLoader
   }
   
   public nonisolated var allRoomsSource: ObservationSource<Result<[Room], any Error>?> {
@@ -115,7 +118,7 @@ public final actor RoomService: RoomServiceProtocol {
       throw error
     }
   }
-  
+
 }
 
 // MARK: FixedRoomsService
