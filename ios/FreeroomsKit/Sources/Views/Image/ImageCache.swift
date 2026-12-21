@@ -80,11 +80,16 @@ public final class ImageCache: Sendable {
   /// `preparingThumbnail(of:)`, stores the result, and returns it.
   /// Falls back to the original image if thumbnail creation fails.
   ///
-  /// > Warning:
-  /// > This method may create thumbmails on the calling actor.
-  /// > Make sure not to call this method on the `MainActor`.
-  /// > To create images in the background, use
-  /// > ``getImage(named:in:size:)`` instead.
+  /// - Warning:
+  ///   This method may create thumbmails on the calling actor.
+  ///   Make sure not to call this method on the `MainActor`.
+  ///   To create images in the background, use
+  ///   ``getImage(named:in:size:)`` instead.
+  ///
+  /// - Important:
+  ///   The prefix `"placeholder-"` is meaningful to the image cache.
+  ///   When this prefix is used, ``image(named:in:size:)`` will always return `nil`
+  ///   and will not attempt image lookup.
   ///
   /// - Parameters:
   ///   - name: The asset name in the catalog (e.g. `"K-J17-201"`).
@@ -97,6 +102,7 @@ public final class ImageCache: Sendable {
     size: ImageSize = .medium)
     -> PlatformImage?
   {
+    guard !_isPlaceholder(key: name) else { return nil }
     let key = _key(for: name, size: size)
     if let image = cache.object(forKey: key) {
       return image
@@ -121,6 +127,7 @@ public final class ImageCache: Sendable {
     size: ImageSize = .medium)
     async -> PlatformImage?
   {
+    guard !_isPlaceholder(key: name) else { return nil }
     let key = _key(for: name, size: size)
     if let image = cache.object(forKey: key) {
       return image
@@ -184,6 +191,10 @@ public final class ImageCache: Sendable {
     async -> PlatformImage?
   {
     _generateThumbnail(for: name, in: bundle, size: size, key: key)
+  }
+  
+  private func _isPlaceholder(key: String) -> Bool {
+    return key.starts(with: "placeholder-")
   }
 
 }

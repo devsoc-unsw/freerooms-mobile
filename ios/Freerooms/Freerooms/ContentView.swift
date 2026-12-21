@@ -5,6 +5,7 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
+import FreeroomsModels
 import FreeroomsServices
 import FreeroomsViewModels
 import FreeroomsViews
@@ -34,9 +35,13 @@ struct ContentView: View {
     bookingViewModelFactory = .routed { (router: Scene.Router) in
       BookingViewModel(router: router)
     }
+    
+    self.services = services
   }
 
   // MARK: Internal
+  
+  let services: ServiceGroup
 
   // MARK: ViewModel Factories
 
@@ -100,8 +105,14 @@ struct ContentView: View {
   @ViewBuilder
   private func pushContent(for push: Scene.Push) -> some View {
     switch push {
-    case .building(let id):
-      Text("Building content for \(id)")
+    case .building(let building):
+      BuildingRoomsListView(buildingName: building.name)
+        .environment(BuildingRoomsViewModel.Factory.routed { (router: Scene.Router) in
+          BuildingRoomsViewModel(
+            building: building,
+            router: router,
+            roomService: services.roomService)
+        })
     case .booking, .room:
       Text("Unimplemented push content")
     }

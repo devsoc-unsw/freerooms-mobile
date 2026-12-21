@@ -102,7 +102,7 @@ private struct BuildingsTabContent: View {
             itemCount: buildings.count,
             isLoading: state.isLoading,
             onSelect: {
-              send(.didSelectBuilding($0.id))
+              send(.didSelectBuilding($0))
             },
             imageProvider: {
               BuildingImage[$0, .small]

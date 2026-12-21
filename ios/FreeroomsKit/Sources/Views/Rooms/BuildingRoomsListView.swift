@@ -13,11 +13,23 @@ public import VISOR
 
 @LazyViewModel(BuildingRoomsViewModel.self)
 public struct BuildingRoomsListView: View {
-  func readyContent(
+  public let buildingName: String
+  
+  public init(buildingName: String) {
+    self.buildingName = buildingName
+  }
+  
+  public var body: some View {
+    content
+      .navigationTitle(buildingName)
+  }
+  
+  @ViewBuilder
+  public func readyContent(
     viewModel: BuildingRoomsViewModel,
     state: BuildingRoomsViewModel.State
   ) -> some View {
-    RoomsListContent(state: state, send: send, buildingName: viewModel.building.name)
+    RoomsListContent(state: state, send: send)
       .onFirstAppear {
         send(.onFirstAppear)
       }
@@ -27,18 +39,15 @@ public struct BuildingRoomsListView: View {
 private struct RoomsListContent: View {
   private let state: BuildingRoomsViewModel.State
   private let send: ViewModelActionSender<BuildingRoomsViewModel>
-  private let buildingName: String
   
   @State private var rowHeight: CGFloat?
   
   init(
     state: BuildingRoomsViewModel.State,
-    send: ViewModelActionSender<BuildingRoomsViewModel>,
-    buildingName: String
+    send: ViewModelActionSender<BuildingRoomsViewModel>
   ) {
     self.state        = state
     self.send         = send
-    self.buildingName = buildingName
   }
   
   var body: some View {
@@ -57,7 +66,6 @@ private struct RoomsListContent: View {
         roomsList(rooms: rooms)
       }
     }
-    .navigationTitle(buildingName)
     .scrollDisabled(state.rooms.isLoading)
   }
   
@@ -93,7 +101,7 @@ private struct RoomsListContent: View {
 
 #Preview("Building Rooms") {
   NavigationStack {
-    BuildingRoomsListView()
+    BuildingRoomsListView(buildingName: "AGSM")
       .previewEnvironment()
   }
 }

@@ -59,8 +59,8 @@ public final class BuildingsViewModel {
     /// Unconditionally loads buildings from the  `BuildingService`
     case refreshBuildings
     
-    /// The user selected the building with the given id
-    case didSelectBuilding(Building.ID)
+    /// The user selected the building
+    case didSelectBuilding(Building)
   }
   
   @discardableResult
@@ -113,8 +113,8 @@ public final class BuildingsViewModel {
         try await buildingService.fetchBuildings()
       }.completion
       
-    case .didSelectBuilding(let id):
-      router.push(.building(id: id))
+    case .didSelectBuilding(let building):
+      router.push(.building(building))
       return .completed
     }
   }
