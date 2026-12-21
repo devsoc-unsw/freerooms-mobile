@@ -1,5 +1,23 @@
 # Data
 
+## Fetching data from the server
+
+Instead of using `LLDB` to extract data the running application, use the `ServicesCLI` target in order get data.
+
+To fetch building data:
+```bash
+swift run ServicesCLI \
+    --model-type Building \
+    --output-path "./data/preview_buildings.json"
+```
+
+To fetch room data:
+```bash
+swift run ServicesCLI \
+    --model-type Room \
+    --output-path "./data/preview_rooms.json"
+```
+
 ## Generating preview sources
 
 Use the `convert_preview_data.py` script to turn data into `.swift` source files. Below are some usage examples (assuming running from **package** root):

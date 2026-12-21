@@ -64,7 +64,7 @@ extension Building {
         latitude: -33.916937,
         longitude: 151.226826,
         aliases: [],
-        numberOfAvailableRooms: 42,
+        numberOfAvailableRooms: 41,
         overallRating: 3.7,
       ),
       Building(
@@ -118,7 +118,7 @@ extension Building {
         latitude: -33.91779,
         longitude: 151.2315,
         aliases: [],
-        numberOfAvailableRooms: 19,
+        numberOfAvailableRooms: 23,
         overallRating: 2.8,
       ),
       Building(
@@ -199,7 +199,7 @@ extension Building {
         latitude: -33.918207,
         longitude: 151.230109,
         aliases: [],
-        numberOfAvailableRooms: 1,
+        numberOfAvailableRooms: 0,
         overallRating: 0,
       ),
       Building(
@@ -208,7 +208,7 @@ extension Building {
         latitude: -33.917004,
         longitude: 151.227791,
         aliases: [],
-        numberOfAvailableRooms: 18,
+        numberOfAvailableRooms: 1,
         overallRating: 0,
       ),
       Building(
@@ -235,7 +235,7 @@ extension Building {
         latitude: -33.917741,
         longitude: 151.234563,
         aliases: [],
-        numberOfAvailableRooms: 30,
+        numberOfAvailableRooms: 31,
         overallRating: 5,
       ),
       Building(
@@ -253,7 +253,7 @@ extension Building {
         latitude: -33.916792,
         longitude: 151.232828,
         aliases: [],
-        numberOfAvailableRooms: 13,
+        numberOfAvailableRooms: 11,
         overallRating: 3,
       ),
       Building(
@@ -280,7 +280,7 @@ extension Building {
         latitude: -33.918514,
         longitude: 151.230082,
         aliases: [],
-        numberOfAvailableRooms: 5,
+        numberOfAvailableRooms: 4,
         overallRating: 0,
       ),
       Building(
@@ -307,7 +307,7 @@ extension Building {
         latitude: -33.919533,
         longitude: 151.230552,
         aliases: [],
-        numberOfAvailableRooms: 16,
+        numberOfAvailableRooms: 7,
         overallRating: 5,
       ),
       Building(
@@ -316,7 +316,7 @@ extension Building {
         latitude: -33.91654,
         longitude: 151.227689,
         aliases: [],
-        numberOfAvailableRooms: 7,
+        numberOfAvailableRooms: 10,
         overallRating: 5,
       ),
       Building(
@@ -352,7 +352,7 @@ extension Building {
         latitude: -33.917721,
         longitude: 151.226897,
         aliases: [],
-        numberOfAvailableRooms: 11,
+        numberOfAvailableRooms: 7,
         overallRating: 3,
       ),
       Building(

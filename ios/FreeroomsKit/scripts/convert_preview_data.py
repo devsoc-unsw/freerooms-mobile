@@ -100,14 +100,25 @@ def main() -> None:
 
 def generate_file(model: str, input: list[dict[str, Any]]) -> str:
     unavailable_message = "Preview data is not available. Define FREEROOMS_INCLUDE_PREVIEW_DATA to include."
-    return f"""{generate_header(model)}
+    return f"""//
+//  {model}+PreviewData.swift
+//  FreeroomsModels
+//
+//  Generated {datetime.now().strftime("%d/%m/%Y")}
+//
+
+//
+//  This file was automatically generated and should not be edited.
+//
+
+import Foundation
 
 extension {model} {{
 
   #if FREEROOMS_INCLUDE_PREVIEW_DATA
   /// A collection of preview ``{model}``s
   ///
-  /// These rooms represent a snapshot of real ``{model}``s at a specific point in time.
+  /// These objects represent a snapshot of real ``{model}``s at a specific point in time.
   /// Use this property for offline previews and testing.
   ///
   /// - Warning:
@@ -143,18 +154,6 @@ def is_json_object_list(o: Any) -> TypeGuard[list[dict[str, Any]]]:
 
     return True
 
-def generate_header(model: str) -> str:
-    return f"""//
-//  {model}+PreviewData.swift
-//  FreeroomsModels
-//
-//  Generated {datetime.now().strftime("%d/%m/%Y")}
-//
-
-//
-//  This file was automatically generated and should not be edited.
-//"""
-
 def generate_array_str(model: str, objects: list[dict[str, Any]]) -> str:
     key_order = MODEL_PROPERTY_ORDER[model]
 
@@ -175,6 +174,8 @@ def swift_value_rep(model: str, key: str, value: Any) -> str:
     # Check if the key requires special handling
     if model == "Room" and key == "status":
         return f".{value}"
+    if model == "Room" and key == "endTime":
+        return f"Date(timeIntervalSinceReferenceDate: {value})"
 
     if isinstance(value, str):
         return f"\"{value.replace("\n", "\\n")}\""
