@@ -107,6 +107,18 @@ let package = Package(
         .copy("Resources/TT Commons Pro Trial Variable.ttf"),
       ]
     ),
+    
+    // MARK: Utility
+    .executableTarget(
+      name: "ServicesCLI",
+      dependencies: coreTargets.map { .target(name: $0) } + [
+        // Internal
+        .target(name: "FreeroomsCompatability"),
+        // External
+        .product(name: "ArgumentParser", package: "swift-argument-parser"),
+      ]
+    )
+    
   ]
 )
 

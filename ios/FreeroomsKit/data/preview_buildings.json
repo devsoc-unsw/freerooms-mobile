@@ -1,486 +1,486 @@
 [
   {
+    "name" : "AGSM",
+    "latitude" : -33.91852,
     "aliases" : [
 
     ],
-    "latitude" : -33.91852,
+    "numberOfAvailableRooms" : 9,
     "longitude" : 151.235664,
     "id" : "K-G27",
-    "numberOfAvailableRooms" : 9,
-    "name" : "AGSM",
     "overallRating" : 4
   },
   {
+    "name" : "Ainsworth Building",
+    "latitude" : -33.918527,
     "aliases" : [
 
     ],
-    "latitude" : -33.918527,
+    "numberOfAvailableRooms" : 16,
     "longitude" : 151.23126,
     "id" : "K-J17",
-    "numberOfAvailableRooms" : 16,
-    "name" : "Ainsworth Building",
     "overallRating" : 3.4
   },
   {
+    "name" : "Biological Sciences (West)",
+    "latitude" : -33.917381,
     "aliases" : [
 
     ],
-    "latitude" : -33.917381,
+    "numberOfAvailableRooms" : 8,
     "longitude" : 151.235403,
     "id" : "K-D26",
-    "numberOfAvailableRooms" : 8,
-    "name" : "Biological Sciences (West)",
     "overallRating" : 0
   },
   {
+    "latitude" : -33.917682,
     "aliases" : [
 
     ],
-    "latitude" : -33.917682,
-    "longitude" : 151.235736,
-    "id" : "K-E26",
     "numberOfAvailableRooms" : 6,
     "name" : "Biological Sciences",
+    "id" : "K-E26",
+    "longitude" : 151.235736,
     "overallRating" : 3.4
   },
   {
+    "latitude" : -33.916937,
     "aliases" : [
 
     ],
-    "latitude" : -33.916937,
-    "longitude" : 151.226826,
-    "id" : "K-G6",
-    "numberOfAvailableRooms" : 42,
+    "numberOfAvailableRooms" : 41,
     "name" : "Blockhouse",
+    "id" : "K-G6",
+    "longitude" : 151.226826,
     "overallRating" : 3.7
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Civil Engineering Building",
-    "numberOfAvailableRooms" : 8,
-    "longitude" : 151.232835,
     "latitude" : -33.918234,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 8,
+    "name" : "Civil Engineering Building",
     "id" : "K-H20",
+    "longitude" : 151.232835,
     "overallRating" : 0
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Colombo Building",
-    "numberOfAvailableRooms" : 5,
-    "longitude" : 151.231367,
     "latitude" : -33.915902,
-    "id" : "K-B16",
-    "overallRating" : 0
-  },
-  {
     "aliases" : [
 
     ],
-    "name" : "Computer Science & Eng (K17)",
-    "numberOfAvailableRooms" : 7,
-    "longitude" : 151.231055,
+    "numberOfAvailableRooms" : 5,
+    "name" : "Colombo Building",
+    "id" : "K-B16",
+    "longitude" : 151.231367,
+    "overallRating" : 0
+  },
+  {
     "latitude" : -33.918929,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 7,
+    "name" : "Computer Science & Eng (K17)",
     "id" : "K-K17",
+    "longitude" : 151.231055,
     "overallRating" : 5
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Dalton Building",
-    "numberOfAvailableRooms" : 1,
-    "longitude" : 151.229353,
     "latitude" : -33.917502,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 1,
+    "name" : "Dalton Building",
     "id" : "K-F12",
+    "longitude" : 151.229353,
     "overallRating" : 0
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Patricia OShane",
-    "numberOfAvailableRooms" : 8,
-    "longitude" : 151.232511,
     "latitude" : -33.917177,
-    "id" : "K-E19",
-    "overallRating" : 0
-  },
-  {
     "aliases" : [
 
     ],
-    "name" : "Electrical Engineering Bldg",
-    "numberOfAvailableRooms" : 19,
-    "longitude" : 151.2315,
+    "numberOfAvailableRooms" : 8,
+    "name" : "Patricia OShane",
+    "id" : "K-E19",
+    "longitude" : 151.232511,
+    "overallRating" : 0
+  },
+  {
     "latitude" : -33.91779,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 23,
+    "name" : "Electrical Engineering Bldg",
     "id" : "K-G17",
+    "longitude" : 151.2315,
     "overallRating" : 2.8
   },
   {
+    "latitude" : -33.91604920413957,
     "aliases" : [
 
     ],
-    "name" : "Esme Timbery Creative Practice",
     "numberOfAvailableRooms" : 2,
-    "longitude" : 151.2276007926566,
-    "latitude" : -33.91604920413957,
+    "name" : "Esme Timbery Creative Practice",
     "id" : "K-D8",
+    "longitude" : 151.2276007926566,
     "overallRating" : 0
   },
   {
+    "latitude" : -33.917108,
     "aliases" : [
 
     ],
-    "name" : "June Griffith",
     "numberOfAvailableRooms" : 12,
-    "longitude" : 151.228826,
-    "latitude" : -33.917108,
+    "name" : "June Griffith",
     "id" : "K-F10",
+    "longitude" : 151.228826,
     "overallRating" : 3.7
   },
   {
+    "latitude" : -33.917892,
     "aliases" : [
 
     ],
-    "name" : "Gordon Jacqueline Samuels",
     "numberOfAvailableRooms" : 5,
-    "longitude" : 151.235139,
-    "latitude" : -33.917892,
+    "name" : "Gordon Jacqueline Samuels",
     "id" : "K-F25",
+    "longitude" : 151.235139,
     "overallRating" : 0
   },
   {
+    "latitude" : -33.917876,
     "aliases" : [
 
     ],
-    "name" : "Anita B Lawrence Centre",
     "numberOfAvailableRooms" : 44,
-    "longitude" : 151.230057,
-    "latitude" : -33.917876,
+    "name" : "Anita B Lawrence Centre",
     "id" : "K-H13",
+    "longitude" : 151.230057,
     "overallRating" : 3.1
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Health Translation Hub",
-    "numberOfAvailableRooms" : 12,
-    "longitude" : 151.23675216452733,
     "latitude" : -33.916883931643184,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 12,
+    "name" : "Health Translation Hub",
     "id" : "K-C29",
+    "longitude" : 151.23675216452733,
     "overallRating" : 0
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Integrated Acute Services Bldg",
-    "numberOfAvailableRooms" : 8,
-    "longitude" : 151.23740997626882,
     "latitude" : -33.91824916141684,
-    "id" : "K-F31",
-    "overallRating" : 0
-  },
-  {
     "aliases" : [
 
     ],
-    "name" : "John Goodsell Building",
-    "numberOfAvailableRooms" : 2,
-    "longitude" : 151.232712,
+    "numberOfAvailableRooms" : 8,
+    "name" : "Integrated Acute Services Bldg",
+    "id" : "K-F31",
+    "longitude" : 151.23740997626882,
+    "overallRating" : 0
+  },
+  {
     "latitude" : -33.917492,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 2,
+    "name" : "John Goodsell Building",
     "id" : "K-F20",
+    "longitude" : 151.232712,
     "overallRating" : 1
   },
   {
+    "latitude" : -33.918,
     "aliases" : [
 
     ],
-    "name" : "John Niland Scientia",
     "numberOfAvailableRooms" : 1,
-    "longitude" : 151.23239,
-    "latitude" : -33.918,
+    "name" : "John Niland Scientia",
     "id" : "K-G19",
+    "longitude" : 151.23239,
     "overallRating" : 5
   },
   {
-    "aliases" : [
-
-    ],
-    "name" : "Keith Burrows Theatre",
-    "longitude" : 151.230109,
-    "overallRating" : 0,
-    "numberOfAvailableRooms" : 1,
     "latitude" : -33.918207,
-    "id" : "K-J14"
-  },
-  {
     "aliases" : [
 
     ],
-    "name" : "Law Building",
-    "longitude" : 151.227791,
-    "overallRating" : 0,
-    "numberOfAvailableRooms" : 18,
-    "latitude" : -33.917004,
-    "id" : "K-F8"
-  },
-  {
-    "aliases" : [
-
-    ],
-    "name" : "Main Library",
-    "longitude" : 151.233439,
-    "overallRating" : 5,
-    "numberOfAvailableRooms" : 5,
-    "latitude" : -33.917528,
-    "id" : "K-F21"
-  },
-  {
-    "name" : "Material Science & Engineering",
-    "aliases" : [
-
-    ],
-    "overallRating" : 0,
-    "latitude" : -33.916458,
-    "numberOfAvailableRooms" : 13,
-    "id" : "K-E10",
-    "longitude" : 151.228459
-  },
-  {
-    "name" : "Mathews Building",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.917741,
-    "numberOfAvailableRooms" : 30,
-    "id" : "K-F23",
-    "longitude" : 151.234563
-  },
-  {
-    "name" : "Mathews Theatres",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.917178,
     "numberOfAvailableRooms" : 0,
-    "id" : "K-D23",
-    "longitude" : 151.234177
+    "name" : "Keith Burrows Theatre",
+    "id" : "K-J14",
+    "longitude" : 151.230109,
+    "overallRating" : 0
   },
   {
-    "name" : "Morven Brown Building",
+    "latitude" : -33.917004,
+    "aliases" : [
+
+    ],
+    "numberOfAvailableRooms" : 1,
+    "name" : "Law Building",
+    "id" : "K-F8",
+    "longitude" : 151.227791,
+    "overallRating" : 0
+  },
+  {
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
+    "name" : "Main Library",
+    "numberOfAvailableRooms" : 5,
+    "longitude" : 151.233439,
+    "id" : "K-F21",
+    "latitude" : -33.917528
+  },
+  {
+    "aliases" : [
+
+    ],
+    "overallRating" : 0,
+    "name" : "Material Science & Engineering",
+    "numberOfAvailableRooms" : 13,
+    "longitude" : 151.228459,
+    "id" : "K-E10",
+    "latitude" : -33.916458
+  },
+  {
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
+    "name" : "Mathews Building",
+    "numberOfAvailableRooms" : 31,
+    "longitude" : 151.234563,
+    "id" : "K-F23",
+    "latitude" : -33.917741
+  },
+  {
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
+    "name" : "Mathews Theatres",
+    "numberOfAvailableRooms" : 0,
+    "longitude" : 151.234177,
+    "id" : "K-D23",
+    "latitude" : -33.917178
+  },
+  {
     "aliases" : [
 
     ],
     "overallRating" : 3,
-    "latitude" : -33.916792,
-    "numberOfAvailableRooms" : 13,
+    "name" : "Morven Brown Building",
+    "numberOfAvailableRooms" : 11,
+    "longitude" : 151.232828,
     "id" : "K-C20",
-    "longitude" : 151.232828
+    "latitude" : -33.916792
   },
   {
-    "name" : "Newton Building",
     "aliases" : [
 
     ],
     "overallRating" : 0,
-    "latitude" : -33.91812,
+    "name" : "Newton Building",
     "numberOfAvailableRooms" : 2,
+    "longitude" : 151.229211,
     "id" : "K-J12",
-    "longitude" : 151.229211
+    "latitude" : -33.91812
   },
   {
-    "name" : "Old Main Building",
     "aliases" : [
 
     ],
     "overallRating" : 1,
-    "latitude" : -33.918507,
+    "name" : "Old Main Building",
     "numberOfAvailableRooms" : 15,
+    "longitude" : 151.229457,
     "id" : "K-K15",
-    "longitude" : 151.229457
+    "latitude" : -33.918507
   },
   {
-    "name" : "Physics Theatre",
     "aliases" : [
 
     ],
     "overallRating" : 0,
-    "latitude" : -33.918514,
-    "numberOfAvailableRooms" : 5,
+    "name" : "Physics Theatre",
+    "numberOfAvailableRooms" : 4,
+    "longitude" : 151.230082,
     "id" : "K-K14",
-    "longitude" : 151.230082
+    "latitude" : -33.918514
   },
   {
-    "name" : "Quadrangle Building",
     "aliases" : [
 
     ],
     "overallRating" : 4.5,
-    "latitude" : -33.917264,
+    "name" : "Quadrangle Building",
     "numberOfAvailableRooms" : 30,
+    "longitude" : 151.230955,
     "id" : "K-E15",
-    "longitude" : 151.230955
+    "latitude" : -33.917264
   },
   {
-    "name" : "Rex Vowels Theatre",
     "aliases" : [
 
     ],
     "overallRating" : 0,
-    "latitude" : -33.917536,
+    "name" : "Rex Vowels Theatre",
     "numberOfAvailableRooms" : 1,
+    "longitude" : 151.231493,
     "id" : "K-F17",
-    "longitude" : 151.231493
+    "latitude" : -33.917536
   },
   {
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
     "name" : "Rupert Myers Building",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.919533,
-    "numberOfAvailableRooms" : 16,
-    "id" : "K-M15",
-    "longitude" : 151.230552
-  },
-  {
-    "name" : "Science & Engineering Building",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.91654,
     "numberOfAvailableRooms" : 7,
-    "id" : "K-E8",
-    "longitude" : 151.227689
+    "longitude" : 151.230552,
+    "id" : "K-M15",
+    "latitude" : -33.919533
   },
   {
-    "name" : "Science Theatre",
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
+    "name" : "Science & Engineering Building",
+    "numberOfAvailableRooms" : 10,
+    "longitude" : 151.227689,
+    "id" : "K-E8",
+    "latitude" : -33.91654
+  },
+  {
     "aliases" : [
 
     ],
     "overallRating" : 1,
-    "latitude" : -33.917204,
+    "name" : "Science Theatre",
     "numberOfAvailableRooms" : 0,
+    "longitude" : 151.229831,
     "id" : "K-F13",
-    "longitude" : 151.229831
+    "latitude" : -33.917204
   },
   {
-    "name" : "Sir John Clancy Auditorium",
     "aliases" : [
 
     ],
     "overallRating" : 0,
-    "latitude" : -33.91696,
+    "name" : "Sir John Clancy Auditorium",
     "numberOfAvailableRooms" : 0,
+    "longitude" : 151.234542,
     "id" : "K-C24",
-    "longitude" : 151.234542
+    "latitude" : -33.91696
   },
   {
-    "name" : "Squarehouse",
     "aliases" : [
 
     ],
     "overallRating" : 4,
-    "latitude" : -33.916185,
+    "name" : "Squarehouse",
     "numberOfAvailableRooms" : 15,
+    "longitude" : 151.226284,
     "id" : "K-E4",
-    "longitude" : 151.226284
+    "latitude" : -33.916185
   },
   {
-    "name" : "Tyree Energy Technology",
     "aliases" : [
 
     ],
     "overallRating" : 3,
-    "latitude" : -33.917721,
-    "numberOfAvailableRooms" : 11,
+    "name" : "Tyree Energy Technology",
+    "numberOfAvailableRooms" : 7,
+    "longitude" : 151.226897,
     "id" : "K-H6",
-    "longitude" : 151.226897
+    "latitude" : -33.917721
   },
   {
-    "name" : "Business School",
     "aliases" : [
 
     ],
     "overallRating" : 3.5,
-    "latitude" : -33.9168,
+    "name" : "Business School",
     "numberOfAvailableRooms" : 18,
+    "longitude" : 151.229611,
     "id" : "K-E12",
-    "longitude" : 151.229611
+    "latitude" : -33.9168
   },
   {
+    "aliases" : [
+
+    ],
+    "overallRating" : 5,
     "name" : "Goldstein",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.916585,
     "numberOfAvailableRooms" : 8,
+    "longitude" : 151.231394,
     "id" : "K-D16",
-    "longitude" : 151.231394
+    "latitude" : -33.916585
   },
   {
-    "name" : "Vallentine Annexe",
-    "aliases" : [
-
-    ],
-    "overallRating" : 0,
     "latitude" : -33.918306,
-    "numberOfAvailableRooms" : 1,
+    "overallRating" : 0,
+    "name" : "Vallentine Annexe",
     "id" : "K-H22",
-    "longitude" : 151.233301
-  },
-  {
-    "name" : "Wallace Wurth Building",
     "aliases" : [
 
     ],
-    "overallRating" : 0,
+    "longitude" : 151.233301,
+    "numberOfAvailableRooms" : 1
+  },
+  {
     "latitude" : -33.916744,
-    "numberOfAvailableRooms" : 28,
-    "id" : "K-C27",
-    "longitude" : 151.235681
-  },
-  {
-    "name" : "Webster Building",
-    "aliases" : [
-
-    ],
-    "overallRating" : 5,
-    "latitude" : -33.91764,
-    "numberOfAvailableRooms" : 25,
-    "id" : "K-G14",
-    "longitude" : 151.230611
-  },
-  {
-    "name" : "Webster Theatres",
-    "aliases" : [
-
-    ],
     "overallRating" : 0,
-    "latitude" : -33.917435,
-    "numberOfAvailableRooms" : 2,
-    "id" : "K-G15",
-    "longitude" : 151.230668
-  },
-  {
-    "name" : "Willis Annexe",
-    "latitude" : -33.918778,
-    "numberOfAvailableRooms" : 8,
-    "longitude" : 151.231675,
+    "name" : "Wallace Wurth Building",
+    "id" : "K-C27",
     "aliases" : [
 
     ],
+    "longitude" : 151.235681,
+    "numberOfAvailableRooms" : 28
+  },
+  {
+    "latitude" : -33.91764,
+    "overallRating" : 5,
+    "name" : "Webster Building",
+    "id" : "K-G14",
+    "aliases" : [
+
+    ],
+    "longitude" : 151.230611,
+    "numberOfAvailableRooms" : 25
+  },
+  {
+    "latitude" : -33.917435,
+    "overallRating" : 0,
+    "name" : "Webster Theatres",
+    "id" : "K-G15",
+    "aliases" : [
+
+    ],
+    "longitude" : 151.230668,
+    "numberOfAvailableRooms" : 2
+  },
+  {
+    "latitude" : -33.918778,
     "overallRating" : 4,
-    "id" : "K-J18"
+    "name" : "Willis Annexe",
+    "id" : "K-J18",
+    "aliases" : [
+
+    ],
+    "longitude" : 151.231675,
+    "numberOfAvailableRooms" : 8
   }
 ]
