@@ -105,11 +105,11 @@ struct ContentView: View {
   @ViewBuilder
   private func pushContent(for push: Scene.Push) -> some View {
     switch push {
-    case .building(let building):
-      BuildingRoomsListView(buildingName: building.name)
+    case .building(id: let id, name: let name):
+      BuildingRoomsListView(buildingName: name)
         .environment(BuildingRoomsViewModel.Factory.routed { (router: Scene.Router) in
           BuildingRoomsViewModel(
-            building: building,
+            buildingId: id,
             router: router,
             roomService: services.roomService)
         })

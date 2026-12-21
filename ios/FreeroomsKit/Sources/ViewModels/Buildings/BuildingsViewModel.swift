@@ -114,7 +114,7 @@ public final class BuildingsViewModel {
       }.completion
       
     case .didSelectBuilding(let building):
-      router.push(.building(building))
+      router.push(.building(id: building.id, name: building.name))
       return .completed
     }
   }
@@ -176,8 +176,8 @@ extension BuildingsViewModel {
     /// Call this method within a ``ViewModel`` managed task.
     /// Trigger task cancellation to stop observing.
     func observe() async throws {
-      logger.trace("[\(objectLogString(self), privacy: .public)] Began observing buildings")
-      defer { logger.trace("[\(objectLogString(self), privacy: .public)] Stopped observing buildings") }
+      logger.trace("\(objectLogString(self), privacy: .public): Began observing buildings")
+      defer { logger.trace("\(objectLogString(self), privacy: .public): Stopped observing buildings") }
       for try await snapshot in inputSource {
         update(from: snapshot)
       }

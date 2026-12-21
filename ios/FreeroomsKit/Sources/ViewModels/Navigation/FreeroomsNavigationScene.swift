@@ -13,7 +13,7 @@ public struct FreeroomsNavigationScene: NavigationScene {
 
   public enum Push: PushDestination {
     case room(id: Room.ID)
-    case building(Building)
+    case building(id: Building.ID, name: String)
     case booking(id: WeeklyBooking.ID)
   }
 

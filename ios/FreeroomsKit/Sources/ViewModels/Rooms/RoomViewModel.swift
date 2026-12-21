@@ -28,22 +28,26 @@ public final class BuildingRoomsViewModel {
   public func handle(_ action: Action) -> ActionCompletion {
     switch action {
     case .onFirstAppear:
-      loadingEffect.run { [interactor, id = building.id] in
+      loadingEffect.run { [interactor, id = buildingId] in
         await interactor.fetchRooms(inBuildingWithId: id)
       }.completion
     }
   }
   
   public let state = State()
-  public let building: Building
+  public let buildingId: Building.ID
   
   private let router: FreeroomsNavigationScene.Router
   private let interactor: Interactor
   
   private let loadingEffect = LatestEffect()
   
-  public init(building: Building, router: FreeroomsNavigationScene.Router, roomService: any RoomServiceProtocol) {
-    self.building = building
+  public init(
+    buildingId: Building.ID,
+    router: FreeroomsNavigationScene.Router,
+    roomService: any RoomServiceProtocol)
+  {
+    self.buildingId = buildingId
     self.router = router
     self.interactor = Interactor(roomService: roomService)
   }

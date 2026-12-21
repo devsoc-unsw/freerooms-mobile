@@ -251,7 +251,7 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
   ///
   /// - Parameters:
   ///   - count: The amount of placeholder rooms to generate
-  public static func placeholders(count: Int = 12) -> [Room] {
+  public static func placeholders(count: Int = 6) -> [Room] {
     (0..<count).map { index in
       Room(
         abbreviation: "LDG",

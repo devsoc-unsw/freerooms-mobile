@@ -37,7 +37,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
     
     buildingRoomsViewModelFactory = .routed { (router: Router) in
       BuildingRoomsViewModel(
-        building: Building.previewData.first!,
+        buildingId: Building.previewData.first!.id,
         router: router,
         roomService: services.roomService
       )
