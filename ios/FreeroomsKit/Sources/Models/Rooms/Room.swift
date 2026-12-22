@@ -175,16 +175,17 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
     GridReference.fromBuildingID(buildingID: buildingId)
   }
 
+  /// Gets
   public var statusText: String {
     switch (status, endTime) {
     case (.available, let endTime?):
-      "Available till \(Room.timeFormatter.string(from: endTime))"
+      "Available till \(Room.formatStyle.format(endTime))"
     case (.available, nil):
       "Available"
     case (.availableSoon, let endTime?):
-      "Available soon at \(Room.timeFormatter.string(from: endTime))"
+      "Available soon at \(Room.formatStyle.format(endTime))"
     case (.unavailable, let endTime?):
-      "Unavailable till \(Room.timeFormatter.string(from: endTime))"
+      "Unavailable till \(Room.formatStyle.format(endTime))"
     case (.unavailable, nil):
       "Unavailable"
     case (_, _):
@@ -232,6 +233,10 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
     formatter.dateFormat = "h:mm a"
     return formatter
   }()
+  
+  private static var formatStyle: Date.FormatStyle {
+    Date.FormatStyle(date: .omitted, time: .shortened)
+  }
 
   // MARK: - Booking-derived status
 

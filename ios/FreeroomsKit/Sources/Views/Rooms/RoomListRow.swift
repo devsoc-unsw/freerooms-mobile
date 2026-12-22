@@ -23,6 +23,14 @@ public struct RoomListRow: View {
       overallRating: room.overallRating,
       rowHeight: $rowHeight)
     {
+      Text(room.statusText)
+        .fontWeight(.semibold)
+        .foregroundStyle(room.statusTextColour)
+        .padding(.vertical, GenericItemDataRowLayout.statusBadgeVerticalPadding)
+        .padding(.horizontal, GenericItemDataRowLayout.statusBadgeHorizontalPadding)
+        .background(
+          RoundedRectangle(cornerRadius: GenericItemDataRowLayout.statusBadgeCornerRadius)
+            .fill(room.statusBackgroundColor))
       /*
       let isFilterActive = roomViewModel.selectedDate != DateDefaults.selectedDate
       let bookings = roomViewModel.bookingsByRoomId[room.id]

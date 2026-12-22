@@ -92,7 +92,7 @@ private struct RoomsListContent: View {
           RoomImage[$0]
         })
       {
-        Text(String(describing: $0.name))
+        RoomListRow(rowHeight: $rowHeight, room: $0)
       }
     }
   }

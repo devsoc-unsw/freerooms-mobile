@@ -5,12 +5,11 @@
 //  Created by Gabriella Lianti on 11/11/25.
 //
 
-public import RoomModels
+public import FreeroomsModels
 public import SwiftUI
 
 // MARK: - Room Status Styling
 
-@MainActor
 extension Room {
 
   // MARK: Public

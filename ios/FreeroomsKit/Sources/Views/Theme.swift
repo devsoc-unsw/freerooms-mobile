@@ -22,9 +22,8 @@ import OSLog
 
 // MARK: - Theme
 
-@MainActor
 @Observable
-public final class Theme {
+public final class Theme: Sendable {
 
   // MARK: Lifecycle
 
@@ -32,26 +31,26 @@ public final class Theme {
 
   // MARK: Public
 
-  public struct Accent {
+  public struct Accent: Sendable {
     public let primary = Color("AccentPrimary", bundle: .module)
     public let secondary = Color("AccentSecondary", bundle: .module)
     public let tertiary = Color("AccentTertiary", bundle: .module)
     public let quaternary = Color("AccentQuarternary", bundle: .module)
   }
 
-  public struct Label {
+  public struct Label: Sendable  {
     public let primary = Color("LabelPrimary", bundle: .module)
     public let secondary = Color("LabelSecondary", bundle: .module)
     public let tertiary = Color("LabelTertiary", bundle: .module)
     public let quaternary = Color("LabelQuarternary", bundle: .module)
   }
 
-  public struct Background {
+  public struct Background: Sendable  {
     public let primary = Color("BackgroundPrimary", bundle: .module)
     public let secondary = Color("BackgroundSecondary", bundle: .module)
   }
 
-  public struct ListColors {
+  public struct ListColors: Sendable  {
     public let red = Color("Red", bundle: .module)
     public let redBackground = Color("RedBackground", bundle: .module)
     public let green = Color("Green", bundle: .module)
@@ -73,7 +72,8 @@ public final class Theme {
   public let white = Color("White", bundle: .module)
   public let black = Color("Black", bundle: .module)
   public let list = ListColors()
-
+  
+  @MainActor
   public var preferredColorScheme: ColorScheme?
   
   private static let logger = Logger(
@@ -83,6 +83,7 @@ public final class Theme {
   /// Prepares the current application or extension with the Freerooms theme
   ///
   /// Call this function early in the application/extension lifecycle, such as the `init` method of the application.
+  @MainActor
   public static func prepare() {
     let fontName = String.ttCommonsPro
     do {
@@ -124,6 +125,7 @@ public final class Theme {
   }
 
   /// Toggles the color scheme from the current scheme.
+  @MainActor
   public func toggleColorScheme(from currentScheme: ColorScheme) {
     preferredColorScheme = currentScheme == .light ? .dark : .light
   }
