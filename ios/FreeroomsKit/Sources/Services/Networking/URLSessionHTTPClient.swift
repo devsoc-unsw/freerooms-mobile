@@ -9,7 +9,7 @@ public import Foundation
 
 // MARK: - URLSessionHTTPClient
 
-@available(*, deprecated, message: "Use URLSession directly instead")
+@available(*, deprecated, message: "Use HTTPSession directly instead")
 public struct URLSessionHTTPClient: HTTPClient, Sendable {
 
   // MARK: Lifecycle

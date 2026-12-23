@@ -31,27 +31,6 @@ public struct RoomListRow: View {
         .background(
           RoundedRectangle(cornerRadius: GenericItemDataRowLayout.statusBadgeCornerRadius)
             .fill(room.statusBackgroundColor))
-      /*
-      let isFilterActive = roomViewModel.selectedDate != DateDefaults.selectedDate
-      let bookings = roomViewModel.bookingsByRoomId[room.id]
-      Text(room.statusTextWhenFiltering(
-        referenceInstant: roomViewModel.selectedDate,
-        isCustomFilterActive: isFilterActive,
-        bookings: bookings))
-        .fontWeight(.semibold)
-        .foregroundStyle(room.contextualStatusTextColour(
-          referenceInstant: roomViewModel.selectedDate,
-          isCustomFilterActive: isFilterActive,
-          bookings: bookings))
-        .padding(.vertical, GenericItemDataRowLayout.statusBadgeVerticalPadding)
-        .padding(.horizontal, GenericItemDataRowLayout.statusBadgeHorizontalPadding)
-        .background(
-          RoundedRectangle(cornerRadius: GenericItemDataRowLayout.statusBadgeCornerRadius)
-            .fill(room.contextualStatusBackgroundColor(
-              referenceInstant: roomViewModel.selectedDate,
-              isCustomFilterActive: isFilterActive,
-              bookings: bookings)))\
-       */
     }
   }
   

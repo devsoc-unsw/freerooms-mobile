@@ -1,11 +1,9 @@
 //
-//  Utility.swift
+//  SharedBox.swift
 //  FreeroomsKit
 //
 //  Created by Matthew Yuen on 18/12/2026.
 //
-
-// MARK: - SharedBox
 
 /// A generic object wrapper around a value `T`
 ///

@@ -115,7 +115,7 @@ public final class ServiceGroup: Sendable {
   ///   - endpoints: The simulated endpoints. These won't actually be used.
   ///   - delay: The delay to add to simulated network request. Pass `nil` for no delay.
   public static func preview(
-    emulating endpoints: FreeroomsEndpoints,
+    emulating endpoints: FreeroomsEndpoints = .production,
     delay: Duration? = .seconds(1)
   ) -> ServiceGroup {
 #if FREEROOMS_INCLUDE_PREVIEW_DATA
@@ -127,7 +127,7 @@ public final class ServiceGroup: Sendable {
       buildingService: buildingService,
       roomService: roomService)
 #else
-    preconditionFailure("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
+    fatalError("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
 #endif
   }
   

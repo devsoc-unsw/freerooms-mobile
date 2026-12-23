@@ -5,6 +5,7 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
+import FreeroomsCompatability
 import FreeroomsModels
 import FreeroomsServices
 import FreeroomsViewModels
@@ -55,31 +56,10 @@ struct ContentView: View {
       sheetContent: sheetContent(for:),
       fullScreenContent: fullScreenContent(for:))
     {
-      TabView(selection: $router.selectedRoot) {
-        BuildingsTabView(contentBuilder: contentBuilder)
-          .tabItem {
-            Label("Buildings", systemImage: "building")
-          }
-          .tag(FreeroomsTab.buildings)
-        Text("Map")
-          .tabItem {
-            Label("Map", systemImage: "map")
-          }
-          .tag(FreeroomsTab.map)
-        Text("Rooms")
-          .tabItem {
-            Label(
-              "Rooms",
-              systemImage: router.selectedRoot == .rooms
-                ? "door.left.hand.open"
-                : "door.left.hand.closed")
-          }
-          .tag(FreeroomsTab.rooms)
-        Text("Bookings")
-          .tabItem {
-            Label("Bookings", systemImage: "book.pages")
-          }
-          .tag(FreeroomsTab.bookings)
+      if #available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macCatalyst 18.0, *) {
+        tabContent
+      } else {
+        legacyTabContent
       }
     }
     .environment(bookingViewModelFactory)
@@ -87,6 +67,74 @@ struct ContentView: View {
   }
 
   // MARK: Private
+  
+  // MARK: Tab Content
+  
+  private var buildingsTab: some TabDescribing<Scene.Root?> {
+    TabDescriptor(
+      title: "Buildings",
+      persistentIdentifier: "app.devsoc.Freerooms.buildings",
+      systemImage: "building",
+      value: .buildings)
+    {
+      BuildingsTabView(contentBuilder: contentBuilder)
+    }
+  }
+  
+  private var mapTab: some TabDescribing<Scene.Root?> {
+    TabDescriptor(
+      title: "Map",
+      persistentIdentifier: "app.devsoc.Freerooms.map",
+      systemImage: "map",
+      value: .map)
+    {
+      Text("Map")
+    }
+  }
+  
+  private var roomsTab: some TabDescribing<Scene.Root?> {
+    TabDescriptor(
+      title: "Rooms",
+      persistentIdentifier: "app.devsoc.Freerooms.rooms",
+      systemImage: router.selectedRoot == .rooms
+        ? "door.left.hand.open"
+        : "door.left.hand.closed",
+      value: .rooms)
+    {
+      Text("Rooms")
+    }
+  }
+  
+  private var bookingsTab: some TabDescribing<Scene.Root?> {
+    TabDescriptor(
+      title: "Bookings",
+      persistentIdentifier: "app.devsoc.Freerooms.bookings",
+      systemImage: "book.pages",
+      value: .bookings)
+    {
+      Text("Bookings")
+    }
+  }
+  
+  @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macCatalyst 18.0, *)
+  private var tabContent: some View {
+    TabView(selection: $router.selectedRoot) {
+      buildingsTab.asTab()
+      mapTab.asTab()
+      roomsTab.asTab()
+      bookingsTab.asTab()
+    }
+    .tabViewStyle(.sidebarAdaptable)
+  }
+  
+  private var legacyTabContent: some View {
+    TabView(selection: $router.selectedRoot) {
+      buildingsTab.asTabItem()
+      mapTab.asTabItem()
+      roomsTab.asTabItem()
+      bookingsTab.asTabItem()
+    }
+  }
 
   // MARK: Content Handlers
 
@@ -130,116 +178,7 @@ struct ContentView: View {
 
 }
 
-// #Preview {
-//  ContentView()
-// }
-
-// // MARK: - ContentView
-//
-// /// No logic, only UI
-// struct ContentView: View {
-//
-//  // MARK: Internal
-//
-//  @Environment(\.buildingViewModel) var buildingViewModel
-//  @Environment(\.mapViewModel) var mapViewModel
-//  @Environment(\.roomViewModel) var roomViewModel
-//  @Environment(TabController.self) var tabController
-//  @State var selectedRoomsView = ViewOrientation.List
-//  @State var selectedBuildingsView = ViewOrientation.List
-//
-//  var body: some View {
-//    @Bindable var tabController = tabController
-//    TabView(selection: $tabController.currentTab) {
-//      BuildingsTabView(path: $buildingPath, selectedView: $selectedBuildingsView) { building in
-//        RoomsListView(building: building, path: $buildingPath, imageProvider: {
-//          BuildingImage[$0]
-//        })
-//        .task { await roomViewModel.onAppear() }
-//        .environment(roomViewModel)
-//      } _: { room in
-//        roomDetailsView(for: room)
-//      }
-//      .tag(FreeroomsTab.buildings)
-//      MapTabView(
-//        path: $mapPath,
-//        mapViewModel: mapViewModel,
-//        roomImageProvider: { roomID in
-//          RoomImage[roomID]
-//        },
-//        roomDestinationBuilder: { room in
-//          roomDetailsView(for: room)
-//        })
-//        .tag(FreeroomsTab.map)
-//      RoomsTabView(
-//        path: $roomPath,
-//        selectedTab: $tabController.currentTab,
-//        selectedView: $selectedRoomsView)
-//      { room in
-//        roomDetailsView(for: room)
-//      }
-//      .tag(FreeroomsTab.rooms)
-//      BookingsTabView()
-//        .tag(FreeroomsTab.bookings)
-//    }
-//    .environment(roomViewModel)
-//    .environment(buildingViewModel)
-//    .tint(theme.accent.primary)
-//    .preferredColorScheme(theme.preferredColorScheme)
-//  }
-//
-//  func roomDetailsView(for room: Room) -> some View {
-//    RoomDetailsView(room: room)
-//      .environment(roomViewModel)
-//      .task(roomViewModel.onAppear)
-//      .task {
-//        roomViewModel.clearRoomBookings()
-//        await roomViewModel.getRoomBookings(roomId: room.id)
-//      }
-//  }
-//
-//  // MARK: Private
-//
-//  @State private var buildingPath = NavigationPath()
-//  @State private var mapPath = NavigationPath()
-//  @State private var roomPath = NavigationPath()
-//
-//  @Environment(Theme.self) private var theme
-// }
-//
-// extension LiveBuildingViewModel {
-//  static let preview = PreviewBuildingViewModel()
-// }
-//
-// extension LiveBookingViewModel {
-//  static let preview = PreviewBookingViewModel()
-// }
-//
-// extension LiveRoomViewModel {
-//  static let preview = PreviewRoomViewModel()
-// }
-//
-// extension LiveMapViewModel {
-//  static let preview = PreviewMapViewModel()
-// }
-//
-// extension EnvironmentValues {
-//  @Entry var buildingViewModel: LiveBuildingViewModel = MainActor.assumeIsolated { .preview }
-//  @Entry var mapViewModel: LiveMapViewModel = MainActor.assumeIsolated { .preview }
-//  @Entry var roomViewModel: LiveRoomViewModel = MainActor.assumeIsolated { .preview }
-// }
-//
-// #Preview {
-//  ContentView()
-//    .defaultTheme()
-//    .environment(TabController())
-//    .environment(PreviewBookingViewModel() as LiveBookingViewModel)
-//    .environment(\.buildingViewModel, PreviewBuildingViewModel())
-//    .environment(
-//      \.mapViewModel,
-//      MainActor.assumeIsolated {
-//        PreviewMapViewModel()
-//      })
-//    .environment(\.roomViewModel, PreviewRoomViewModel())
-// }
-//
+ #Preview {
+   ContentView(services: .preview())
+     .defaultTheme()
+ }
