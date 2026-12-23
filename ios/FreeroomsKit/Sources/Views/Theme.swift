@@ -188,10 +188,11 @@ private func setFontOnTabBar(_ font: String) {
 
 #endif
 
-// MARK: - DefaultTheme
+// MARK: - DefaultThemeViewModifier
 
-struct DefaultTheme: ViewModifier {
+private struct DefaultThemeViewModifier: ViewModifier {
   func body(content: Content) -> some View {
+    // TODO: Find out why we can't just use AccentColor instead
     content
       .tint(Theme.default.accent.primary)
       .environment(Theme.default)
@@ -203,7 +204,7 @@ struct DefaultTheme: ViewModifier {
 extension View {
   /// Adds default theming for previews.
   public func defaultTheme() -> some View {
-    modifier(DefaultTheme())
+    modifier(DefaultThemeViewModifier())
   }
 }
 

@@ -31,7 +31,7 @@ struct EntryPoint: AsyncParsableCommand {
   mutating func run() async throws {
     let serviceGroup = ServiceGroup.production()
     let encoder = JSONEncoder()
-    encoder.outputFormatting = .prettyPrinted
+    encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
     let data: Data
 
     switch modelType {
@@ -50,7 +50,6 @@ struct EntryPoint: AsyncParsableCommand {
     }
   }
 }
-
 #else
 @main
 struct Entrypoint {
