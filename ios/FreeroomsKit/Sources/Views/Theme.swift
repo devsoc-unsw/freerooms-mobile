@@ -193,6 +193,7 @@ private func setFontOnTabBar(_ font: String) {
 struct DefaultTheme: ViewModifier {
   func body(content: Content) -> some View {
     content
+      .tint(Theme.default.accent.primary)
       .environment(Theme.default)
       .preferredColorScheme(Theme.default.preferredColorScheme)
       .environment(\.font, Font.custom(.ttCommonsPro, size: 14))
