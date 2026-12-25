@@ -5,11 +5,9 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
-import Apollo
-import AppIntents
-import Foundation
 import FreeroomsServices
 import FreeroomsViews
+import Foundation
 import OSLog
 import SwiftData
 import SwiftUI
@@ -54,13 +52,13 @@ struct FreeroomsApp: App {
 
   // MARK: Internal
 
-  static let signposter = OSSignposter(logger: Self.logger)
-  static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
+  private static let signposter = OSSignposter(logger: Self.logger)
+  private static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
 
-  let services: ServiceGroup
+  private let services: ServiceGroup
 
-  var signposter: OSSignposter { Self.signposter }
-  var logger: Logger { Self.logger }
+  private var signposter: OSSignposter { Self.signposter }
+  private var logger: Logger { Self.logger }
 
   var body: some Scene {
     WindowGroup {

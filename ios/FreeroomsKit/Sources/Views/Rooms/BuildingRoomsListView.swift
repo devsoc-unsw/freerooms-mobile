@@ -7,7 +7,7 @@
 
 public import SwiftUI
 import FreeroomsCompatability
-public import FreeroomsModels
+import FreeroomsModels
 public import FreeroomsViewModels
 public import VISOR
 
@@ -101,7 +101,7 @@ private struct RoomsListContent: View {
 
 #Preview("Building Rooms") {
   NavigationStack {
-    BuildingRoomsListView(buildingName: "AGSM")
+    BuildingRoomsListView(buildingName: "BUILDING_NAME")
       .previewEnvironment()
   }
 }

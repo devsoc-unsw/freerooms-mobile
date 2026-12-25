@@ -52,6 +52,8 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
     self.services = services
     self.router = router
     self.contentBuilder = contentBuilder
+    
+    Theme.prepare()
   }
   
   func body(content: Content) -> some View {
@@ -65,7 +67,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
         .environment(buildingsViewModelFactory)
         .environment(buildingRoomsViewModelFactory)
         .environment(bookingViewModelFactory)
-        .environment(Theme.default)
+        .defaultTheme()
     }
   }
 }
