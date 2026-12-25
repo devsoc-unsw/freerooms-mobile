@@ -105,15 +105,18 @@
             "fi",
             "",
           ],
+        }, {
+          "kind": "copy",
+          "name": "Embed Frameworks",
+          "bundle-base-path": "frameworks-directory",
         },
       ],
       "package-product-members": [
         {
           "product-name": "FreeroomsKit",
-          "build-phase": { "build-phase": "frameworks" },
+          "build-phase": { "build-phase": "copy/Embed Frameworks", "code-sign-on-copy": true },
         }, {
-          "package": "VISOR",
-          "product-name": "VISOR",
+          "product-name": "FreeroomsKit",
           "build-phase": { "build-phase": "frameworks" },
         },
       ],

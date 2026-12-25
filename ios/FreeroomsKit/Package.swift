@@ -6,6 +6,7 @@ import PackageDescription
 // MARK: - Target Groups
 
 let coreTargets: [String] = [
+  "FreeroomsCompatability",
   "FreeroomsModels",
   "FreeroomsServices",
 ]
@@ -15,7 +16,11 @@ let uiTargets: [String] = [
   "FreeroomsViews",
 ]
 
-let allTargets: [String] = coreTargets + uiTargets
+let integrationTargets: [String] = [
+  "FreeroomsIntegration",
+]
+
+let allTargets: [String] = coreTargets + uiTargets + integrationTargets
 
 // MARK: - Package
 
@@ -40,7 +45,13 @@ let package = Package(
       targets: uiTargets
     ),
     .library(
+      name: "FreeroomsIntegration",
+      type: .dynamic,
+      targets: integrationTargets
+    ),
+    .library(
       name: "FreeroomsKit",
+      type: .dynamic,
       targets: allTargets
     ),
   ],
@@ -85,8 +96,6 @@ let package = Package(
     .target(
       name: "FreeroomsViewModels",
       dependencies: coreTargets.map { .target(name: $0) } + [
-        // Internal
-        .target(name: "FreeroomsCompatability"),
         // External
         .product(name: "VISOR", package: "VISOR"),
         .product(name: "VISORObservation", package: "VISOR"),
@@ -97,7 +106,6 @@ let package = Package(
       name: "FreeroomsViews",
       dependencies: coreTargets.map { .target(name: $0) } + [
         // Internal
-        .target(name: "FreeroomsCompatability"),
         .target(name: "FreeroomsViewModels"),
         // External
         .product(name: "VISOR", package: "VISOR"),
@@ -108,13 +116,19 @@ let package = Package(
         .copy("Resources/TT Commons Pro Trial Variable.ttf"),
       ]
     ),
+    .target(
+      name: "FreeroomsIntegration",
+      dependencies: coreTargets.map { .target(name: $0) } + [
+        // Internal
+        .target(name: "FreeroomsViewModels"),
+      ],
+      path: "Sources/Integration"
+    ),
     
     // MARK: Utility
     .executableTarget(
       name: "ServicesCLI",
       dependencies: coreTargets.map { .target(name: $0) } + [
-        // Internal
-        .target(name: "FreeroomsCompatability"),
         // External
         .product(name: "ArgumentParser", package: "swift-argument-parser"),
       ]
