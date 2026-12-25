@@ -7,25 +7,39 @@
 
 public import SwiftUI
 public import VISOR
+public import FreeroomsModels
 public import FreeroomsViewModels
 
 @LazyViewModel(RoomViewModel.self)
 public struct RoomDetailsView: View {
-  private let roomName: String
+  private let room: Room
   
-  public init(roomName: String) {
-    self.roomName = roomName
+  public init(room: Room) {
+    self.room = room
   }
   
   public var body: some View {
-    content
-      .navigationTitle(roomName)
+    VStack {
+      RoomImage[room.id, .large]
+        .scaledToFit()
+        .clipped()
+        .ignoresSafeArea()
+      content
+      Spacer()
+    }
+  }
+  
+  @ViewBuilder
+  public var pendingContent: some View {
+    
   }
   
   func readyContent(state: RoomViewModel.State) -> some View {
     RoomDetailsContent(state: state)
   }
 }
+
+// MARK: - Room Details Content
 
 private struct RoomDetailsContent: View {
   private let state: RoomViewModel.State
@@ -35,13 +49,14 @@ private struct RoomDetailsContent: View {
   }
   
   var body: some View {
-    Text("Room content")
+    Text("Content")
   }
 }
 
 #Preview {
+  @Previewable let room = Room.previewData[0]
   NavigationStack {
-    RoomDetailsView(roomName: "ROOM_NAME")
+    RoomDetailsView(room: room)
       .previewEnvironment()
   }
 }

@@ -161,21 +161,27 @@ struct ContentView: View {
             router: router,
             roomService: services.roomService)
         })
-    case .room(id: let id, name: let name):
-      Text("\(name) \(id)")
+    case .room(let room):
+      RoomDetailsView(room: room)
+        .environment(RoomViewModel.Factory.routed { (router: Scene.Router) in
+          RoomViewModel(
+            roomId: room.id,
+            router: router,
+            roomService: services.roomService)
+        })
     case .booking:
-      Text("Unimplemented push content")
+      Text(String(reflecting: push))
     }
   }
 
   @ViewBuilder
-  private func sheetContent(for _: Scene.Sheet) -> some View {
-    Text("Unimplemented sheet content")
+  private func sheetContent(for sheet: Scene.Sheet) -> some View {
+    Text(String(reflecting: sheet))
   }
 
   @ViewBuilder
-  private func fullScreenContent(for _: Scene.FullScreen) -> some View {
-    Text("Unimplemented fullscreen content")
+  private func fullScreenContent(for fullScreen: Scene.FullScreen) -> some View {
+    Text(String(reflecting: fullScreen))
   }
 
 }

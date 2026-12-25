@@ -1,5 +1,5 @@
 //
-//  DevSoc.swift
+//  FreeroomsBackend.swift
 //  Networking
 //
 //  Created by Matthew Yuen on 2/6/2026.
@@ -11,12 +11,12 @@ import DevSocAPI
 public import Foundation
 import OSLog
 
-// MARK: - DevSoc
+// MARK: - FreeroomsBackend
 
-/// A `namespace` for DevSoc
+/// A `namespace` for FreeroomsBackend
 ///
-/// This `namespace` has members relating to the DevSoc **GraphQL** API.
-nonisolated public /* namespace */ enum DevSoc {
+/// This `namespace` has members relating to the FreeroomsBackend **GraphQL** API.
+public /* namespace */ enum FreeroomsBackend {
 
   /// The **production** GraphQL endpoint
   ///
@@ -65,7 +65,7 @@ nonisolated public /* namespace */ enum DevSoc {
 
 }
 
-extension DevSoc {
+extension FreeroomsBackend {
 
   // MARK: Public
 
@@ -118,6 +118,6 @@ extension DevSoc {
 
   // MARK: Internal
 
-  static let logger = Logger(subsystem: "app.devsoc.Freerooms.Networking", category: "DevSoc")
+  static let logger = Logger(subsystem: "app.devsoc.Freerooms.Networking", category: "FreeroomsBackend")
 
 }

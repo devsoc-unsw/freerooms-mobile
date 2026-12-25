@@ -34,7 +34,7 @@ public final class BuildingRoomsViewModel {
         await interactor.fetchRooms(inBuildingWithId: id)
       }
     case .didSelectRoom(let room):
-      router.push(.room(id: room.id, name: room.name))
+      router.push(.room(room))
     }
     return .completed
   }

@@ -71,8 +71,8 @@ public final class LiveRoomBookingLoader: RoomBookingLoader, Sendable {
     self.statusURL    = statusURL
     self.formatStyle  = formatStyle
     
-    // The max amount of bookings the cache should hold
-    cache.countLimit = 1_000
+    // The max amount of room bookings the cache should hold
+    cache.countLimit = 100
   }
   
   public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/bookings/") {

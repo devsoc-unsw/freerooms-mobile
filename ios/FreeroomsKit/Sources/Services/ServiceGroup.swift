@@ -59,7 +59,7 @@ public final class ServiceGroup: Sendable {
     let apolloStore = ApolloStore(cache: InMemoryNormalizedCache())
     
     // Create the Apollo Client using the store
-    let apolloClient = DevSoc.createLiveApolloClient(
+    let apolloClient = FreeroomsBackend.createLiveApolloClient(
       for: endpoints.hasuragres,
       using: apolloStore,
       urlSession: httpSession)
