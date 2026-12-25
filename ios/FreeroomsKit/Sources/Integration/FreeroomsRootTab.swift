@@ -46,7 +46,7 @@ public enum FreeroomsRootTab: String {
 
 extension FreeroomsRootTab: AppEnum {
   
-  static public let typeDisplayRepresentation: TypeDisplayRepresentation = "Freerooms Tab"
+  static public let typeDisplayRepresentation = TypeDisplayRepresentation("Freerooms Tab")
   
   static public let caseDisplayRepresentations: [FreeroomsRootTab: DisplayRepresentation] = [
     .buildings: DisplayRepresentation(title: "Buildings"),

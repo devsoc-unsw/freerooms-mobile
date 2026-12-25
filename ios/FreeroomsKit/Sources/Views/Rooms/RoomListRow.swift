@@ -39,6 +39,8 @@ public struct RoomListRow: View {
 #Preview {
   @Previewable @State var rowHeight: CGFloat? = nil
   @Previewable let room = Room.previewData[0]
-  RoomListRow(rowHeight: $rowHeight, room: room)
-    .previewEnvironment()
+  List {
+    RoomListRow(rowHeight: $rowHeight, room: room)
+      .previewEnvironment()
+  }
 }

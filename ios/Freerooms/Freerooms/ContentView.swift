@@ -161,7 +161,9 @@ struct ContentView: View {
             router: router,
             roomService: services.roomService)
         })
-    case .booking, .room:
+    case .room(id: let id, name: let name):
+      Text("\(name) \(id)")
+    case .booking:
       Text("Unimplemented push content")
     }
   }

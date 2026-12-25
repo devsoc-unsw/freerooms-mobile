@@ -23,6 +23,8 @@ public final class BuildingRoomsViewModel {
   public enum Action {
     /// The view has appeared for the first time
     case onFirstAppear
+    /// A room was selected by the user
+    case didSelectRoom(Room)
   }
   
   public func handle(_ action: Action) -> ActionCompletion {
@@ -30,8 +32,11 @@ public final class BuildingRoomsViewModel {
     case .onFirstAppear:
       loadingEffect.run { [interactor, id = buildingId] in
         await interactor.fetchRooms(inBuildingWithId: id)
-      }.completion
+      }
+    case .didSelectRoom(let room):
+      router.push(.room(id: room.id, name: room.name))
     }
+    return .completed
   }
   
   public let state = State()

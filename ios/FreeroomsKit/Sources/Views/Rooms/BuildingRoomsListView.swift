@@ -88,6 +88,9 @@ private struct RoomsListContent: View {
         index: i,
         itemCount: rooms.count,
         isLoading: state.rooms.isLoading,
+        onSelect: {
+          send(.didSelectRoom($0))
+        },
         imageProvider: {
           RoomImage[$0]
         })
