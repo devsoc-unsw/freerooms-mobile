@@ -58,13 +58,14 @@ extension UserDefaults {
   enum FreeroomsKey {
     static let usePreviewData = "usePreviewData"
   }
-  
+
   /// Whether to use local preview data or the production endpoints
-  @objc dynamic var usePreviewData: Bool {
+  @objc
+  dynamic var usePreviewData: Bool {
     get { bool(forKey: FreeroomsKey.usePreviewData) }
     set { setValue(newValue, forKey: FreeroomsKey.usePreviewData) }
   }
-  
+
   /// Register freerooms defaults default values
   ///
   /// Call this function early in the application lifecycle, like in ``FreeroomsApp/init``.
@@ -76,5 +77,5 @@ extension UserDefaults {
       FreeroomsKey.usePreviewData: false,
     ])
   }
-  
+
 }

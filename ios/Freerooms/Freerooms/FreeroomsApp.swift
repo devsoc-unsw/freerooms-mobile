@@ -5,9 +5,9 @@
 //  Created by Anh Nguyen on 1/4/2025.
 //
 
+import Foundation
 import FreeroomsServices
 import FreeroomsViews
-import Foundation
 import OSLog
 import SwiftData
 import SwiftUI
@@ -24,13 +24,13 @@ struct FreeroomsApp: App {
     Theme.prepare()
     // Defaults setup
     UserDefaults.standard.registerFreeroomsDefaults()
-    
+
     // Check if we should use preview services
     let shouldUsePreview = UserDefaults.standard.usePreviewData
-    
-    // Create services
+
+    /// Create services
     func createProductionServices() -> ServiceGroup {
-      return ServiceGroup.production()
+      ServiceGroup.production()
     }
 
     let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
@@ -52,6 +52,15 @@ struct FreeroomsApp: App {
 
   // MARK: Internal
 
+  var body: some Scene {
+    WindowGroup {
+      ContentView(services: services)
+        .defaultTheme()
+    }
+  }
+
+  // MARK: Private
+
   private static let signposter = OSSignposter(logger: Self.logger)
   private static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
 
@@ -59,12 +68,5 @@ struct FreeroomsApp: App {
 
   private var signposter: OSSignposter { Self.signposter }
   private var logger: Logger { Self.logger }
-
-  var body: some Scene {
-    WindowGroup {
-      ContentView(services: services)
-        .defaultTheme()
-    }
-  }
 
 }

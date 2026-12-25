@@ -36,12 +36,12 @@ struct ContentView: View {
     bookingViewModelFactory = .routed { (router: Scene.Router) in
       BookingViewModel(router: router)
     }
-    
+
     self.services = services
   }
 
   // MARK: Internal
-  
+
   let services: ServiceGroup
 
   // MARK: ViewModel Factories
@@ -67,9 +67,16 @@ struct ContentView: View {
   }
 
   // MARK: Private
-  
+
+  // MARK: Content Handlers
+
+  private typealias Scene = FreeroomsNavigationScene
+
+  @State private var router = FreeroomsNavigationScene.Router(
+    logger: Logger(subsystem: "app.devsoc.Freerooms", category: "Router"))
+
   // MARK: Tab Content
-  
+
   private var buildingsTab: some TabDescribing<Scene.Root?> {
     TabDescriptor(
       title: "Buildings",
@@ -80,7 +87,7 @@ struct ContentView: View {
       BuildingsTabView(contentBuilder: contentBuilder)
     }
   }
-  
+
   private var mapTab: some TabDescribing<Scene.Root?> {
     TabDescriptor(
       title: "Map",
@@ -91,7 +98,7 @@ struct ContentView: View {
       Text("Map")
     }
   }
-  
+
   private var roomsTab: some TabDescribing<Scene.Root?> {
     TabDescriptor(
       title: "Rooms",
@@ -104,7 +111,7 @@ struct ContentView: View {
       Text("Rooms")
     }
   }
-  
+
   private var bookingsTab: some TabDescribing<Scene.Root?> {
     TabDescriptor(
       title: "Bookings",
@@ -115,7 +122,7 @@ struct ContentView: View {
       Text("Bookings")
     }
   }
-  
+
   @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macCatalyst 18.0, *)
   private var tabContent: some View {
     TabView(selection: $router.selectedRoot) {
@@ -126,7 +133,7 @@ struct ContentView: View {
     }
     .tabViewStyle(.sidebarAdaptable)
   }
-  
+
   private var legacyTabContent: some View {
     TabView(selection: $router.selectedRoot) {
       buildingsTab.asTabItem()
@@ -135,13 +142,6 @@ struct ContentView: View {
       bookingsTab.asTabItem()
     }
   }
-
-  // MARK: Content Handlers
-
-  private typealias Scene = FreeroomsNavigationScene
-
-  @State private var router = FreeroomsNavigationScene.Router(
-    logger: Logger(subsystem: "app.devsoc.Freerooms", category: "Router"))
 
   private var contentBuilder: some FreeroomsContentBuilding {
     FreeroomsContentBuilder(
@@ -161,6 +161,7 @@ struct ContentView: View {
             router: router,
             roomService: services.roomService)
         })
+
     case .room(let room):
       RoomDetailsView(room: room)
         .environment(RoomViewModel.Factory.routed { (router: Scene.Router) in
@@ -169,6 +170,7 @@ struct ContentView: View {
             router: router,
             roomService: services.roomService)
         })
+
     case .booking:
       Text(String(reflecting: push))
     }
@@ -186,7 +188,7 @@ struct ContentView: View {
 
 }
 
- #Preview {
-   ContentView(services: .preview())
-     .defaultTheme()
- }
+#Preview {
+  ContentView(services: .preview())
+    .defaultTheme()
+}
