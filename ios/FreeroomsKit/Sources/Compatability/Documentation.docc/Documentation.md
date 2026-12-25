@@ -43,8 +43,8 @@ so they are replicated here.
 
 - ``RandomAccessEnumeratedCollection``
 - ``Swift/RandomAccessCollection/polyfillEnumerated()``
-- ``TabDescribing``
-- ``TabDescriptor``
+<!--- ``TabDescribing``-->
+<!--- ``TabDescriptor``-->
   
 ### ViewModifiers
 

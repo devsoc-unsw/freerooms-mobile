@@ -5,6 +5,11 @@
 //  Created by Matthew Yuen on 23/12/2026.
 //
 
+#warning("""
+  FIXME: This should live in FreeroomsCompatability instead, move it back once linker issues are resolved
+  The use of the .tabItem(_:) view modifier with .tag(_:) causes a linker failure, if defined in an external module.
+  """)
+
 public import SwiftUI
 
 /// A type that provides a `.tabItem(_:)` and `TabContent` representation for a tab
@@ -67,11 +72,9 @@ public struct TabDescriptor<Value: Hashable, Content: View>: TabDescribing {
   }
   
   @available(iOS 13.0, macOS 10.15, tvOS 13.0, watchOS 6.0, visionOS 1.0, macCatalyst 13.0, *)
-  public func asTabItem() -> some View {
+  public func asTabItem() -> some SwiftUI::View {
     content
-      .tabItem {
-        Label(title, systemImage: systemImage)
-      }
+      .tabItem { Label(title, systemImage: systemImage) }
       .tag(value)
   }
   
