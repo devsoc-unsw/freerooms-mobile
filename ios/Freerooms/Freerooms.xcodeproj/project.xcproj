@@ -12,12 +12,6 @@
   },
   "packages": [
     {
-      "kind": "remote",
-      "repository": "https://github.com/avdn-dev/VISOR.git",
-      "version": {
-        "up-to-next-major-version": "13.5.0",
-      },
-    }, {
       "kind": "local",
       "path": "../FreeroomsKit",
     },

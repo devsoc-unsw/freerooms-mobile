@@ -55,6 +55,9 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   ///   - buildingId: The rooms to fetch that match the provided building`id`.
   func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room]
   
+  
+  func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking]
+  
   #warning("TODO: Add individual room fetching")
 }
 
@@ -114,7 +117,18 @@ public final actor RoomService: RoomServiceProtocol {
       logger.trace("Fetched \(rooms.count) rooms with building id \(buildingId)")
       return rooms
     } catch {
-      logger.error("Failed to fetch rooms with buildig id \(buildingId): \(error)")
+      logger.error("Failed to fetch rooms with building id \(buildingId): \(error)")
+      throw error
+    }
+  }
+  
+  public func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking] {
+    do {
+      let bookings = try await roomBookingLoader.fetch(bookingsOf: roomId, allowingCache: true)
+      logger.trace("Fetched \(bookings.count) bookings with room id \(roomId)")
+      return bookings
+    } catch {
+      logger.error("Failed to fetch room bookings with room id \(roomId): \(error)")
       throw error
     }
   }
@@ -161,5 +175,10 @@ public final actor FixedRoomService: RoomServiceProtocol {
   public func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room] {
     if let delay { try await Task.sleep(for: delay) }
     return rooms.filter { $0.buildingId == buildingId }
+  }
+  
+  public func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking] {
+    #warning("TODO: Add preview room bookings")
+    return []
   }
 }

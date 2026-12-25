@@ -75,7 +75,7 @@ public final actor LiveGraphQLRoomLoader: RoomLoader {
       }
       // Convert the rooms
       var rooms = data.rooms.compactMap(Room.init(from:))
-      await _combineRoomStatuses(into: &rooms)
+      await _combineRoomStatuses(into: &rooms, buildingId: buildingId)
       return .success(rooms)
     } catch {
       return .failure(.connectivity)
@@ -84,9 +84,10 @@ public final actor LiveGraphQLRoomLoader: RoomLoader {
 
   // MARK: Private
 
-  private func _combineRoomStatuses(into rooms: inout [Room]) async {
+  private func _combineRoomStatuses(into rooms: inout [Room], buildingId: Building.ID? = nil) async {
     guard let roomStatusLoader else { return }
 
+    #warning("TODO: Don't fetch room statuses for unrelated buildings")
     guard case .success(let roomStatuses) = await roomStatusLoader.fetchRoomStatus() else {
       return
     }

@@ -10,6 +10,8 @@ public import RoomModels
 import RoomViewModels
 public import SwiftUI
 
+/*
+
 // MARK: - RoomDetailsView
 
 public struct RoomDetailsView: View {
@@ -300,3 +302,5 @@ private struct NavigationPopObserver: UIViewControllerRepresentable {
   }
 
 }
+
+*/
