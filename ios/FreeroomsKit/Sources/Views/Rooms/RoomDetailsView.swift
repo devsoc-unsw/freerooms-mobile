@@ -5,10 +5,46 @@
 //  Created by Yanlin Li  on 18/9/2025.
 //
 
-import CommonUI
-public import RoomModels
-import RoomViewModels
 public import SwiftUI
+public import VISOR
+public import FreeroomsViewModels
+
+@LazyViewModel(RoomViewModel.self)
+public struct RoomDetailsView: View {
+  private let roomName: String
+  
+  public init(roomName: String) {
+    self.roomName = roomName
+  }
+  
+  public var body: some View {
+    content
+      .navigationTitle(roomName)
+  }
+  
+  func readyContent(state: RoomViewModel.State) -> some View {
+    RoomDetailsContent(state: state)
+  }
+}
+
+private struct RoomDetailsContent: View {
+  private let state: RoomViewModel.State
+  
+  init(state: RoomViewModel.State) {
+    self.state = state
+  }
+  
+  var body: some View {
+    Text("Room content")
+  }
+}
+
+#Preview {
+  NavigationStack {
+    RoomDetailsView(roomName: "ROOM_NAME")
+      .previewEnvironment()
+  }
+}
 
 /*
 

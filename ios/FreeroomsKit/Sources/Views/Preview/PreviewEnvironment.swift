@@ -22,6 +22,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
   private let buildingsViewModelFactory: BuildingsViewModel.Factory
   private let buildingRoomsViewModelFactory: BuildingRoomsViewModel.Factory
   private let bookingViewModelFactory: BookingViewModel.Factory
+  private let roomViewModelFactory: RoomViewModel.Factory
   
   typealias Router = FreeroomsNavigationScene.Router
   
@@ -37,7 +38,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
     
     buildingRoomsViewModelFactory = .routed { (router: Router) in
       BuildingRoomsViewModel(
-        buildingId: Building.previewData.first!.id,
+        buildingId: Building.previewData[0].id,
         router: router,
         roomService: services.roomService
       )
@@ -46,6 +47,14 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
     bookingViewModelFactory = .routed { (router: Router) in
       BookingViewModel(
         router: router
+      )
+    }
+    
+    roomViewModelFactory = .routed { (router: Router) in
+      RoomViewModel(
+        roomId: Room.previewData[0].id,
+        router: router,
+        roomService: services.roomService
       )
     }
     
@@ -67,6 +76,7 @@ private struct PreviewEnvironmentViewModifier<ContentBuilder: FreeroomsContentBu
         .environment(buildingsViewModelFactory)
         .environment(buildingRoomsViewModelFactory)
         .environment(bookingViewModelFactory)
+        .environment(roomViewModelFactory)
         .defaultTheme()
     }
   }
