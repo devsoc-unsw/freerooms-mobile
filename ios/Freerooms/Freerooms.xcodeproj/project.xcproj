@@ -17,6 +17,7 @@
     },
   ],
   "files": [
+    { "kind": "folder", "path": "packaging" },
     {
       "kind": "folder",
       "path": "Freerooms",
@@ -74,7 +75,7 @@
         "resources",
         {
           "kind": "script",
-          "name": "Run Script",
+          "name": "Format and Lint",
           "log-environment-variables": true,
           "run-on-every-build": true,
           "scope": "install",
@@ -108,6 +109,16 @@
           "kind": "copy",
           "name": "Embed Foundation Extensions",
           "bundle-base-path": "plugins-directory",
+        }, {
+          "kind": "script",
+          "name": "Remove Duplicate Bundles",
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": [
+            "# Type a script or drag a script file from your workspace to insert its path.",
+            "/opt/homebrew/bin/python3 \"${SRCROOT}/packaging/remove_duplicate_bundles.py\"",
+            "",
+          ],
         },
       ],
       "package-product-members": [
@@ -261,10 +272,9 @@
         {
           "kind": "script",
           "name": "Copy Resource Bundles to Framework",
-          "log-environment-variables": true,
           "run-on-every-build": true,
           "shell": "/bin/sh",
-          "script": "/opt/homebrew/bin/python3 \"${SRCROOT}/packaging/copy_bundles.py\"\n",
+          "script": "/opt/homebrew/bin/python3 \"${SRCROOT}/packaging/copy_bundles.py\" \"FreeroomsKit\"\n",
         },
       ],
       "build-settings": {

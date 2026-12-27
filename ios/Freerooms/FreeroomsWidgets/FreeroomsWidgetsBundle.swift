@@ -9,11 +9,6 @@ import AppIntents
 import SwiftUI
 import WidgetKit
 
-#warning("""
-  FIXME: Delete duplicate bundle resources from extension
-  https://pfandrade.me/blog/swift-modules-and-codeassets-duplication/
-  """)
-
 @main
 struct FreeroomsWidgetsBundle: WidgetBundle {
   var body: some Widget {

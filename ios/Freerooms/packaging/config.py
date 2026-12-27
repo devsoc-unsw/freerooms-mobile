@@ -1,6 +1,8 @@
+from typing import Any, TypeGuard, cast
 from pathlib import Path
 from enum import Enum
 import os
+import json
 
 class Action(Enum):
     BUILD = "build"
@@ -59,6 +61,7 @@ class Config():
     __built_products_dir: Path | None
     __action: Action | None
     __platform: Platform | None
+    __executable_folder_path: Path | None
 
     def __init__(
         self,
@@ -66,11 +69,13 @@ class Config():
         built_products_dir: Path | None = None,
         action: Action | None = None,
         platform: Platform | None = None,
+        executable_folder_path: Path | None = None,
     ):
         self.__product_name = product_name
         self.__built_products_dir = built_products_dir
         self.__action = action
         self.__platform = platform
+        self.__executable_folder_path = executable_folder_path
 
     @property
     def product_name(self) -> str | None:
@@ -100,6 +105,13 @@ class Config():
         """
         return self.__platform
 
+    @property
+    def executable_folder_path(self) -> Path | None:
+        """
+        `EXECUTABLE_FOLDER_PATH`
+        """
+        return self.__executable_folder_path
+
     @staticmethod
     def from_env(env: dict[str, str] | None = None) -> Config:
         """
@@ -109,27 +121,57 @@ class Config():
         if env is None:
             env = dict(os.environ)
 
-        product_name = env.get("PRODUCT_NAME")
-        built_products_dir = Config.__path_or_none(env.get("BUILT_PRODUCTS_DIR"))
-        action = Config.__action_or_none(env.get("ACTION"))
-        platform_name = Config.__platform_name_or_none(env.get("PLATFORM_NAME"))
+        def path_or_none(s: str | None) -> Path | None:
+            if s is None:
+                return None
+            return Path(s)
 
-        return Config(product_name, built_products_dir, action, platform_name)
+        def action_or_none(s: str | None) -> Action | None:
+            if s is None:
+                return None
+            return Action.from_str(s)
 
-    @staticmethod
-    def __path_or_none(s: str | None) -> Path | None:
-        if s is None:
-            return None
-        return Path(s)
+        def platform_or_none(s: str | None) -> Platform | None:
+            if s is None:
+                return None
+            return Platform.from_str(s)
 
-    @staticmethod
-    def __action_or_none(s: str | None) -> Action | None:
-        if s is None:
-            return None
-        return Action.from_str(s)
+        product_name            = env.get("PRODUCT_NAME")
+        built_products_dir      = path_or_none(env.get("BUILT_PRODUCTS_DIR"))
+        action                  = action_or_none(env.get("ACTION"))
+        platform_name           = platform_or_none(env.get("PLATFORM_NAME"))
+        executable_folder_path  = path_or_none(env.get("EXECUTABLE_FOLDER_PATH"))
 
-    @staticmethod
-    def __platform_name_or_none(s: str | None) -> Platform | None:
-        if s is None:
-            return None
-        return Platform.from_str(s)
+        return Config(
+            product_name, 
+            built_products_dir, 
+            action, 
+            platform_name, 
+            executable_folder_path
+        )
+
+def get_bundles() -> dict[str,list[str]]:
+    """
+    Loads declared bundles from the bundles file
+    """
+
+    bundles_file = Path(__file__).parent / "bundles.json"
+
+    with open(bundles_file, "r") as f:
+        obj = json.load(f)
+
+    def check_structure(o: Any) -> TypeGuard[dict[str,list[str]]]:
+        if not isinstance(o, dict):
+            return False
+        for k, v in cast(dict[Any,Any], o).items():
+            if not isinstance(k, str):
+                return False
+            if not isinstance(v, list):
+                return False
+            for e in cast(list[Any], v):
+                if not isinstance(e, str):
+                    return False
+        return True
+
+    assert check_structure(obj)
+    return obj
