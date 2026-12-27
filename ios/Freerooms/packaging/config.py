@@ -8,6 +8,7 @@ class Action(Enum):
     BUILD = "build"
     CLEAN = "clean"
     INSTALL = "install"
+    DOCBUILD = "docbuild"
 
     @staticmethod
     def from_str(s: str) -> Action:
@@ -18,6 +19,8 @@ class Action(Enum):
                 return Action.CLEAN
             case "install":
                 return Action.INSTALL
+            case "docbuild":
+                return Action.DOCBUILD
             case _:
                 raise RuntimeError(f"Unknown action: {s}")
 
