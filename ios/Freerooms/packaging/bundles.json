@@ -1,0 +1,8 @@
+{
+  "FreeroomsKit": [
+    "Apollo_Apollo",
+    "Apollo_ApolloAPI",
+    "Apollo_ApolloSQLite",
+    "FreeroomsKit_FreeroomsViews"
+  ]
+}

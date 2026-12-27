@@ -11,6 +11,7 @@ import WidgetKit
 
 #warning("""
   FIXME: Delete duplicate bundle resources from extension
+  https://pfandrade.me/blog/swift-modules-and-codeassets-duplication/
   """)
 
 @main

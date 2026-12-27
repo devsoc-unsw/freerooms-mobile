@@ -65,7 +65,7 @@
       "product": "Products/Freerooms.app",
       "product-type": "application",
       "dependencies": [
-        "FreeroomsWidgetsExtension",
+        "FreeroomsKit",
         "FreeroomsWidgetsExtension",
       ],
       "build-phases": [
@@ -198,6 +198,9 @@
       "id": "54179CBF30414C4F0078709A",
       "product": "Products/FreeroomsWidgetsExtension.appex",
       "product-type": "app-extension",
+      "dependencies": [
+        "FreeroomsKit",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
@@ -246,6 +249,31 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "TARGETED_DEVICE_FAMILY": "1,2,7",
         "XROS_DEPLOYMENT_TARGET": "2.0",
+      },
+    }, {
+      "name": "FreeroomsKit",
+      "id": "542E6B0330DFE21A003D7013",
+      "kind": "aggregate",
+      "dependencies": [
+        { "kind": "package", "package": "FreeroomsKit", "product-name": "FreeroomsKit" },
+      ],
+      "build-phases": [
+        {
+          "kind": "script",
+          "name": "Copy Resource Bundles to Framework",
+          "log-environment-variables": true,
+          "run-on-every-build": true,
+          "shell": "/bin/sh",
+          "script": "/opt/homebrew/bin/python3 \"${SRCROOT}/packaging/copy_bundles.py\"\n",
+        },
+      ],
+      "build-settings": {
+        "ALLOW_TARGET_PLATFORM_SPECIALIZATION": "YES",
+        "CODE_SIGN_STYLE": "Automatic",
+        "DEVELOPMENT_TEAM": "S4K2Q4C32L",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "SUPPORTED_PLATFORMS": "xrsimulator xros watchsimulator watchos macosx iphonesimulator iphoneos appletvsimulator appletvos",
+        "SUPPORTS_MACCATALYST": "YES",
       },
     },
   ],
