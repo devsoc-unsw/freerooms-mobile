@@ -155,6 +155,20 @@ struct Building: Equatable, Identifiable, Hashable, Sendable, Codable {
   public var availabilityStatus: AvailabilityStatus {
     AvailabilityStatus(numberOfAvailableRooms)
   }
+  
+  // MARK: Room ID conversion
+
+  /// Attempts to extract a ``Building/ID`` from the provided ``Room/ID``
+  ///
+  /// - Parameters:
+  ///   - roomId: The room id to extract the building id from
+  ///
+  /// - Returns:
+  ///   The ``Building/ID`` or `nil` if it could not be extracted
+  public static func id(from roomId: Room.ID) -> Building.ID? {
+    guard let lastHyphenIndex = roomId.lastIndex(of: "-") else { return nil }
+    return String(roomId[..<lastHyphenIndex])
+  }
 }
 
 // MARK: - GridReference

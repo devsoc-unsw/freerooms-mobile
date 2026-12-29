@@ -50,9 +50,7 @@ public protocol RoomBookingLoader: AnyObject, Sendable {
   ///
   /// - Parameters:
   ///   - roomID: The room id to search for bookings
-  ///   - allowingCache: Whether to allow the use of cached results.
-  ///     Set this to `false` when the user manually refreshes the content.
-  func fetch(bookingsOf roomID: Room.ID, allowingCache: Bool) async throws -> [RoomBooking]
+  func fetch(bookingsOf roomID: Room.ID) async throws -> [RoomBooking]
 }
 
 // MARK: - LiveRemoteRoomBookingLoader
@@ -83,15 +81,14 @@ public final class LiveRoomBookingLoader: RoomBookingLoader, Sendable {
 
   @concurrent
   public func fetch(
-    bookingsOf roomID: String,
-    allowingCache: Bool
+    bookingsOf roomID: String
   ) async throws -> [RoomBooking] {
     guard !roomID.isEmpty else {
       throw Error.invalidRoomID(roomID)
     }
     
     /// Check if we already have cached bookings
-    if allowingCache, let bookings = checkCache(for: roomID) {
+    if ServiceConfiguration.allowCache, let bookings = checkCache(for: roomID) {
       return bookings
     }
     

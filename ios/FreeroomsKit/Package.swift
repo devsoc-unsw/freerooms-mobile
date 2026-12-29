@@ -132,7 +132,16 @@ let package = Package(
         // External
         .product(name: "ArgumentParser", package: "swift-argument-parser"),
       ]
-    )
+    ),
+    
+    // MARK: Tests
+    .testTarget(
+      name: "FreeroomsModelsTests",
+      dependencies: [
+        .target(name: "FreeroomsModels"),
+      ],
+      path: "Tests/Models",
+    ),
     
   ]
 )

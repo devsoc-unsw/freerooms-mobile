@@ -281,5 +281,5 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
         overallRating: 4.0)
     }
   }
-
+  
 }

@@ -15,7 +15,7 @@ extension UserDefaults {
   ///
   ///   1. Create a new property in the ``FreeroomsKey`` namespace, and name it the same as the key.
   ///   2. Add a `@objc dynamic` convenience accessor as an extension to `UserDefaults`, making sure it is named the same as the key.
-  ///   3. Register the default value of the key in ``registerFreeroomsDefaults``
+  ///   3. Register the default value of the key in ``Foundation/UserDefaults/registerFreeroomsDefaults()``
   ///
   /// Aftewards, you can access the value through the added convenience accessor.
   ///
@@ -68,7 +68,7 @@ extension UserDefaults {
 
   /// Register freerooms defaults default values
   ///
-  /// Call this function early in the application lifecycle, like in ``FreeroomsApp/init``.
+  /// Call this function early in the application lifecycle, like in ``/Freerooms/FreeroomsApp/init()``.
   /// ```swift
   /// UserDefaults.standard.registerFreeroomsDefaults()
   /// ```
