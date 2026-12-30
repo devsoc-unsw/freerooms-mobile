@@ -9,27 +9,104 @@ public import SwiftUI
 public import FreeroomsModels
 
 public struct RoomInformationView: View {
-  private let id: Room.ID
-  private let name: String
-  private let rating: Double?
-  private let isFavorite: Binding<Bool>?
+  private let room: Room
+  private let rating: RoomRating?
+  @Binding private var isFavourite: Bool
   
-  public init(id: Room.ID, name: String, rating: Double?, isFavorite: Binding<Bool>?) {
-    self.id = id
-    self.name = name
+  public init(room: Room, rating: RoomRating?, isFavourite: Binding<Bool>) {
+    self.room = room
     self.rating = rating
-    self.isFavorite = isFavorite
+    _isFavourite = isFavourite
   }
+  
+  @Environment(Theme.self) private var theme
   
   public var body: some View {
-    
+    VStack(spacing: 8) {
+      HStack {
+        Text(room.name)
+          .font(.title)
+          .bold()
+          .foregroundStyle(theme.label.primary)
+        Spacer(minLength: 0)
+        
+        HStack {
+          HStack {
+            Text("\(room.overallRating ?? 0, specifier: "%.1f")")
+              .foregroundStyle(.white)
+              .font(.headline)
+            Image(systemName: "star.fill")
+              .foregroundStyle(.white)
+          }
+          .padding(8)
+          .background(
+            RoundedRectangle(cornerRadius: Self.ratingBadgeCornerRadius)
+              .fill(theme.accent.primary)
+              .stroke(.gray.opacity(Self.ratingBadgeBorderOpacity), lineWidth: Self.borderWidth))
+          
+          Button {
+            isFavourite.toggle()
+          } label: {
+            Image(systemName: "heart")
+              .foregroundStyle(theme.accent.primary)
+              .font(.system(size: Self.favoriteIconSize))
+              .symbolVariant(isFavourite ? .fill : .none)
+          }
+          .buttonStyle(.bordered)
+          .buttonBorderShape(.circle)
+        }
+      }
+      
+      HStack {
+        Text(room.abbreviation)
+          .font(.title3)
+          .bold()
+          .foregroundStyle(.primary)
+        Spacer()
+        Text(room.statusText)
+          .font(.system(size: Self.statusFontSize, weight: .light))
+          .foregroundStyle(room.statusTextColour)
+          .padding(.vertical, Self.statusVerticalPadding)
+          .padding(.horizontal, Self.statusHorizontalPadding)
+          .background(
+            RoundedRectangle(cornerRadius: Self.statusCornerRadius)
+              .fill(room.statusBackgroundColor))
+      }
+    }
   }
+  
+  // MARK: Private
+
+  private static let borderWidth: CGFloat = 1
+  private static let favoriteIconSize: CGFloat = 22
+  private static let ratingBadgeBorderOpacity = 0.2
+  private static let ratingBadgeContentSpacing: CGFloat = 5
+  private static let ratingBadgeCornerRadius: CGFloat = 10
+  private static let ratingBadgeHeight: CGFloat = 35
+  private static let ratingBadgeWidth: CGFloat = 65
+  private static let ratingSheetCornerRadius: CGFloat = 24
+  private static let statusContentSpacing: CGFloat = 10
+  private static let statusCornerRadius: CGFloat = 5
+  private static let statusFontSize: CGFloat = 20
+  private static let statusHorizontalPadding: CGFloat = 8
+  private static let statusSectionVerticalPadding: CGFloat = 12
+  private static let statusVerticalPadding: CGFloat = 4
   
 }
 
 #Preview {
-  @Previewable let room = Room.previewData[0]
-  RoomInformationView(id: room.id, name: room.name, rating: nil, isFavorite: nil)
+  @Previewable var room: Room = Room.previewData[0]
+  @Previewable @State var isFavourite: Bool = false
+  RoomInformationView(
+    room: room,
+    rating: RoomRating(
+      roomId: room.id,
+      overallRating: 4.0,
+      averageRating: AverageRating(
+        cleanliness: 3.5,
+        location: 4.0,
+        quietness: 4.5)),
+    isFavourite: $isFavourite)
     .previewEnvironment()
 }
 

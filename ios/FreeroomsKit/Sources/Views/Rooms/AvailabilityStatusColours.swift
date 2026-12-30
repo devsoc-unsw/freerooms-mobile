@@ -42,6 +42,7 @@ extension Room {
 
   /// Status text color derived from bookings when a custom filter is active.
   /// Falls back to the live `statusTextColour` when inactive or bookings are unavailable.
+  @available(*, deprecated, renamed: "statusTextColor", message: "Use statusTextColor directly instead")
   public func contextualStatusTextColour(
     referenceInstant: Date,
     isCustomFilterActive: Bool,
@@ -55,6 +56,7 @@ extension Room {
   }
 
   /// Status background color derived from bookings when a custom filter is active.
+  @available(*, deprecated, renamed: "statusBackgroundColor", message: "Use statusBackgroundColor directly instead")
   public func contextualStatusBackgroundColor(
     referenceInstant: Date,
     isCustomFilterActive: Bool,
