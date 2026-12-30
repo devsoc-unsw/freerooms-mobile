@@ -29,19 +29,14 @@ public nonisolated struct RoomStatus: Codable, Equatable, Sendable {
   }
 }
 
-// MARK: - RemoteRoomStatus
-
-/// Response model for the /api/rooms/status endpoint
-public typealias RemoteRoomStatus = [String: BuildingRoomStatus]
-
 // MARK: - BuildingRoomStatus
 
 /// Represents room status data for a specific building
 public nonisolated struct BuildingRoomStatus: Codable, Equatable, Sendable {
   public let numAvailable: Int
-  public let roomStatuses: [String: RoomStatus]
+  public let roomStatuses: [Room.ID: RoomStatus]
 
-  public init(numAvailable: Int, roomStatuses: [String: RoomStatus]) {
+  public init(numAvailable: Int, roomStatuses: [Room.ID: RoomStatus]) {
     self.numAvailable = numAvailable
     self.roomStatuses = roomStatuses
   }

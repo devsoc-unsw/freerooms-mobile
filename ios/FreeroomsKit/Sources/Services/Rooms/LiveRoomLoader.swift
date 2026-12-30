@@ -88,9 +88,8 @@ public final actor LiveGraphQLRoomLoader: RoomLoader {
     guard let roomStatusLoader else { return }
 
     #warning("TODO: Don't fetch room statuses for unrelated buildings")
-    guard case .success(let roomStatuses) = await roomStatusLoader.fetchRoomStatus() else {
-      return
-    }
+    #warning("TODO: Decide how to handle errors here")
+    guard let roomStatuses = try? await roomStatusLoader.fetchRoomStatus() else { return }
 
     // Tuples are not Hashable yet, even if members are Hashable
     struct RoomKey: Hashable {

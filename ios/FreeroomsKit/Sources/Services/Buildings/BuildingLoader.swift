@@ -156,12 +156,13 @@ public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
 
   private func _updateBuildingStatuses(_ buildings: inout [Building]) async {
     logger.trace("Fetching building statuses...")
-    let roomStatusLoader = roomStatusLoader
-    let buildingStatusesResult = await roomStatusLoader.fetchRoomStatus()
-
+    let buildingStatuses: [Building.ID : BuildingRoomStatus]
+    
     // Make sure that we get a success response
-    guard case .success(let buildingStatuses) = buildingStatusesResult else {
-      logger.warning("Failed to get building statuses from loader: \(String(reflecting: roomStatusLoader))")
+    do {
+      buildingStatuses = try await roomStatusLoader.fetchRoomStatus()
+    } catch {
+      logger.warning("Failed to get building statuses from loader: \(error)")
       return
     }
 

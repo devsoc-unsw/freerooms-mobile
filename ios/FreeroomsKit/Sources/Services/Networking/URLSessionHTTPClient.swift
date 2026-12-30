@@ -45,6 +45,18 @@ public struct URLSessionHTTPClient: HTTPClient, Sendable {
 ///
 /// `URLSession` already conforms to this `protocol`.
 public protocol HTTPSession: AnyObject, Sendable {
+  
+  /// Fetches data from the provided `URL`
+  ///
+  /// Don't call this method directly. Instead, prefer to use ``decodableJSONData(from:as:)-7m00l``
+  /// which handles rejecting failure responses and decoding data in addition to making the request.
+  ///
+  /// - Parameters:
+  ///   - url: The `URL` to fetch data from
+  ///
+  /// - Returns:
+  ///   The `Data` and `URLResponse` if the request was successful
+  ///
   func data(from url: URL) async throws -> (Data, URLResponse)
   
   /// Attempts to load `Decodable` **JSON** data from the provided `URL`

@@ -10,18 +10,11 @@ import VISOR
 import VISORTestDoubles
 public import FreeroomsModels
 
-// MARK: - RoomStatusLoaderError
-
-public enum RoomStatusLoaderError: Error, Equatable {
-  case connectivity
-  case invalidData
-}
-
 // MARK: - RoomStatusLoader
 
 @GenerateStub(.sendable)
 public protocol RoomStatusLoader: Sendable {
-  func fetchRoomStatus() async -> Result<RemoteRoomStatus, RoomStatusLoaderError>
+  func fetchRoomStatus() async throws -> [Building.ID : BuildingRoomStatus]
 }
 
 // MARK: - LiveRoomStatusLoader
@@ -29,39 +22,24 @@ public protocol RoomStatusLoader: Sendable {
 public final class LiveRoomStatusLoader: RoomStatusLoader, Sendable {
 
   // MARK: Lifecycle
-
-  public init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/status") {
+  
+  public init(session: any HTTPSession, statusURL: URL) {
     self.session = session
-    self.baseURL = baseURL
-    self.statusEndpointPath = statusEndpointPath
+    self.statusURL = statusURL
+  }
+
+  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/status") {
+    self.init(session: session, statusURL: baseURL.appending(path: statusEndpointPath))
   }
 
   // MARK: Public
-
-  public func fetchRoomStatus() async -> Result<RemoteRoomStatus, RoomStatusLoaderError> {
-    guard let url = URL(string: statusEndpointPath, relativeTo: baseURL) else {
-      return .failure(.invalidData)
-    }
-    
-    let data: Data
-    do {
-      let (d, _) = try await session.data(from: url)
-      data = d
-    } catch {
-      return .failure(.connectivity)
-    }
-    
-    do {
-      return .success(try JSONDecoder.freerooms.decode(RemoteRoomStatus.self, from: data))
-    } catch {
-      return .failure(.invalidData)
-    }
-    
+  
+  public func fetchRoomStatus() async throws -> [Building.ID : BuildingRoomStatus] {
+    try await session.decodableJSONData(from: statusURL, as: [Building.ID : BuildingRoomStatus].self)
   }
 
   // MARK: Private
 
   private let session: any HTTPSession
-  private let baseURL: URL
-  private let statusEndpointPath: String
+  private let statusURL: URL
 }
