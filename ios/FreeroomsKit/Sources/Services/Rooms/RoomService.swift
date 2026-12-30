@@ -39,6 +39,13 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   ///
   /// - Parameters:
   ///   - roomId: The room id to search for
+  ///
+  /// - Returns:
+  ///   The ``Room`` matching the provided id
+  ///
+  /// - Throws:
+  ///   ``RoomServiceError/roomNotFound(id:)`` if a room with the provided id does not exist
+  ///   or the `roomId` is invalid.
   func fetchRoom(with roomId: Room.ID) async throws -> Room
   
   /// Fetches bookings matching the provided room id
@@ -54,6 +61,7 @@ public final actor RoomService: RoomServiceProtocol {
   private let roomLoader: any RoomLoader
   private let roomBookingLoader: any RoomBookingLoader
   
+  // TODO: Profile and decide if this is the ideal cache structure
   private var rooms: [Room.ID : Room] = [:]
   private var cacheState: CacheState = .none
   
@@ -140,7 +148,24 @@ public final actor RoomService: RoomServiceProtocol {
   }
   
   public func fetchRoom(with roomId: Room.ID) async throws -> Room {
-    fatalError()
+    guard let buildingId = Building.id(from: roomId) else {
+      logger.trace("Failed to extract building id from room id \(roomId)")
+      throw RoomServiceError.roomNotFound(id: roomId)
+    }
+    if !ServiceConfiguration.allowCache || cacheState.requiresFetching(for: buildingId) {
+      logger.trace("Refetcing room with id \(roomId)")
+      guard let room = try await fetchRooms(inBuildingWithId: buildingId).first(where: { $0.id == roomId }) else {
+        throw RoomServiceError.roomNotFound(id: roomId)
+      }
+      return room
+    } else {
+      guard let room = rooms[roomId] else {
+        logger.trace("Failed to find room with id \(roomId) in cache. This should only occur if the room does not exist.")
+        throw RoomServiceError.roomNotFound(id: roomId)
+      }
+      logger.trace("Using cached room with id \(roomId)")
+      return room
+    }
   }
   
   public func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking] {

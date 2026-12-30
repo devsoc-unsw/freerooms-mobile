@@ -8,7 +8,7 @@
 import Testing
 import FreeroomsModels
 
-@Suite
+@Suite("Building")
 struct BuildingTests {
   
   #if FREEROOMS_INCLUDE_PREVIEW_DATA

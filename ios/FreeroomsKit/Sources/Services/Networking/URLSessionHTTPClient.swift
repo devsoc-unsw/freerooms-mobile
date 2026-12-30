@@ -46,6 +46,75 @@ public struct URLSessionHTTPClient: HTTPClient, Sendable {
 /// `URLSession` already conforms to this `protocol`.
 public protocol HTTPSession: AnyObject, Sendable {
   func data(from url: URL) async throws -> (Data, URLResponse)
+  
+  /// Attempts to load `Decodable` **JSON** data from the provided `URL`
+  ///
+  /// This convenience method allows for both fetching and decoding from a network location using one function call.
+  ///
+  /// - Parameters:
+  ///   - url: The `URL` to load from.
+  ///   - type: The type to decode to
+  ///
+  /// - Returns:
+  ///   The data, decoded as the provided  `type`.
+  ///
+  /// - Throws:
+  ///   ``HTTPSessionError`` when an error occurs:
+  ///   - ``HTTPSessionError/failedToMakeRequest(url:error:)``: When the network request fails
+  ///   - ``HTTPSessionError/unacceptableStatusCode(url:statusCode:)``: When the status code isn't a success status
+  ///   - ``HTTPSessionError/decodingFailed(url:type:error:)``: When the data could not be decoded into the desired type
+  ///
+  /// - Note:
+  ///   This is meant to be a replacement for `NetworkCodableLoader`.
+  ///
+  func decodableJSONData<T: Decodable>(
+    from url: URL,
+    as type: T.Type
+  ) async throws -> T
+}
+
+extension HTTPSession {
+  
+  public func decodableJSONData<T: Decodable & SendableMetatype>(
+    from url: URL,
+    as type: T.Type
+  ) async throws -> T {
+    let data: Data
+    let urlResponse: URLResponse
+    do {
+      (data, urlResponse) = try await self.data(from: url)
+    } catch {
+      throw HTTPSessionError.failedToMakeRequest(url: url, error: error)
+    }
+    
+    guard let httpResponse = urlResponse as? HTTPURLResponse else {
+      preconditionFailure("Expected a HTTPURLResponse, but instead got \(urlResponse)")
+    }
+    let acceptableStatusCodes: Range<Int> = 200..<300
+    guard acceptableStatusCodes.contains(httpResponse.statusCode) else {
+      throw HTTPSessionError.unacceptableStatusCode(url: url, statusCode: httpResponse.statusCode)
+    }
+    
+    let decoded: T
+    do {
+      decoded = try JSONDecoder.freerooms.decode(T.self, from: data)
+    } catch {
+      throw HTTPSessionError.decodingFailed(url: url, type: T.self, error: error)
+    }
+    
+    return decoded
+  }
+  
+}
+
+/// Errors that can occur when calling ``HTTPSession/decodableJSONData(from:as:)-7m00l``
+public enum HTTPSessionError: Error, LocalizedError {
+  /// Failed to make the network request
+  case failedToMakeRequest(url: URL, error: any Error)
+  /// A response was received but was not one of the allowed status codes
+  case unacceptableStatusCode(url: URL, statusCode: Int)
+  /// The response could not be decoded into the desired type
+  case decodingFailed(url: URL, type: any ((Decodable & SendableMetatype).Type), error: any Error)
 }
 
 // MARK: - URLSession + HTTPSession

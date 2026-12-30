@@ -12,15 +12,17 @@ public import FreeroomsViewModels
 
 @LazyViewModel(RoomViewModel.self)
 public struct RoomDetailsView: View {
-  private let room: Room
+  private let roomId: Room.ID
+  private let roomName: String
   
-  public init(room: Room) {
-    self.room = room
+  public init(roomId: Room.ID, roomName: String) {
+    self.roomId = roomId
+    self.roomName = roomName
   }
   
   public var body: some View {
     VStack {
-      RoomImage[room.id, .large]
+      RoomImage[roomId, .large]
         .scaledToFit()
         .clipped()
         .ignoresSafeArea()
@@ -35,7 +37,10 @@ public struct RoomDetailsView: View {
   }
   
   func readyContent(state: RoomViewModel.State) -> some View {
-    RoomDetailsContent(state: state)
+    RoomDetailsContent(
+      state: state,
+      roomId: roomId,
+      roomName: roomName)
   }
 }
 
@@ -43,9 +48,13 @@ public struct RoomDetailsView: View {
 
 private struct RoomDetailsContent: View {
   private let state: RoomViewModel.State
+  private let roomId: Room.ID
+  private let roomName: String
   
-  init(state: RoomViewModel.State) {
+  init(state: RoomViewModel.State, roomId: Room.ID, roomName: String) {
     self.state = state
+    self.roomId = roomId
+    self.roomName = roomName
   }
   
   var body: some View {
@@ -56,7 +65,7 @@ private struct RoomDetailsContent: View {
 #Preview {
   @Previewable let room = Room.previewData[0]
   NavigationStack {
-    RoomDetailsView(room: room)
+    RoomDetailsView(roomId: room.id, roomName: room.name)
       .previewEnvironment()
   }
 }

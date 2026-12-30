@@ -17,7 +17,7 @@ public struct RoomRating: Codable, Equatable, Sendable, Hashable {
     self.averageRating = averageRating
   }
 
-  public let roomId: String
+  public let roomId: Room.ID
   public let overallRating: Double
   public let averageRating: AverageRating
 }
