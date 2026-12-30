@@ -175,7 +175,7 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
     GridReference.fromBuildingID(buildingID: buildingId)
   }
 
-  /// Gets
+  /// Gets the current status text for the room status
   public var statusText: String {
     switch (status, endTime) {
     case (.available, let endTime?):
@@ -203,6 +203,7 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
   /// When a custom date/time filter is active and bookings have been loaded, derive
   /// the room's status from the booking schedule instead of the stale live `status`/`endTime`.
   /// Falls back to `statusText` when the filter is inactive or bookings haven't loaded.
+  @available(*, deprecated, renamed: "statusText", message: "Use statusText directly instead")
   public func statusTextWhenFiltering(
     referenceInstant: Date,
     isCustomFilterActive: Bool,
@@ -216,6 +217,7 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
 
   /// Whether the room is free at `referenceInstant` based on its bookings.
   /// Returns `nil` when bookings haven't been loaded or the filter is inactive.
+  @available(*, deprecated, renamed: "isFreeFromBookings", message: "Use isFreeFromBookings directly instead")
   public func isFreeFromBookings(
     at referenceInstant: Date,
     isCustomFilterActive: Bool,
@@ -227,7 +229,8 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
   }
 
   // MARK: Private
-
+  
+  @available(*, deprecated, renamed: "formatStye", message: "Use new Date.FormatStyle based API instead")
   private static let timeFormatter: DateFormatter = {
     let formatter = DateFormatter()
     formatter.dateFormat = "h:mm a"
@@ -239,7 +242,8 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
   }
 
   // MARK: - Booking-derived status
-
+  
+  @available(*, deprecated)
   private static func statusFromBookings(at instant: Date, bookings: [RoomBooking]) -> String {
     if let active = bookings.first(where: { $0.start <= instant && $0.end > instant }) {
       return "Unavailable till \(timeFormatter.string(from: active.end))"

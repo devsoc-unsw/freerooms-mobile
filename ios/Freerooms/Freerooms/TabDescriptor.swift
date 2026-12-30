@@ -82,7 +82,7 @@ public struct TabDescriptor<Value: Hashable, Content: View>: TabDescribing {
   }
 
   @available(iOS 18.0, macOS 15.0, tvOS 18.0, watchOS 11.0, visionOS 2.0, macCatalyst 18.0, *)
-  public func asTab() -> some TabContent<Value> {
+  public func asTab() -> some SwiftUI::TabContent<Value> {
     Tab(title, systemImage: systemImage, value: value) { content }
       .customizationID(persistentIdentifier)
   }

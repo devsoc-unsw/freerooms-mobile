@@ -23,13 +23,13 @@ public enum BuildingLoaderError: Error {
 // MARK: - BuildingLoader
 
 @GenerateStub(.sendable)
-public protocol BuildingLoader: Sendable {
+public protocol BuildingLoader: AnyObject, Sendable {
   func fetch() async throws -> [Building]
 }
 
 // MARK: - LiveGraphQLBuildingLoader
 
-public final actor LiveGraphQLBuildingLoader: BuildingLoader, Sendable {
+public final actor LiveGraphQLBuildingLoader: BuildingLoader {
 
   // MARK: Lifecycle
 

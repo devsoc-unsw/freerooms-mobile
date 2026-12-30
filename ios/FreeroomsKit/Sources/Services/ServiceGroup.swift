@@ -87,6 +87,11 @@ public final class ServiceGroup: Sendable {
       session: httpSession,
       baseURL: endpoints.backend)
     
+    // Room Rating Loader
+    let roomRatingLoader = LiveRoomRatingLoader(
+      session: httpSession,
+      baseURL: endpoints.backend)
+    
     // Building Service
     let buildingService = BuildingService(
       buildingLoader: buildingLoader)
@@ -94,7 +99,8 @@ public final class ServiceGroup: Sendable {
     // Room Service
     let roomService = RoomService(
       roomLoader: roomLoader,
-      roomBookingLoader: roomBookingLoader)
+      roomBookingLoader: roomBookingLoader,
+      roomRatingLoader: roomRatingLoader)
     
     return ServiceGroup(
       endpoints: endpoints,
@@ -160,6 +166,7 @@ extension JSONDecoder {
   /// > **Do not** change the decoder's configuration.
   public static let freerooms: JSONDecoder = {
     let decoder = JSONDecoder()
+    decoder.dateDecodingStrategy = .iso8601
     return decoder
   }()
   
@@ -187,8 +194,8 @@ extension URLSession {
   /// This allows for session configurations to be shared across the application.
   /// Prefer using this over `URLSession.default`.
   public static let freerooms: URLSession = {
-    let session = URLSession(configuration: .default)
-    return session
+    let configuration = URLSessionConfiguration.default
+    return URLSession(configuration: configuration)
   }()
   
 }

@@ -41,7 +41,7 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   ///   - roomId: The room id to search for
   ///
   /// - Returns:
-  ///   The ``Room`` matching the provided id
+  ///   The `Room` matching the provided id
   ///
   /// - Throws:
   ///   ``RoomServiceError/roomNotFound(id:)`` if a room with the provided id does not exist
@@ -53,6 +53,12 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
   /// - Parameters:
   ///   - roomId: The room id to fetch bookings for
   func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking]
+  
+  /// Fetches ratings matching the provided room id
+  ///
+  /// - Parameters:
+  ///   - roomId: The room id to fetch ratings for
+  func fetchRoomRating(forRoomWithId roomId: Room.ID) async throws -> RoomRating
 }
 
 // MARK: - RoomService
@@ -60,10 +66,13 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
 public final actor RoomService: RoomServiceProtocol {
   private let roomLoader: any RoomLoader
   private let roomBookingLoader: any RoomBookingLoader
+  private let roomRatingLoader: any RoomRatingLoader
   
   // TODO: Profile and decide if this is the ideal cache structure
   private var rooms: [Room.ID : Room] = [:]
   private var cacheState: CacheState = .none
+  
+  private var roomRatings: [Room.ID : RoomRating] = [:]
   
   private enum CacheState: Equatable {
     case none
@@ -106,10 +115,12 @@ public final actor RoomService: RoomServiceProtocol {
   
   public init(
     roomLoader: any RoomLoader,
-    roomBookingLoader: any RoomBookingLoader)
+    roomBookingLoader: any RoomBookingLoader,
+    roomRatingLoader: any RoomRatingLoader)
   {
     self.roomLoader = roomLoader
     self.roomBookingLoader = roomBookingLoader
+    self.roomRatingLoader = roomRatingLoader
   }
   
   @discardableResult
@@ -178,6 +189,22 @@ public final actor RoomService: RoomServiceProtocol {
       throw error
     }
   }
+  
+  public func fetchRoomRating(forRoomWithId roomId: Room.ID) async throws -> RoomRating {
+    do {
+      if ServiceConfiguration.allowCache, let cachedRating = roomRatings[roomId] {
+        logger.trace("Using cached rating for room with id \(roomId)")
+        return cachedRating
+      }
+      logger.trace("Refetching rating with room id \(roomId)")
+      let ratings = try await roomRatingLoader.fetchRoomRating(roomID: roomId)
+      roomRatings[roomId] = ratings
+      return ratings
+    } catch {
+      logger.error("Failed to fetch room rating with room id \(roomId): \(error)")
+      throw error
+    }
+  }
 
 }
 
@@ -224,6 +251,17 @@ public final actor FixedRoomService: RoomServiceProtocol {
   public func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking] {
     #warning("TODO: Add preview room bookings")
     return []
+  }
+  
+  public func fetchRoomRating(forRoomWithId roomId: Room.ID) async throws -> RoomRating {
+    #warning("TODO: Add preview room ratings")
+    return RoomRating(
+      roomId: roomId,
+      overallRating: 4.0,
+      averageRating: AverageRating(
+        cleanliness: 3.5,
+        location: 4.0,
+        quietness: 4.5))
   }
 }
 

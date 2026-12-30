@@ -48,7 +48,7 @@ public protocol HTTPSession: AnyObject, Sendable {
   
   /// Fetches data from the provided `URL`
   ///
-  /// Don't call this method directly. Instead, prefer to use ``decodableJSONData(from:as:)-7m00l``
+  /// Don't call this method directly. Instead, prefer to use ``decodableJSONData(from:as:)``
   /// which handles rejecting failure responses and decoding data in addition to making the request.
   ///
   /// - Parameters:
@@ -73,13 +73,13 @@ public protocol HTTPSession: AnyObject, Sendable {
   /// - Throws:
   ///   ``HTTPSessionError`` when an error occurs:
   ///   - ``HTTPSessionError/failedToMakeRequest(url:error:)``: When the network request fails
-  ///   - ``HTTPSessionError/unacceptableStatusCode(url:statusCode:)``: When the status code isn't a success status
-  ///   - ``HTTPSessionError/decodingFailed(url:type:error:)``: When the data could not be decoded into the desired type
+  ///   - ``HTTPSessionError/unacceptableStatusCode(url:response:)``: When the status code isn't a success status
+  ///   - ``HTTPSessionError/decodingFailed(url:data:type:error:)``: When the data could not be decoded into the desired type
   ///
   /// - Note:
   ///   This is meant to be a replacement for `NetworkCodableLoader`.
   ///
-  func decodableJSONData<T: Decodable>(
+  func decodableJSONData<T: Decodable & SendableMetatype>(
     from url: URL,
     as type: T.Type
   ) async throws -> T
@@ -104,14 +104,14 @@ extension HTTPSession {
     }
     let acceptableStatusCodes: Range<Int> = 200..<300
     guard acceptableStatusCodes.contains(httpResponse.statusCode) else {
-      throw HTTPSessionError.unacceptableStatusCode(url: url, statusCode: httpResponse.statusCode)
+      throw HTTPSessionError.unacceptableStatusCode(url: url, response: httpResponse)
     }
     
     let decoded: T
     do {
       decoded = try JSONDecoder.freerooms.decode(T.self, from: data)
     } catch {
-      throw HTTPSessionError.decodingFailed(url: url, type: T.self, error: error)
+      throw HTTPSessionError.decodingFailed(url: url, data: data, type: T.self, error: error)
     }
     
     return decoded
@@ -119,14 +119,14 @@ extension HTTPSession {
   
 }
 
-/// Errors that can occur when calling ``HTTPSession/decodableJSONData(from:as:)-7m00l``
+/// Errors that can occur when calling ``HTTPSession/decodableJSONData(from:as:)``
 public enum HTTPSessionError: Error, LocalizedError {
   /// Failed to make the network request
   case failedToMakeRequest(url: URL, error: any Error)
   /// A response was received but was not one of the allowed status codes
-  case unacceptableStatusCode(url: URL, statusCode: Int)
+  case unacceptableStatusCode(url: URL, response: HTTPURLResponse)
   /// The response could not be decoded into the desired type
-  case decodingFailed(url: URL, type: any ((Decodable & SendableMetatype).Type), error: any Error)
+  case decodingFailed(url: URL, data: Data, type: any ((Decodable & SendableMetatype).Type), error: any Error)
 }
 
 // MARK: - URLSession + HTTPSession
