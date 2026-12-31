@@ -32,18 +32,22 @@ public struct RoomInformationView: View {
         Spacer()
         
         HStack {
-          HStack {
-            Text("\(room.overallRating ?? 0, specifier: "%.1f")")
-              .foregroundStyle(.white)
-              .font(.headline)
-            Image(systemName: "star.fill")
-              .foregroundStyle(.white)
+          Button {
+            isSheetPresented.toggle()
+          } label: {
+            HStack {
+              Text("\(room.overallRating ?? 0, specifier: "%.1f")")
+                .foregroundStyle(.white)
+                .font(.headline)
+              Image(systemName: "star.fill")
+                .foregroundStyle(.white)
+            }
+            .padding(8)
+            .background(
+              RoundedRectangle(cornerRadius: Self.ratingBadgeCornerRadius)
+                .fill(theme.accent.primary)
+                .stroke(.gray.opacity(Self.ratingBadgeBorderOpacity), lineWidth: Self.borderWidth))
           }
-          .padding(8)
-          .background(
-            RoundedRectangle(cornerRadius: Self.ratingBadgeCornerRadius)
-              .fill(theme.accent.primary)
-              .stroke(.gray.opacity(Self.ratingBadgeBorderOpacity), lineWidth: Self.borderWidth))
           
           Button {
             isFavourite.toggle()
@@ -73,6 +77,10 @@ public struct RoomInformationView: View {
             RoundedRectangle(cornerRadius: Self.statusCornerRadius)
               .fill(room.statusBackgroundColor))
       }
+    }
+    .sheet(isPresented: $isSheetPresented) {
+      RoomRatingSheetView(currentRoomRating: rating)
+        .presentationDetents([.medium])
     }
   }
   

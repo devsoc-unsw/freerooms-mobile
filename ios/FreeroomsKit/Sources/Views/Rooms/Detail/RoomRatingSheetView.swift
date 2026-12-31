@@ -1,13 +1,12 @@
 //
-//  RoomRatingSheet.swift
+//  RoomRatingSheetView.swift
 //  Rooms
 //
 
-import CommonUI
-import RoomModels
+import FreeroomsModels
 import SwiftUI
 
-struct RoomRatingSheet: View {
+struct RoomRatingSheetView: View {
 
   // MARK: Internal
 
@@ -73,7 +72,7 @@ struct RoomRatingSheet: View {
 }
 
 #Preview {
-  RoomRatingSheet(
+  RoomRatingSheetView(
     currentRoomRating: RoomRating(
       roomId: "K-17",
       overallRating: 4.3,

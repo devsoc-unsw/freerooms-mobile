@@ -3,7 +3,6 @@
 //  Rooms
 //
 
-import CommonUI
 import SwiftUI
 
 struct RatingBar: View {
