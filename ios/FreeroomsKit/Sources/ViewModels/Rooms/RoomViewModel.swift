@@ -16,21 +16,27 @@ import VISORObservation
 @Observable
 public final class RoomViewModel {
   public final class State {
-    @Bound(source: \RoomViewModel.interactor.source)
-    public private(set) var bookings = Interactor.OutputSnapshot.loading
+    public private(set) var room        = Loadable<Room, any Error>.loading
+    public private(set) var roomRating  = Loadable<RoomRating, any Error>.loading
+    public private(set) var bookings    = Loadable<Room, any Error>.loading
   }
   
   public enum Action {
     case onFirstAppear
+    case refresh
   }
   
   public func handle(_ action: Action) -> ActionCompletion {
     switch action {
     case .onFirstAppear:
-      Task { await interactor.fetchBookings(with: roomId) }
-      break
+      refresh.run {
+        await self.fetchRoomInfo(forceRefresh: false)
+      }.completion
+    case .refresh:
+      refresh.run {
+        await self.fetchRoomInfo(forceRefresh: true)
+      }.completion
     }
-    return .completed
   }
   
   public let state = State()
@@ -43,11 +49,39 @@ public final class RoomViewModel {
   {
     self.roomId = roomId
     self.router = router
-    self.interactor = Interactor(roomService: roomService)
+    self.interactor = Interactor(roomService: roomService, roomId: roomId)
   }
   
   private let interactor: Interactor
   private let router: FreeroomsNavigationScene.Router
+  private let refresh = LatestEffect()
+  
+  private func fetchRoomInfo(forceRefresh: Bool = false) async {
+    updateState(\.room, to: .loading)
+    updateState(\.roomRating, to: .loading)
+    
+    // Attempt to fetch the room first
+    do {
+      let room = try await interactor.fetchRoom(forceRefresh: forceRefresh)
+      updateState(\.room, to: .loaded(room))
+    } catch {
+      // Mark both as failed
+      updateState(\.room, to: .failure(error))
+      updateState(\.roomRating, to: .failure(error))
+      return
+    }
+    
+    // Fetch the room rating
+    do {
+      let roomRating = try await interactor.fetchRoomRating(forceRefresh: forceRefresh)
+      updateState(\.roomRating, to: .loaded(roomRating))
+    } catch {
+      updateState(\.roomRating, to: .failure(error))
+      return
+    }
+
+  }
+  
 }
 
 // MARK: - Interactor
@@ -56,24 +90,22 @@ extension RoomViewModel {
   
   internal final actor Interactor {
     private let roomService: any RoomServiceProtocol
-    private nonisolated let channel = ObservationChannel<OutputSnapshot>(.loading)
+    private let roomId: Room.ID
     
-    typealias OutputSnapshot = Loadable<[RoomBooking], any Error>
-    
-    init(roomService: any RoomServiceProtocol) {
+    init(roomService: any RoomServiceProtocol, roomId: Room.ID) {
       self.roomService = roomService
+      self.roomId = roomId
     }
     
-    nonisolated var source: ObservationSource<OutputSnapshot> {
-      channel.source
+    func fetchRoom(forceRefresh: Bool = false) async throws -> Room {
+      try await ServiceConfiguration.$allowCache.withValue(!forceRefresh) {
+        try await roomService.fetchRoom(with: roomId)
+      }
     }
     
-    func fetchBookings(with roomId: Room.ID) async {
-      do {
-        let bookings = try await roomService.fetchBookings(forRoomWithId: roomId)
-        channel.publish(.loaded(bookings))
-      } catch {
-        channel.publish(.failure(error))
+    func fetchRoomRating(forceRefresh: Bool = false) async throws -> RoomRating {
+      try await ServiceConfiguration.$allowCache.withValue(!forceRefresh) {
+        try await roomService.fetchRoomRating(forRoomWithId: roomId)
       }
     }
     

@@ -256,34 +256,41 @@ public struct Room: Equatable, Identifiable, Hashable, Sendable, Codable {
   
   // MARK: - Placeholder data
   
+  private static func placeholder(forIndex index: Int) -> Room {
+    return Room(
+      abbreviation: "LDG",
+      accessibility: ["Loading"],
+      audioVisual: ["Loading"],
+      buildingId: "LDG",
+      capacity: 50,
+      floor: "1",
+      id: "placeholder-\(index)",
+      infoTechnology: ["Loading"],
+      latitude: 0.0,
+      longitude: 0.0,
+      microphone: ["Loading"],
+      name: "Loading Room Name",
+      school: "UNSW",
+      seating: "Movable",
+      usage: "TUSM",
+      service: ["Loading"],
+      writingMedia: ["Whiteboard"],
+      status: .available,
+      endTime: nil,
+      overallRating: 4.0)
+  }
+  
+  /// Get a single placeholder room
+  public static var placeholder: Room {
+    placeholder(forIndex: 0)
+  }
+  
   /// Get placeholder rooms to show while loading rooms
   ///
   /// - Parameters:
   ///   - count: The amount of placeholder rooms to generate
   public static func placeholders(count: Int = 6) -> [Room] {
-    (0..<count).map { index in
-      Room(
-        abbreviation: "LDG",
-        accessibility: ["Loading"],
-        audioVisual: ["Loading"],
-        buildingId: "LDG",
-        capacity: 50,
-        floor: "1",
-        id: "placeholder-\(index)",
-        infoTechnology: ["Loading"],
-        latitude: 0.0,
-        longitude: 0.0,
-        microphone: ["Loading"],
-        name: "Loading Room Name",
-        school: "UNSW",
-        seating: "Movable",
-        usage: "TUSM",
-        service: ["Loading"],
-        writingMedia: ["Whiteboard"],
-        status: .available,
-        endTime: nil,
-        overallRating: 4.0)
-    }
+    (0..<count).map(Room.placeholder(forIndex:))
   }
   
 }

@@ -12,6 +12,7 @@ public struct RoomInformationView: View {
   private let room: Room
   private let rating: RoomRating?
   @Binding private var isFavourite: Bool
+  @State private var isSheetPresented: Bool = false
   
   public init(room: Room, rating: RoomRating?, isFavourite: Binding<Bool>) {
     self.room = room
@@ -28,7 +29,7 @@ public struct RoomInformationView: View {
           .font(.title)
           .bold()
           .foregroundStyle(theme.label.primary)
-        Spacer(minLength: 0)
+        Spacer()
         
         HStack {
           HStack {
@@ -107,6 +108,7 @@ public struct RoomInformationView: View {
         location: 4.0,
         quietness: 4.5)),
     isFavourite: $isFavourite)
+    .padding()
     .previewEnvironment()
 }
 

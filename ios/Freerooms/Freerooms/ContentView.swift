@@ -162,8 +162,8 @@ struct ContentView: View {
             roomService: services.roomService)
         })
 
-    case .room(id: let id, name: let name):
-      RoomDetailsView(roomId: id, roomName: name)
+    case .room(id: let id, name: _):
+      RoomDetailsView(roomId: id)
         .environment(RoomViewModel.Factory.routed { (router: Scene.Router) in
           RoomViewModel(
             roomId: id,

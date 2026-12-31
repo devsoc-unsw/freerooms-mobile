@@ -7,65 +7,97 @@
 
 public import SwiftUI
 public import VISOR
+import FreeroomsCompatability
 public import FreeroomsModels
 public import FreeroomsViewModels
 
 @LazyViewModel(RoomViewModel.self)
 public struct RoomDetailsView: View {
   private let roomId: Room.ID
-  private let roomName: String
   
-  public init(roomId: Room.ID, roomName: String) {
+  public init(roomId: Room.ID) {
     self.roomId = roomId
-    self.roomName = roomName
   }
   
   public var body: some View {
-    VStack {
+    ScrollView {
       RoomImage[roomId, .large]
         .scaledToFit()
         .clipped()
-        .ignoresSafeArea()
       content
-      Spacer()
+        .padding()
     }
+    .ignoresSafeArea()
   }
   
   @ViewBuilder
   public var pendingContent: some View {
-    
+    pendingInformation
   }
   
   func readyContent(state: RoomViewModel.State) -> some View {
     RoomDetailsContent(
       state: state,
-      roomId: roomId,
-      roomName: roomName)
+      send: send,
+      roomId: roomId)
+    .onFirstAppear {
+      send(.onFirstAppear)
+    }
   }
+}
+
+@MainActor
+@ViewBuilder
+private var pendingInformation: some View {
+  RoomInformationView(
+    room: .placeholder,
+    rating: nil,
+    isFavourite: .constant(false))
+  .redacted(reason: .placeholder)
 }
 
 // MARK: - Room Details Content
 
 private struct RoomDetailsContent: View {
   private let state: RoomViewModel.State
+  private let send: ViewModelActionSender<RoomViewModel>
   private let roomId: Room.ID
-  private let roomName: String
   
-  init(state: RoomViewModel.State, roomId: Room.ID, roomName: String) {
+  init(
+    state: RoomViewModel.State,
+    send: ViewModelActionSender<RoomViewModel>,
+    roomId: Room.ID)
+  {
     self.state = state
+    self.send = send
     self.roomId = roomId
-    self.roomName = roomName
   }
   
   var body: some View {
-    Text("Content")
+    VStack {
+      informationView
+    }
+  }
+  
+  @ViewBuilder
+  private var informationView: some View {
+    #warning("TODO: Handle failure")
+    switch state.room {
+    case .loading, .empty, .failure:
+      pendingInformation
+    case .loaded(let room):
+      RoomInformationView(
+        room: room,
+        rating: state.roomRating.value,
+        isFavourite: .constant(false))
+    }
   }
 }
 
 #Preview {
   @Previewable let room = Room.previewData[0]
   NavigationStack {
-    RoomDetailsView(roomId: room.id, roomName: room.name)
+    RoomDetailsView(roomId: room.id)
       .previewEnvironment()
   }
 }

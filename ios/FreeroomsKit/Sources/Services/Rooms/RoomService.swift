@@ -232,16 +232,17 @@ public final actor FixedRoomService: RoomServiceProtocol {
   
   @discardableResult
   public func fetchAllRooms() async throws -> [Room] {
-    if let delay { try await Task.sleep(for: delay) }
+    try await waitForDelay()
     return rooms
   }
 
   public func fetchRooms(inBuildingWithId buildingId: Building.ID) async throws -> [Room] {
-    if let delay { try await Task.sleep(for: delay) }
+    try await waitForDelay()
     return rooms.filter { $0.buildingId == buildingId }
   }
   
   public func fetchRoom(with roomId: Room.ID) async throws -> Room {
+    try await waitForDelay()
     guard let room = rooms.first(where: { $0.id == roomId }) else {
       throw RoomServiceError.roomNotFound(id: roomId)
     }
@@ -249,11 +250,13 @@ public final actor FixedRoomService: RoomServiceProtocol {
   }
   
   public func fetchBookings(forRoomWithId roomId: Room.ID) async throws -> [RoomBooking] {
+    try await waitForDelay()
     #warning("TODO: Add preview room bookings")
     return []
   }
   
   public func fetchRoomRating(forRoomWithId roomId: Room.ID) async throws -> RoomRating {
+    try await waitForDelay()
     #warning("TODO: Add preview room ratings")
     return RoomRating(
       roomId: roomId,
@@ -263,6 +266,11 @@ public final actor FixedRoomService: RoomServiceProtocol {
         location: 4.0,
         quietness: 4.5))
   }
+  
+  private func waitForDelay() async throws {
+    if let delay { try await Task.sleep(for: delay) }
+  }
+  
 }
 
 // MARK: - RoomServiceError
