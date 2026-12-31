@@ -73,7 +73,7 @@ public final class LiveRoomBookingLoader: RoomBookingLoader, Sendable {
     cache.countLimit = 100
   }
   
-  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/bookings/") {
+  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "rooms/bookings/") {
     self.init(session: session, statusURL: baseURL.appending(path: statusEndpointPath))
   }
 

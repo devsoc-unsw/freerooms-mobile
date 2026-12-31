@@ -28,7 +28,7 @@ public final class LiveRoomStatusLoader: RoomStatusLoader, Sendable {
     self.statusURL = statusURL
   }
 
-  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "/api/rooms/status") {
+  public convenience init(session: any HTTPSession, baseURL: URL, statusEndpointPath: String = "rooms/status") {
     self.init(session: session, statusURL: baseURL.appending(path: statusEndpointPath))
   }
 

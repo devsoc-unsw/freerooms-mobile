@@ -79,8 +79,17 @@ public struct RoomInformationView: View {
       }
     }
     .sheet(isPresented: $isSheetPresented) {
-      RoomRatingSheetView(currentRoomRating: rating)
-        .presentationDetents([.medium])
+      NavigationStack {
+        RoomRatingSheetView(currentRoomRating: rating)
+          .presentationDetents([.medium])
+          .toolbar {
+            ToolbarItem() {
+              Button("Close", systemImage: "xmark") {
+                isSheetPresented = false
+              }
+            }
+          }
+      }
     }
   }
   
