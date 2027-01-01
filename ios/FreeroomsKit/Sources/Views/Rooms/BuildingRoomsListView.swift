@@ -20,12 +20,6 @@ public struct BuildingRoomsListView: View {
   }
   
   public var body: some View {
-    content
-      .navigationTitle(buildingName)
-  }
-  
-  @ViewBuilder
-  private var content: some View {
     RoomsListContent(state: state, send: send)
       .onFirstAppear {
         send(.onFirstAppear)

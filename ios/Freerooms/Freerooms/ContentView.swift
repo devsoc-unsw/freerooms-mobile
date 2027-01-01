@@ -161,6 +161,7 @@ struct ContentView: View {
             router: router,
             roomService: services.roomService)
         })
+        .navigationTitle(name)
 
     case .room(id: let id, name: _):
       RoomDetailsView(roomId: id)
