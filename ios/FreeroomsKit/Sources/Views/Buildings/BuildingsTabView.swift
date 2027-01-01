@@ -25,25 +25,15 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilding>: View {
       root: .buildings,
       pushContent: contentBuilder.pushContent)
     {
-      BuildingsTabContent(state: state, send: send, bindings: bindings)
+      mainContent
         .onFirstAppear {
           send(.loadBuildingsIfNeeded)
         }
     }
   }
   
-}
- 
-private struct BuildingsTabContent: View {
-  let state: BuildingsViewModel.State
-  let send: ViewModelActionSender<BuildingsViewModel>
-  let bindings: ViewModelBindings<BuildingsViewModel>
-  
   @State private var rowHeight: CGFloat?
   
-  var body: some View {
-    mainContent
-  }
 /*
 
   @ViewBuilder

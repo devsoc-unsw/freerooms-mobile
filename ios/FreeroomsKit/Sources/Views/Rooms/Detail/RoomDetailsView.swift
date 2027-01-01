@@ -8,20 +8,19 @@
 public import SwiftUI
 public import VISOR
 import FreeroomsCompatability
-public import FreeroomsModels
+import FreeroomsModels
 public import FreeroomsViewModels
 
 @LazyViewModel(RoomViewModel.self)
 public struct RoomDetailsView: View {
-  private let roomId: Room.ID
   
-  public init(roomId: Room.ID) {
-    self.roomId = roomId
+  public init() {
+    
   }
   
   public var body: some View {
     ScrollView {
-      RoomImage[roomId, .large]
+      RoomImage[viewModel.roomId, .large]
         .scaledToFit()
         .clipped()
       content
@@ -36,47 +35,20 @@ public struct RoomDetailsView: View {
   }
   
   @ViewBuilder
+  private var pendingInformation: some View {
+    RoomInformationView(
+      room: .placeholder,
+      rating: nil,
+      isFavourite: .constant(false))
+    .redacted(reason: .placeholder)
+  }
+  
   private var content: some View {
-    RoomDetailsContent(
-      state: state,
-      send: send,
-      roomId: roomId)
-    .onFirstAppear {
-      send(.onFirstAppear)
-    }
-  }
-}
-
-@MainActor
-@ViewBuilder
-private var pendingInformation: some View {
-  RoomInformationView(
-    room: .placeholder,
-    rating: nil,
-    isFavourite: .constant(false))
-  .redacted(reason: .placeholder)
-}
-
-// MARK: - Room Details Content
-
-private struct RoomDetailsContent: View {
-  private let state: RoomViewModel.State
-  private let send: ViewModelActionSender<RoomViewModel>
-  private let roomId: Room.ID
-  
-  init(
-    state: RoomViewModel.State,
-    send: ViewModelActionSender<RoomViewModel>,
-    roomId: Room.ID)
-  {
-    self.state = state
-    self.send = send
-    self.roomId = roomId
-  }
-  
-  var body: some View {
     VStack {
       informationView
+    }
+    .onFirstAppear {
+      send(.onFirstAppear)
     }
   }
   
@@ -98,7 +70,7 @@ private struct RoomDetailsContent: View {
 #Preview {
   @Previewable let room = Room.previewData[0]
   NavigationStack {
-    RoomDetailsView(roomId: room.id)
+    RoomDetailsView()
       .previewEnvironment()
   }
 }
