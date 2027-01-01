@@ -36,16 +36,19 @@ public final actor SwiftDataUserService: UserService {
   }
   
   public func setRoomFavorited(id: Room.ID, isFavorited: Bool) async throws {
-    if isFavorited {
-      // Add the new favorite, providing the new timestamp
-      let favorite = RoomFavorite(roomID: id, timestamp: .now)
-      modelContext.insert(favorite)
-      try modelContext.save()
-    } else {
-      // Request for the model to be removed, if it exists
-      let predicate = #Predicate<RoomFavorite> { $0.roomId == id }
-      try modelContext.delete(model: RoomFavorite.self, where: predicate)
-      try modelContext.save()
+    try modelContext.transaction {
+      if isFavorited {
+        // Add the new favorite, providing the new timestamp
+        let favorite = RoomFavorite(roomID: id, timestamp: .now)
+        modelContext.insert(favorite)
+      } else {
+        // Request for the model to be removed, if it exists
+        try modelContext.delete(
+          model: RoomFavorite.self,
+          where: #Predicate<RoomFavorite> {
+            $0.roomId == id
+          })
+      }
     }
   }
   

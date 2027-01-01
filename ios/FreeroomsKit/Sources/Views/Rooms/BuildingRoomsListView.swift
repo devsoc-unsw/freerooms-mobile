@@ -25,10 +25,7 @@ public struct BuildingRoomsListView: View {
   }
   
   @ViewBuilder
-  public func readyContent(
-    viewModel: BuildingRoomsViewModel,
-    state: BuildingRoomsViewModel.State
-  ) -> some View {
+  private var content: some View {
     RoomsListContent(state: state, send: send)
       .onFirstAppear {
         send(.onFirstAppear)

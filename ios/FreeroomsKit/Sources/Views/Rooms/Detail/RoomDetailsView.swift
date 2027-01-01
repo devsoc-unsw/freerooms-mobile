@@ -35,7 +35,8 @@ public struct RoomDetailsView: View {
     pendingInformation
   }
   
-  func readyContent(state: RoomViewModel.State) -> some View {
+  @ViewBuilder
+  private var content: some View {
     RoomDetailsContent(
       state: state,
       send: send,

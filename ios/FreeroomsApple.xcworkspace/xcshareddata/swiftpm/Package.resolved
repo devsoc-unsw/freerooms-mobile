@@ -1,10 +1,10 @@
 {
-  "originHash" : "b48d325737d6870cad8b70b5a9f82cde716018426c8e2e4c64e9696bc831d521",
+  "originHash" : "b53817a235c85da9ebcde591a99d2e1f14e946325e3630ce9e6147ca7e5f66c9",
   "pins" : [
     {
       "identity" : "apollo-ios",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/apollographql/apollo-ios",
+      "location" : "https://github.com/apollographql/apollo-ios.git",
       "state" : {
         "revision" : "d467ec9c3356c18ad2ae29590c540321b22d8238",
         "version" : "2.6.0"
@@ -78,8 +78,8 @@
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/avdn-dev/VISOR.git",
       "state" : {
-        "revision" : "a015c4cfc4c165cdb7d7f712edaad0f5e3aae204",
-        "version" : "13.5.0"
+        "revision" : "b8ea4ffdce28882ae15bf29a671ced222bb4c615",
+        "version" : "14.1.0"
       }
     }
   ],

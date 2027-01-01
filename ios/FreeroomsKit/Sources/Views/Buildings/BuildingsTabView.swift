@@ -19,12 +19,7 @@ public struct BuildingsTabView<ContentBuilder: FreeroomsContentBuilding>: View {
     self.contentBuilder = contentBuilder
   }
   
-  @ViewBuilder
-  public func readyContent(
-    viewModel: BuildingsViewModel,
-    state: BuildingsViewModel.State,
-    bindings: ViewModelBindings<BuildingsViewModel>
-  ) -> some View {
+  public var body: some View {
     RouterStack(
       parentRouter: viewModel.router,
       root: .buildings,

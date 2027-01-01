@@ -14,6 +14,8 @@ public protocol UserService: AnyObject, Sendable {
   
   // MARK: Favorites
   
+  #warning("TODO: Notify observers if a favorite status changes")
+  
   /// Checks if the requested room is favorited
   func isRoomFavorited(id: Room.ID) async throws -> Bool
   

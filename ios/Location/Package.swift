@@ -13,7 +13,7 @@ let package = Package(
       targets: ["Location", "LocationInteractors"]),
   ],
   dependencies: [
-    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
+//    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
   ],
   targets: [
     // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -21,8 +21,8 @@ let package = Package(
     .target(
       name: "Location",
       dependencies: [
-        .product(name: "VISOR", package: "VISOR"),
-        .product(name: "VISORTestDoubles", package: "VISOR"),
+//        .product(name: "VISOR", package: "VISOR"),
+//        .product(name: "VISORTestDoubles", package: "VISOR"),
       ],
       swiftSettings: swiftSettings),
     .target(

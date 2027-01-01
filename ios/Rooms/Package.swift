@@ -22,7 +22,7 @@ let package = Package(
     .package(name: "CommonUI", path: "../CommonUI"),
     .package(name: "Persistence", path: "../Persistence"),
     .package(name: "Buildings", path: "../Buildings"),
-    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
+//    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
   ],
   targets: [
     .target(
@@ -54,8 +54,8 @@ let package = Package(
         "RoomModels",
         .product(name: "Networking", package: "Networking"),
         .product(name: "Persistence", package: "Persistence"),
-        .product(name: "VISOR", package: "VISOR"),
-        .product(name: "VISORTestDoubles", package: "VISOR"),
+//        .product(name: "VISOR", package: "VISOR"),
+//        .product(name: "VISORTestDoubles", package: "VISOR"),
       ],
       resources: [.process("Resources")],
       swiftSettings: swiftSettings),

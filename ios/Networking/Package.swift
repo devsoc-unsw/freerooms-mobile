@@ -16,7 +16,7 @@ let package = Package(
   dependencies: [
     .package(name: "TestingSupport", path: "../TestingSupport"),
     .package(name: "DevSocAPI", path: "../DevSocAPI"),
-    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
+//    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
     .package(url: "https://github.com/apollographql/apollo-ios.git", from: "2.0.0"),
   ],
   targets: [
@@ -25,8 +25,8 @@ let package = Package(
     .target(
       name: "Networking",
       dependencies: [
-        .product(name: "VISOR", package: "VISOR"),
-        .product(name: "VISORTestDoubles", package: "VISOR"),
+//        .product(name: "VISOR", package: "VISOR"),
+//        .product(name: "VISORTestDoubles", package: "VISOR"),
         .product(name: "DevSocAPI", package: "DevSocAPI"),
         .product(name: "Apollo", package: "apollo-ios"),
         .product(name: "ApolloSQLite", package: "apollo-ios"),

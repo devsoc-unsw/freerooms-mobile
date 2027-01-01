@@ -27,7 +27,7 @@ let package = Package(
     .package(name: "DevSocAPI", path: "../DevSocAPI"),
     .package(name: "Networking", path: "../Networking"),
     .package(name: "Rooms", path: "../Rooms"),
-    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
+//    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
     .package(url: "https://github.com/apollographql/apollo-ios.git", from: "2.4.0"),
   ],
   targets: [
@@ -41,8 +41,8 @@ let package = Package(
         .product(name: "DevSocAPI", package: "DevSocAPI"),
         .product(name: "Apollo", package: "apollo-ios"),
         .product(name: "ApolloAPI", package: "apollo-ios"),
-        .product(name: "VISOR", package: "VISOR"),
-        .product(name: "VISORTestDoubles", package: "VISOR"),
+//        .product(name: "VISOR", package: "VISOR"),
+//        .product(name: "VISORTestDoubles", package: "VISOR"),
       ],
       swiftSettings: swiftSettings),
     .target(
@@ -50,8 +50,8 @@ let package = Package(
       dependencies: [
         "BookingModels",
         "BookingServices",
-        .product(name: "VISOR", package: "VISOR"),
-        .product(name: "VISORTestDoubles", package: "VISOR"),
+//        .product(name: "VISOR", package: "VISOR"),
+//        .product(name: "VISORTestDoubles", package: "VISOR"),
       ],
       swiftSettings: swiftSettings),
     .target(

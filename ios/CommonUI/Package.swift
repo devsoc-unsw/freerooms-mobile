@@ -16,7 +16,7 @@ let package = Package(
     .package(name: "Rooms", path: "../Rooms"),
     .package(name: "Buildings", path: "../Buildings"),
     .package(name: "Bookings", path: "../Bookings"),
-    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
+//    .package(url: "https://github.com/avdn-dev/VISOR.git", from: "13.0.0"),
   ],
   targets: [
     // Targets are the basic building blocks of a package, defining a module or a test suite.
