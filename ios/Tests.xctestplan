@@ -18,6 +18,13 @@
         "identifier" : "FreeroomsModelsTests",
         "name" : "FreeroomsModelsTests"
       }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:..\/FreeroomsKit",
+        "identifier" : "FreeroomsServicesTests",
+        "name" : "FreeroomsServicesTests"
+      }
     }
   ],
   "version" : 1

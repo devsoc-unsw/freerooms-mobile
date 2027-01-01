@@ -129,6 +129,13 @@ let package = Package(
       ],
       path: "Tests/Models",
     ),
+    .testTarget(
+      name: "FreeroomsServicesTests",
+      dependencies: [
+        .target(name: "FreeroomsServices"),
+      ],
+      path: "Tests/Services",
+    ),
     
   ]
 )
