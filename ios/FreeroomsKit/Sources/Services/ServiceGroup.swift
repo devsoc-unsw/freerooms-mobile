@@ -24,14 +24,14 @@ public final class ServiceGroup: Sendable {
   public let endpoints: FreeroomsEndpoints
   
   // Services
-  public let buildingService: any BuildingServiceProtocol
-  public let roomService: any RoomServiceProtocol
+  public let buildingService: any BuildingService
+  public let roomService: any RoomService
   
   /// Creates a service group by manually specifying services
   public init(
     endpoints: FreeroomsEndpoints,
-    buildingService: any BuildingServiceProtocol,
-    roomService: any RoomServiceProtocol)
+    buildingService: any BuildingService,
+    roomService: any RoomService)
   {
     self.endpoints = endpoints
     self.buildingService = buildingService
@@ -93,11 +93,11 @@ public final class ServiceGroup: Sendable {
       baseURL: endpoints.backend)
     
     // Building Service
-    let buildingService = BuildingService(
+    let buildingService = LiveBuildingService(
       buildingLoader: buildingLoader)
     
     // Room Service
-    let roomService = RoomService(
+    let roomService = LiveRoomService(
       roomLoader: roomLoader,
       roomBookingLoader: roomBookingLoader,
       roomRatingLoader: roomRatingLoader)

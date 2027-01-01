@@ -50,7 +50,7 @@ public final class BuildingRoomsViewModel {
   public init(
     buildingId: Building.ID,
     router: FreeroomsNavigationScene.Router,
-    roomService: any RoomServiceProtocol)
+    roomService: any RoomService)
   {
     self.buildingId = buildingId
     self.router = router
@@ -63,12 +63,12 @@ public final class BuildingRoomsViewModel {
 extension BuildingRoomsViewModel {
   
   internal final actor Interactor {
-    private let roomService: any RoomServiceProtocol
+    private let roomService: any RoomService
     private nonisolated let channel = ObservationChannel<OutputSnapshot>(.loading)
     
     typealias OutputSnapshot = Loadable<[Room], any Error>
     
-    init(roomService: any RoomServiceProtocol) {
+    init(roomService: any RoomService) {
       self.roomService = roomService
     }
     

@@ -121,7 +121,7 @@ public final class BuildingsViewModel {
   
   public init(
     router: FreeroomsNavigationScene.Router,
-    buildingService: any BuildingServiceProtocol)
+    buildingService: any BuildingService)
   {
     self.router = router
     self.buildingService = buildingService
@@ -133,7 +133,7 @@ public final class BuildingsViewModel {
   
   public let state = State()
   public let router: FreeroomsNavigationScene.Router
-  public let buildingService: any BuildingServiceProtocol
+  public let buildingService: any BuildingService
   
   private let interactor: Interactor
   private let loadingEffect = LatestEffect()

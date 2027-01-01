@@ -36,7 +36,7 @@ public struct RoomInformationView: View {
             isSheetPresented.toggle()
           } label: {
             HStack {
-              Text("\(room.overallRating ?? 0, specifier: "%.1f")")
+              Text((rating?.overallRating ?? 0).formatted(.number.precision(.significantDigits(2))))
                 .foregroundStyle(.white)
                 .font(.headline)
               Image(systemName: "star.fill")

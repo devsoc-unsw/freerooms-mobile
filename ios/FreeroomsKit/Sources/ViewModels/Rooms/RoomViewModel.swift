@@ -10,6 +10,7 @@ public import VISOR
 public import FreeroomsModels
 public import FreeroomsServices
 import VISORObservation
+import OSLog
 
 @ViewModel
 @MainActor
@@ -45,7 +46,7 @@ public final class RoomViewModel {
   public init(
     roomId: Room.ID,
     router: FreeroomsNavigationScene.Router,
-    roomService: any RoomServiceProtocol)
+    roomService: any RoomService)
   {
     self.roomId = roomId
     self.router = router
@@ -56,16 +57,24 @@ public final class RoomViewModel {
   private let router: FreeroomsNavigationScene.Router
   private let refresh = LatestEffect()
   
+  private let logger = Logger(
+    subsystem: "app.devsoc.FreeroomsKit.ViewModels",
+    category: "RoomViewModel")
+  
   private func fetchRoomInfo(forceRefresh: Bool = false) async {
     updateState(\.room, to: .loading)
     updateState(\.roomRating, to: .loading)
     
+    logger.trace("Fetching room and room rating (force refresh: \(forceRefresh, privacy: .public))")
+    
     // Attempt to fetch the room first
     do {
       let room = try await interactor.fetchRoom(forceRefresh: forceRefresh)
+      logger.trace("Fetched details for room id \(room.id)")
       updateState(\.room, to: .loaded(room))
     } catch {
       // Mark both as failed
+      logger.warning("Failed to fetch room details, error: \(error.localizedDescription)")
       updateState(\.room, to: .failure(error))
       updateState(\.roomRating, to: .failure(error))
       return
@@ -74,8 +83,10 @@ public final class RoomViewModel {
     // Fetch the room rating
     do {
       let roomRating = try await interactor.fetchRoomRating(forceRefresh: forceRefresh)
+      logger.trace("Fetched room rating for room id \(self.roomId)")
       updateState(\.roomRating, to: .loaded(roomRating))
     } catch {
+      logger.warning("Failed to fetch room rating, error: \(error.localizedDescription)")
       updateState(\.roomRating, to: .failure(error))
       return
     }
@@ -89,10 +100,10 @@ public final class RoomViewModel {
 extension RoomViewModel {
   
   internal final actor Interactor {
-    private let roomService: any RoomServiceProtocol
+    private let roomService: any RoomService
     private let roomId: Room.ID
     
-    init(roomService: any RoomServiceProtocol, roomId: Room.ID) {
+    init(roomService: any RoomService, roomId: Room.ID) {
       self.roomService = roomService
       self.roomId = roomId
     }

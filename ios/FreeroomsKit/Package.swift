@@ -37,19 +37,6 @@ let package = Package(
   products: [
     // Products define the executables and libraries a package produces, making them visible to other packages.
     .library(
-      name: "FreeroomsCore",
-      targets: coreTargets
-    ),
-    .library(
-      name: "FreeroomsUI",
-      targets: uiTargets
-    ),
-    .library(
-      name: "FreeroomsIntegration",
-      type: .dynamic,
-      targets: integrationTargets
-    ),
-    .library(
       name: "FreeroomsKit",
       type: .dynamic,
       targets: allTargets
@@ -166,5 +153,5 @@ var swiftSettings: [SwiftSetting] {
 
 for target in package.targets {
   let targetSettings = target.swiftSettings ?? []
-  target.swiftSettings = targetSettings + swiftSettings
+  target.swiftSettings = swiftSettings + targetSettings
 }

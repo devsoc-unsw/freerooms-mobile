@@ -12,13 +12,13 @@ import VISORObservation
 import VISORTestDoubles
 import OSLog
 
-// MARK: - RoomServiceProtocol
+// MARK: - RoomService
 
 /// Provies information about `Rooms`s
 ///
 /// This service provides an observable ``allRoomsSource``, allowing show rooms to update automatically
 /// even if an update or refresh was triggered somewhere else in the application.
-public protocol RoomServiceProtocol: AnyObject, Sendable {
+public protocol RoomService: AnyObject, Sendable {
   
   /// Fetches the latest status of rooms
   ///
@@ -63,7 +63,7 @@ public protocol RoomServiceProtocol: AnyObject, Sendable {
 
 // MARK: - RoomService
 
-public final actor RoomService: RoomServiceProtocol {
+public final actor LiveRoomService: RoomService {
   private let roomLoader: any RoomLoader
   private let roomBookingLoader: any RoomBookingLoader
   private let roomRatingLoader: any RoomRatingLoader
@@ -111,7 +111,7 @@ public final actor RoomService: RoomServiceProtocol {
 
   nonisolated private let logger = Logger(
     subsystem: "app.devsoc.FreeroomsKit.Services",
-    category: "RoomService")
+    category: "LiveRoomService")
   
   public init(
     roomLoader: any RoomLoader,
@@ -210,10 +210,10 @@ public final actor RoomService: RoomServiceProtocol {
 
 // MARK: FixedRoomsService
 
-/// A ``RoomServiceProtocol`` that always returns the same rooms
+/// A ``RoomService`` that always returns the same rooms
 ///
 /// This is useful for testing or previews
-public final actor FixedRoomService: RoomServiceProtocol {
+public final actor FixedRoomService: RoomService {
   private let rooms: [Room]
   private let delay: Duration?
   

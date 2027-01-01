@@ -17,7 +17,7 @@ public import FreeroomsModels
 ///
 /// This service provides an observable ``source``, allowing shown buildings to update automatically
 /// even if an update or refresh was triggered somewhere else in the application.
-public protocol BuildingServiceProtocol: AnyObject, Sendable {
+public protocol BuildingService: AnyObject, Sendable {
   
   /// An `ObservationSource` that produces updates on when the list of buildings changes
   ///
@@ -48,7 +48,7 @@ public protocol BuildingServiceProtocol: AnyObject, Sendable {
   
 }
 
-extension BuildingServiceProtocol {
+extension BuildingService {
   
   public func fetchBuildingsIfNeeded() async throws -> [Building]? {
     guard await !hasFetched else { return nil }
@@ -57,13 +57,13 @@ extension BuildingServiceProtocol {
   
 }
 
-public final actor BuildingService: BuildingServiceProtocol {
+public final actor LiveBuildingService: BuildingService {
   private nonisolated let channel = ObservationChannel<[Building]?>(nil)
   private let buildingLoader: any BuildingLoader
   
   private nonisolated let logger = Logger(
     subsystem: "app.devsoc.Freerooms.Services",
-    category: "BuildingService")
+    category: "LiveBuildingService")
   
   public init(
     buildingLoader: any BuildingLoader)
@@ -97,7 +97,7 @@ public final actor BuildingService: BuildingServiceProtocol {
 /// A ``BuildingServiceProtocol`` that always returns the same buildings
 ///
 /// This is useful for testing or previews
-public final actor FixedBuildingsService: BuildingServiceProtocol {
+public final actor FixedBuildingsService: BuildingService {
   private nonisolated let channel = ObservationChannel<[Building]?>(nil)
   private let buildings: [Building]
   private let delay: Duration?
