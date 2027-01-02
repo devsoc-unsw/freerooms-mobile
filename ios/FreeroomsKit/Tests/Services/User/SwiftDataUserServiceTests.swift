@@ -17,8 +17,9 @@ extension UserTests {
     let sut: SwiftDataUserService
     
     static func makeTestModelContainer() throws -> ModelContainer {
-      let modelConfiguration = ModelConfiguration(isStoredInMemoryOnly: true)
-      let modelContainer = try ModelContainer(for: SwiftDataUserService.RoomFavorite.self, configurations: modelConfiguration)
+      let schema              = Schema(SwiftDataUserService.persistentModels)
+      let modelConfiguration  = ModelConfiguration(isStoredInMemoryOnly: true)
+      let modelContainer      = try ModelContainer(for: schema, configurations: modelConfiguration)
       return modelContainer
     }
     
@@ -44,7 +45,7 @@ extension UserTests {
     @Test("Can save and load favorites", arguments: [
       ["K-G6-G13"],
       ["K-B16-LG03", "K-C20-103", "K-C27-120", "K-C27-122", "K-C27-123", "K-E10-125", "K-E4-211", "K-H13-2001", "K-H13-2061", "K-H13-M032"],
-//      allRoomIdsIfAvailable, // very expensive
+      allRoomIdsIfAvailable,
     ].compactMap(\.self))
     func test_saveAndLoadFavorites(_ expectedFavorites: [Room.ID]) async throws {
       

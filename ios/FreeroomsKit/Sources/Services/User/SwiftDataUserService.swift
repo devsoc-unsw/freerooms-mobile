@@ -65,6 +65,7 @@ public final actor SwiftDataUserService: UserService {
 
 extension SwiftDataUserService {
   
+  /// The `SwiftData::PersistentModel`s required for this service to function
   internal static var persistentModels: [any PersistentModel.Type] {
     [
       RoomFavorite.self,

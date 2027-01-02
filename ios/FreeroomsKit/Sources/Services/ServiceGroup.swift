@@ -7,6 +7,7 @@
 
 import Apollo
 import FreeroomsModels
+import SwiftData
 public import Foundation
 
 /// A group of dependencies and services for `ViewModel`s
@@ -26,16 +27,19 @@ public final class ServiceGroup: Sendable {
   // Services
   public let buildingService: any BuildingService
   public let roomService: any RoomService
+  public let userService: any UserService
   
   /// Creates a service group by manually specifying services
   public init(
     endpoints: FreeroomsEndpoints,
     buildingService: any BuildingService,
-    roomService: any RoomService)
+    roomService: any RoomService,
+    userService: any UserService)
   {
     self.endpoints = endpoints
     self.buildingService = buildingService
     self.roomService = roomService
+    self.userService = userService
   }
   
   /// Create the default **live** service group
@@ -50,7 +54,7 @@ public final class ServiceGroup: Sendable {
   ///   Creating multiple ``ServiceGroup``s is expensive and may violate service invariants.
   public static func production(
     using endpoints: FreeroomsEndpoints = .production
-  ) -> ServiceGroup {
+  ) throws -> ServiceGroup {
     
     // Get the URLSession
     let httpSession = URLSession.freerooms
@@ -63,6 +67,9 @@ public final class ServiceGroup: Sendable {
       for: endpoints.hasuragres,
       using: apolloStore,
       urlSession: httpSession)
+    
+    // Model Container
+    let modelContainer = try Self.createModelContainer(inMemory: false)
     
     // Room Status Loader
     let roomStatusLoader = LiveRoomStatusLoader(
@@ -102,10 +109,15 @@ public final class ServiceGroup: Sendable {
       roomBookingLoader: roomBookingLoader,
       roomRatingLoader: roomRatingLoader)
     
+    // User Service
+    let userService = SwiftDataUserService(
+      modelContainer: modelContainer)
+    
     return ServiceGroup(
       endpoints: endpoints,
       buildingService: buildingService,
-      roomService: roomService)
+      roomService: roomService,
+      userService: userService)
   }
   
   
@@ -127,11 +139,13 @@ public final class ServiceGroup: Sendable {
 #if FREEROOMS_INCLUDE_PREVIEW_DATA
     let buildingService = FixedBuildingsService(buildings: Building.previewData, delay: delay)
     let roomService     = FixedRoomService(rooms: Room.previewData, delay: delay)
+    let userService     = InMemoryUserService()
     
     return ServiceGroup(
       endpoints: endpoints,
       buildingService: buildingService,
-      roomService: roomService)
+      roomService: roomService,
+      userService: userService)
 #else
     fatalError("Define FREEROOMS_INCLUDE_PREVIEW_DATA to enable preview support")
 #endif
@@ -150,6 +164,13 @@ public final class ServiceGroup: Sendable {
 #else
     return false
 #endif
+  }
+  
+  internal static func createModelContainer(inMemory: Bool = false) throws -> ModelContainer {
+    let schema = Schema(SwiftDataUserService.persistentModels)
+    let configuration = ModelConfiguration(isStoredInMemoryOnly: inMemory)
+    let container = try ModelContainer(for: schema, configurations: configuration)
+    return container
   }
   
 }

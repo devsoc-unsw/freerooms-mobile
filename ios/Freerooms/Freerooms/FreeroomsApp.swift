@@ -29,24 +29,30 @@ struct FreeroomsApp: App {
     let shouldUsePreview = UserDefaults.standard.usePreviewData
 
     /// Create services
-    func createProductionServices() -> ServiceGroup {
-      ServiceGroup.production()
+    func createProductionServices() throws -> ServiceGroup {
+      try ServiceGroup.production()
     }
 
-    let services = Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
-      if shouldUsePreview {
-        if ServiceGroup.hasPreviewSupport {
-          Self.logger.info("Using preview data.")
-          return ServiceGroup.preview(emulating: .production)
+    let services = Result {
+      try Self.signposter.withIntervalSignpost("[STARTUP] Creating Services") {
+        if shouldUsePreview {
+          if ServiceGroup.hasPreviewSupport {
+            Self.logger.info("Using preview data.")
+            return ServiceGroup.preview(emulating: .production)
+          } else {
+            Self.logger.info("Preview data is unavailable, using production instead.")
+            return try createProductionServices()
+          }
         } else {
-          Self.logger.info("Preview data is unavailable, using production instead.")
-          return createProductionServices()
+          return try createProductionServices()
         }
-      } else {
-        return createProductionServices()
       }
     }
-
+    
+    if case .failure(let error) = services {
+      Self.logger.fault("Failed to create services, the application cannot continue: \(error)")
+    }
+    
     self.services = services
   }
 
@@ -54,8 +60,16 @@ struct FreeroomsApp: App {
 
   var body: some Scene {
     WindowGroup {
-      ContentView(services: services)
-        .defaultTheme()
+      switch services {
+      case .success(let services):
+        ContentView(services: services)
+          .defaultTheme()
+      case  .failure(let error):
+        #warning("TODO: Decide what to do if an error occurs during service creation")
+        Text(String(reflecting: error))
+          .font(.largeTitle)
+          .foregroundStyle(.red)
+      }
     }
   }
 
@@ -63,8 +77,8 @@ struct FreeroomsApp: App {
 
   private static let signposter = OSSignposter(logger: Self.logger)
   private static let logger = Logger(subsystem: "app.devsoc.Freerooms", category: "FreeroomsApp")
-
-  private let services: ServiceGroup
+  
+  private let services: Result<ServiceGroup, any Error>
 
   private var signposter: OSSignposter { Self.signposter }
   private var logger: Logger { Self.logger }
